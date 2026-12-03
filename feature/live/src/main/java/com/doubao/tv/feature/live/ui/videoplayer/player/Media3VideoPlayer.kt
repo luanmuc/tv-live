@@ -93,15 +93,14 @@ class Media3VideoPlayer(
                 .build()
         }
 
-        // MediaCodecVideoRenderer.skipMultipleFramesOnSameVsync =
-        //     AppContainer.settings.current.videoPlayerSkipMultipleFramesOnSameVSync
-        // 直播场景把前向缓冲拉长，减少瞬时抖动直接转圈；上限 30 秒，避免低配盒子内存吃紧。
+        // 直播抗卡顿：起播先攒 6 秒再出声，最大前向缓冲 45 秒。
+        // 这能扛住短时抖动，但如果源站持续低于码率，缓冲会被吃空，仍需要换源。
         val loadControl = DefaultLoadControl.Builder()
             .setBufferDurationsMs(
-                10_000,
-                30_000,
-                2_000,
-                4_000,
+                15_000,
+                45_000,
+                6_000,
+                6_000,
             )
             .setPrioritizeTimeOverSizeThresholds(true)
             .build()
