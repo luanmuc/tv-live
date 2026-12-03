@@ -9158,126 +9158,6 @@
       "error": "HTTP Error 403: Forbidden"
     },
     {
-      "channel": "CCTV1",
-      "source": "wangxiaoer/综合直播",
-      "url": "http://173.208.212.130:8181/720p/cctv1.m3u8",
-      "alive": true,
-      "playable": false,
-      "kind": "hls",
-      "status_code": 206,
-      "content_type": "application/vnd.apple.mpegurl",
-      "latency_ms": 1074,
-      "error": ""
-    },
-    {
-      "channel": "CCTV2",
-      "source": "wangxiaoer/综合直播",
-      "url": "http://173.208.212.130:8181/720p/cctv2.m3u8",
-      "alive": true,
-      "playable": false,
-      "kind": "hls",
-      "status_code": 206,
-      "content_type": "application/vnd.apple.mpegurl",
-      "latency_ms": 1143,
-      "error": ""
-    },
-    {
-      "channel": "CCTV3",
-      "source": "wangxiaoer/综合直播",
-      "url": "http://173.208.212.130:8181/720p/cctv3.m3u8",
-      "alive": true,
-      "playable": false,
-      "kind": "hls",
-      "status_code": 206,
-      "content_type": "application/vnd.apple.mpegurl",
-      "latency_ms": 2156,
-      "error": ""
-    },
-    {
-      "channel": "CCTV4",
-      "source": "wangxiaoer/综合直播",
-      "url": "http://173.208.212.130:8181/720p/cctv4.m3u8",
-      "alive": true,
-      "playable": false,
-      "kind": "hls",
-      "status_code": 206,
-      "content_type": "application/vnd.apple.mpegurl",
-      "latency_ms": 1151,
-      "error": ""
-    },
-    {
-      "channel": "CCTV8",
-      "source": "wangxiaoer/综合直播",
-      "url": "http://173.208.212.130:8181/720p/cctv8.m3u8",
-      "alive": true,
-      "playable": false,
-      "kind": "hls",
-      "status_code": 206,
-      "content_type": "application/vnd.apple.mpegurl",
-      "latency_ms": 1120,
-      "error": ""
-    },
-    {
-      "channel": "CCTV14",
-      "source": "wangxiaoer/综合直播",
-      "url": "http://173.208.212.130:8181/720p/cctv14.m3u8",
-      "alive": true,
-      "playable": false,
-      "kind": "hls",
-      "status_code": 206,
-      "content_type": "application/vnd.apple.mpegurl",
-      "latency_ms": 9967,
-      "error": ""
-    },
-    {
-      "channel": "CCTV15",
-      "source": "wangxiaoer/综合直播",
-      "url": "http://173.208.212.130:8181/720p/cctv15.m3u8",
-      "alive": true,
-      "playable": true,
-      "kind": "hls",
-      "status_code": 206,
-      "content_type": "application/vnd.apple.mpegurl",
-      "latency_ms": 2083,
-      "error": ""
-    },
-    {
-      "channel": "CCTV16",
-      "source": "wangxiaoer/综合直播",
-      "url": "http://173.208.212.130:8181/720p/cctv16.m3u8",
-      "alive": true,
-      "playable": false,
-      "kind": "hls",
-      "status_code": 206,
-      "content_type": "application/vnd.apple.mpegurl",
-      "latency_ms": 1142,
-      "error": ""
-    },
-    {
-      "channel": "CCTV17",
-      "source": "wangxiaoer/综合直播",
-      "url": "http://173.208.212.130:8181/720p/cctv17.m3u8",
-      "alive": true,
-      "playable": false,
-      "kind": "hls",
-      "status_code": 206,
-      "content_type": "application/vnd.apple.mpegurl",
-      "latency_ms": 5040,
-      "error": ""
-    },
-    {
-      "channel": "CCTV卫生健康",
-      "source": "wangxiaoer/综合直播",
-      "url": "http://173.208.212.130:8181/720p/wsjk.m3u8",
-      "alive": true,
-      "playable": false,
-      "kind": "hls",
-      "status_code": 206,
-      "content_type": "application/vnd.apple.mpegurl",
-      "latency_ms": 11061,
-      "error": ""
-    },
-    {
       "channel": "睛彩青少",
       "source": "wangxiaoer/综合直播",
       "url": "http://gslbserv.itv.cmvideo.cn:80/3000000020000011525/index.m3u8?channel-id=FifastbLive&Contentid=3000000020000011525&livemode=1&stbId=BingCha",
@@ -9286,55 +9166,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl",
-      "latency_ms": 253,
-      "error": ""
-    },
-    {
-      "channel": "睛彩青少",
-      "source": "wangxiaoer/综合直播",
-      "url": "http://gslbserv.itv.cmvideo.cn:80/3000000020000011525/index.m3u8?channel-id=FifastbLive&Contentid=3000000020000011525&livemode=1&stbId=YanG-1989",
-      "alive": true,
-      "playable": true,
-      "kind": "hls",
-      "status_code": 206,
-      "content_type": "application/vnd.apple.mpegurl",
-      "latency_ms": 607,
-      "error": ""
-    },
-    {
-      "channel": "湖南卫视",
-      "source": "wangxiaoer/综合直播",
-      "url": "http://173.208.212.130:8181/720p/hnws.m3u8",
-      "alive": true,
-      "playable": false,
-      "kind": "hls",
-      "status_code": 206,
-      "content_type": "application/vnd.apple.mpegurl",
-      "latency_ms": 1107,
-      "error": ""
-    },
-    {
-      "channel": "浙江卫视",
-      "source": "wangxiaoer/综合直播",
-      "url": "http://173.208.212.130:8181/720p/zjws.m3u8",
-      "alive": true,
-      "playable": false,
-      "kind": "hls",
-      "status_code": 206,
-      "content_type": "application/vnd.apple.mpegurl",
-      "latency_ms": 11163,
-      "error": ""
-    },
-    {
-      "channel": "江苏卫视",
-      "source": "wangxiaoer/综合直播",
-      "url": "http://173.208.212.130:8181/720p/jsws.m3u8",
-      "alive": true,
-      "playable": false,
-      "kind": "hls",
-      "status_code": 206,
-      "content_type": "application/vnd.apple.mpegurl",
-      "latency_ms": 10009,
+      "latency_ms": 1341,
       "error": ""
     },
     {
@@ -9342,59 +9174,11 @@
       "source": "wangxiaoer/综合直播",
       "url": "http://173.208.212.130:8181/720p/dfws.m3u8",
       "alive": true,
-      "playable": false,
+      "playable": true,
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl",
-      "latency_ms": 1033,
-      "error": ""
-    },
-    {
-      "channel": "北京卫视",
-      "source": "wangxiaoer/综合直播",
-      "url": "http://173.208.212.130:8181/720p/bjws.m3u8",
-      "alive": true,
-      "playable": false,
-      "kind": "hls",
-      "status_code": 206,
-      "content_type": "application/vnd.apple.mpegurl",
-      "latency_ms": 10204,
-      "error": ""
-    },
-    {
-      "channel": "深圳卫视",
-      "source": "wangxiaoer/综合直播",
-      "url": "http://173.208.212.130:8181/720p/szws.m3u8",
-      "alive": true,
-      "playable": false,
-      "kind": "hls",
-      "status_code": 206,
-      "content_type": "application/vnd.apple.mpegurl",
-      "latency_ms": 1076,
-      "error": ""
-    },
-    {
-      "channel": "广东卫视",
-      "source": "wangxiaoer/综合直播",
-      "url": "http://173.208.212.130:8181/720p/gdws.m3u8",
-      "alive": true,
-      "playable": false,
-      "kind": "hls",
-      "status_code": 206,
-      "content_type": "application/vnd.apple.mpegurl",
-      "latency_ms": 2882,
-      "error": ""
-    },
-    {
-      "channel": "安徽卫视",
-      "source": "wangxiaoer/综合直播",
-      "url": "http://173.208.212.130:8181/720p/ahws.m3u8",
-      "alive": true,
-      "playable": false,
-      "kind": "hls",
-      "status_code": 206,
-      "content_type": "application/vnd.apple.mpegurl",
-      "latency_ms": 11584,
+      "latency_ms": 1410,
       "error": ""
     },
     {
@@ -9402,11 +9186,11 @@
       "source": "wangxiaoer/综合直播",
       "url": "http://173.208.212.130:8181/720p/sdws.m3u8",
       "alive": true,
-      "playable": false,
+      "playable": true,
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl",
-      "latency_ms": 10139,
+      "latency_ms": 1350,
       "error": ""
     },
     {
@@ -9418,31 +9202,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl",
-      "latency_ms": 406,
-      "error": ""
-    },
-    {
-      "channel": "CGTN俄语",
-      "source": "wangxiaoer/Kimentanm",
-      "url": "https://0472.org/hls/cgtne.m3u8",
-      "alive": true,
-      "playable": false,
-      "kind": "hls",
-      "status_code": 200,
-      "content_type": "application/vnd.apple.mpegurl",
-      "latency_ms": 786,
-      "error": ""
-    },
-    {
-      "channel": "CGTN法语",
-      "source": "wangxiaoer/Kimentanm",
-      "url": "https://0472.org/hls/cgtnf.m3u8",
-      "alive": true,
-      "playable": false,
-      "kind": "hls",
-      "status_code": 200,
-      "content_type": "application/vnd.apple.mpegurl",
-      "latency_ms": 757,
+      "latency_ms": 487,
       "error": ""
     },
     {
@@ -9454,19 +9214,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl",
-      "latency_ms": 420,
-      "error": ""
-    },
-    {
-      "channel": "CGTN西语",
-      "source": "wangxiaoer/Kimentanm",
-      "url": "https://0472.org/hls/cgtnx.m3u8",
-      "alive": true,
-      "playable": true,
-      "kind": "hls",
-      "status_code": 200,
-      "content_type": "application/vnd.apple.mpegurl",
-      "latency_ms": 762,
+      "latency_ms": 411,
       "error": ""
     },
     {
@@ -9478,43 +9226,7 @@
       "kind": "hls",
       "status_code": 200,
       "content_type": "application/vnd.apple.mpegurl",
-      "latency_ms": 786,
-      "error": ""
-    },
-    {
-      "channel": "央视文化精品",
-      "source": "wangxiaoer/综合直播",
-      "url": "http://173.208.212.130:8181/720p/ysjp.m3u8",
-      "alive": true,
-      "playable": false,
-      "kind": "hls",
-      "status_code": 206,
-      "content_type": "application/vnd.apple.mpegurl",
-      "latency_ms": 10088,
-      "error": ""
-    },
-    {
-      "channel": "女性时尚",
-      "source": "wangxiaoer/综合直播",
-      "url": "http://173.208.212.130:8181/720p/nxss.m3u8",
-      "alive": true,
-      "playable": false,
-      "kind": "hls",
-      "status_code": 206,
-      "content_type": "application/vnd.apple.mpegurl",
-      "latency_ms": 1162,
-      "error": ""
-    },
-    {
-      "channel": "怀旧剧场",
-      "source": "wangxiaoer/综合直播",
-      "url": "http://173.208.212.130:8181/720p/hjjc.m3u8",
-      "alive": true,
-      "playable": true,
-      "kind": "hls",
-      "status_code": 206,
-      "content_type": "application/vnd.apple.mpegurl",
-      "latency_ms": 1933,
+      "latency_ms": 766,
       "error": ""
     },
     {
@@ -9526,19 +9238,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl",
-      "latency_ms": 368,
-      "error": ""
-    },
-    {
-      "channel": "第一剧场",
-      "source": "wangxiaoer/综合直播",
-      "url": "http://173.208.212.130:8181/720p/dyjc.m3u8",
-      "alive": true,
-      "playable": false,
-      "kind": "hls",
-      "status_code": 206,
-      "content_type": "application/vnd.apple.mpegurl",
-      "latency_ms": 2247,
+      "latency_ms": 437,
       "error": ""
     },
     {
@@ -9550,7 +9250,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl",
-      "latency_ms": 258,
+      "latency_ms": 329,
       "error": ""
     },
     {
@@ -9558,23 +9258,11 @@
       "source": "wangxiaoer/综合直播",
       "url": "http://173.208.212.130:8181/720p/fyjc.m3u8",
       "alive": true,
-      "playable": false,
-      "kind": "hls",
-      "status_code": 206,
-      "content_type": "application/vnd.apple.mpegurl",
-      "latency_ms": 1085,
-      "error": ""
-    },
-    {
-      "channel": "风云足球",
-      "source": "wangxiaoer/综合直播",
-      "url": "http://173.208.212.130:8181/720p/fyzq.m3u8",
-      "alive": true,
       "playable": true,
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl",
-      "latency_ms": 2178,
+      "latency_ms": 1081,
       "error": ""
     },
     {
@@ -9586,15 +9274,15 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl",
-      "latency_ms": 1133,
+      "latency_ms": 1184,
       "error": ""
     }
   ],
   "summary": {
-    "total": 799,
-    "alive": 715,
+    "total": 773,
+    "alive": 689,
     "unknown": 11,
     "dead": 73,
-    "playable": 597
+    "playable": 595
   }
 }

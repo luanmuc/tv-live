@@ -22,7 +22,8 @@ from sources_pipeline.common import ASSETS, DIST, FM_RAW
 from sources_pipeline.parsing import fetch, parse, parse_tvbox_lives
 
 TVBOX_URL = "https://9280.kstore.vip/newwex.json"
-MAX_NEW_LINES_PER_CHANNEL = 2
+MAX_NEW_LINES_PER_CHANNEL = 1
+MAX_LATENCY_MS = 1500
 
 
 def load_existing(path: pathlib.Path) -> tuple[str, list[str]]:
@@ -121,11 +122,15 @@ def select_lines(items: list[dict], existing_urls: set[str]) -> list[dict]:
     selected: list[dict] = []
     for std in sorted(by_channel, key=build_pack.channel_sort_key):
         candidates = by_channel[std]
-        playable = [it for it in candidates if it.get("playable") is True]
-        alive = [it for it in candidates if it.get("alive") is True]
-        pool = playable or alive
-        # 只补活线；没有活线就不动原有频道，避免把死链塞进包。
-        pool = [it for it in pool if it["url"] not in existing_urls]
+        # 只收真正拉过首个分片、且首字节不超过 1.5 秒的线。
+        # alive 只代表能连上，173.208.212.130 这类中转很多是 1~11 秒才响应，
+        # 收进来会被选线器当成“可用”线路，播放时表现为频繁卡顿。
+        pool = [
+            it for it in candidates
+            if it.get("playable") is True
+            and round(1000 * float(it.get("cost", 99))) <= MAX_LATENCY_MS
+            and it["url"] not in existing_urls
+        ]
         pool.sort(key=lambda it: (float(it.get("cost", 99)), str(it.get("source", ""))))
         selected.extend(pool[:MAX_NEW_LINES_PER_CHANNEL])
     return selected
