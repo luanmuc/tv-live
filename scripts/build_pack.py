@@ -58,40 +58,13 @@ VB_RAW = "https://raw.githubusercontent.com/vbskycn/iptv/master/tv/"
 YG_RAW = "https://raw.githubusercontent.com/YanG-1989/m3u/main/"
 
 CANDIDATES = [
-    ("fanmingming index", FM + "index.m3u"),
-    ("fanmingming itv", FM + "itv.m3u"),
-    ("fanmingming ipv6", FM + "ipv6.m3u"),
+    # 主力底包：自动采集/测速、实测存活率高
+    ("guovin result", "https://raw.githubusercontent.com/Guovin/iptv-api/gd/output/result.m3u"),
+    ("mzky checklist", "https://raw.githubusercontent.com/mzky/checklist/refs/heads/master/itvlist.m3u"),
+    ("vbskycn ipv4", VB_RAW + "iptv4.m3u"),
+    # 国际/港澳台与中文语言源，补覆盖
     ("iptv-org cn", IPTV_ORG + "cn.m3u"),
     ("iptv-org zho", "https://iptv-org.github.io/iptv/languages/zho.m3u"),
-    ("suxiang ipv4", SX_RAW + "ipv4.m3u"),
-    ("suxiang ipv6", SX_RAW + "ipv6.m3u"),
-    ("vbskycn ipv4", VB_RAW + "iptv4.m3u"),
-    ("yang gather", YG_RAW + "Gather.m3u"),
-    ("guovin result", "https://raw.githubusercontent.com/Guovin/iptv-api/gd/output/result.m3u"),
-    ("wwb521 live", "https://raw.githubusercontent.com/wwb521/live/main/tv.m3u"),
-    ("peterhchina v4", "https://peterhchina.github.io/iptv/IPTV-V4.m3u"),
-    ("et6jt3 ipv4", "https://ET6jt3.github.io/iptv/tv/iptv4.m3u"),
-    ("yonsm iptv", "https://yonsm.github.io/IPTV/iptv.m3u8"),
-    # 非 GitHub 的国内聚合站 / 自动更新站
-    ("zbds iptv4", "https://live.zbds.top/tv/iptv4.m3u"),
-    ("ibert cn", "https://m3u.ibert.me/cn.m3u"),
-    ("ibert o_s_cn", "https://m3u.ibert.me/o_s_cn.m3u"),
-    ("ibert o_all", "https://m3u.ibert.me/o_all.m3u"),
-    ("ibert fmml_itv", "https://m3u.ibert.me/fmml_itv.m3u"),
-    # hacks.tools / live.hacks.tools：非 GitHub、每 6 小时更新的国内分类源
-    ("hacks cctv", "https://live.hacks.tools/tv/ipv4/categories/央视频道.txt"),
-    ("hacks satellite", "https://live.hacks.tools/tv/ipv4/categories/卫视频道.txt"),
-    ("hacks local", "https://live.hacks.tools/tv/ipv4/categories/地方频道.txt"),
-    ("hacks sports", "https://live.hacks.tools/tv/ipv4/categories/体育频道.txt"),
-    ("hacks movie", "https://live.hacks.tools/tv/ipv4/categories/电影频道.txt"),
-    ("hacks documentary", "https://live.hacks.tools/tv/ipv4/categories/纪录频道.txt"),
-    ("hacks music", "https://live.hacks.tools/tv/ipv4/categories/音乐频道.txt"),
-    ("hacks opera", "https://live.hacks.tools/tv/ipv4/categories/戏曲频道.txt"),
-    ("hacks game", "https://live.hacks.tools/tv/ipv4/categories/游戏频道.txt"),
-    # 裤佬：非 GitHub 的每日直播源（TXT/M3U 混合内容）
-    ("kulao live", "https://iptv.445569.xyz/live.m3u"),
-    # 王小二：TVBox 配置，只取 lives 直播段（sites 点播段不参与直播包）
-    ("wangxiaoer tvbox", "https://9280.kstore.vip/newwex.json"),
 ]
 
 
@@ -144,7 +117,8 @@ def discovered_candidates(limit: int = 24) -> list[tuple[str, str]]:
 def collect() -> list[dict]:
     pool: dict[str, dict] = {}
     SOURCE_STATS.clear()
-    candidates = list(CANDIDATES) + discovered_candidates()
+    # 动态发现源暂停参与主包：未经过存活/带宽筛选，容易把慢线稀释进来。
+    candidates = list(CANDIDATES)
 
     # 50+ 个入口串行拉取会被慢站拖到几十分钟；并发抓取，但仍按入口顺序合并，
     # 这样重复线路的归属和 source-stats 统计保持稳定。
@@ -412,11 +386,22 @@ def deep_probe_all(items: list[dict]) -> list[dict]:
 
 def write_line_stats(items: list[dict], extra: list[dict] | None = None) -> None:
     DIST.mkdir(parents=True, exist_ok=True)
-    rows = []
+    # 同一 URL 可能同时来自内地源和港澳台兜底；包内只保留一条，明细也按 URL 去重。
+    uniq: dict[str, dict] = {}
     for it in (items + (extra or [])):
+        url = it.get("url", "")
+        old = uniq.get(url)
+        if old is None:
+            uniq[url] = it
+            continue
+        rank = lambda x: (x.get("playable") is True, x.get("alive") is True, -float(x.get("cost", 99) or 99))
+        if rank(it) > rank(old):
+            uniq[url] = it
+    rows = []
+    for it in uniq.values():
         rows.append(
             {
-                "channel": it.get("std") or it.get("name", ""),
+                "channel": it.get("std") or it.get("name") or it.get("channel", ""),
                 "source": it.get("source", "hkmotw"),
                 "url": it.get("url", ""),
                 "alive": it.get("alive"),
@@ -424,7 +409,11 @@ def write_line_stats(items: list[dict], extra: list[dict] | None = None) -> None
                 "kind": it.get("kind", ""),
                 "status_code": it.get("status_code"),
                 "content_type": it.get("content_type", ""),
-                "latency_ms": round(1000 * float(it.get("cost", 0))),
+                "latency_ms": (
+                    round(1000 * float(it["cost"]))
+                    if it.get("cost") is not None
+                    else int(it.get("latency_ms", 0))
+                ),
                 "error": it.get("error", ""),
             }
         )
@@ -490,13 +479,13 @@ def selection_rank(item: dict) -> tuple[int, int, float, str]:
 
 
 def pick_lines(cands: list[dict], limit: int) -> list[dict]:
-    """同频道选线：优先深检可拉，其次存活；完全没活线才留少量死链兜底。
-
-    同一 host 最多 2 条，尽量用不同源；活线之后最多再带 2 条未知/死链，
-    避免一份 12 条里 10 条都是死链。
-    """
+    """同频道选线：优先深检可拉，可拉线路足够时不再混入不可拉线路。"""
     ordered = sorted(cands, key=selection_rank)
-    alive = [it for it in ordered if it.get("alive") is True]
+    playable = [it for it in ordered if it.get("playable") is True]
+    alive_only = [
+        it for it in ordered
+        if it.get("alive") is True and it.get("playable") is not True
+    ]
     unknown = [it for it in ordered if it.get("alive") is None]
     dead = [it for it in ordered if it.get("alive") is False]
 
@@ -511,14 +500,15 @@ def pick_lines(cands: list[dict], limit: int) -> list[dict]:
         host_count[h] = host_count.get(h, 0) + 1
         return True
 
-    for it in alive:
+    for it in playable:
         add(it)
         if len(picked) >= limit:
             return picked
 
-    # 有活线：最多再带 2 条兜底；一条活线都没有：最多带 4 条备用
-    fallback = 2 if picked else min(4, limit)
-    for it in unknown + dead:
+    # 已有可拉线路时不再混入不可拉线路：换线只在可拉线路之间切。
+    # 一条可拉线路都没有的频道，才留 2 条活线/死链兜底。
+    fallback = 0 if picked else 2
+    for it in alive_only + unknown + dead:
         if len(picked) >= limit or fallback <= 0:
             break
         if add(it):
@@ -596,29 +586,6 @@ def collect_hkmotw() -> list[dict]:
             if "[Geo-blocked]" in it["raw_name"] or it["group"].lower() == "shop":
                 continue
             add(cn, it["url"], it["logo"])
-
-    extra = [
-        ("suxiang ipv4", SX_RAW + "ipv4.m3u"),
-        ("suxiang ipv6", SX_RAW + "ipv6.m3u"),
-        ("vbskycn ipv4", VB_RAW + "iptv4.m3u"),
-        ("yang gather", YG_RAW + "Gather.m3u"),
-    ]
-    for label, url in extra:
-        try:
-            text = fetch(url)
-        except Exception as exc:  # noqa: BLE001
-            print(f"  [警告] 港澳台补充源 {label} 拉取失败：{exc}")
-            continue
-        hit = 0
-        for it in parse(text):
-            if "[Geo-blocked]" in it["raw_name"] or it["group"].lower() == "shop":
-                continue
-            cn = match_hkmotw(it["raw_name"]) or match_hkmotw(it.get("tvg_name", ""))
-            if not cn:
-                continue
-            add(cn, it["url"], it["logo"])
-            hit += 1
-        print(f"  {label}: 港澳台 +{hit}")
 
     for name, urls in HKMOTW_BACKUP.items():
         for u in urls:
@@ -704,6 +671,14 @@ def build(items: list[dict]) -> None:
     for it in items:
         by_channel.setdefault(it["std"], []).append(it)
 
+    # 频道白名单来自 1.4.15 正式包：只换线路，不把地方/专题台一次性灌进用户频道表。
+    whitelist_path = ROOT / "sources" / "channel_whitelist.txt"
+    if whitelist_path.exists():
+        allowed = {ln.strip() for ln in whitelist_path.read_text(encoding="utf-8").splitlines() if ln.strip()}
+        before = len(by_channel)
+        by_channel = {std: lines for std, lines in by_channel.items() if std in allowed}
+        print(f"  频道白名单保留 {len(by_channel)}/{before} 个")
+
     # 先按存活/延迟取稍宽的候选池，深检后再按 playable 定稿。
     # 这样不会因为前 12 条恰好都是“能连上但分片拉不动”而把可播线路挤掉。
     pools: dict[str, list[dict]] = {}
@@ -725,6 +700,7 @@ def build(items: list[dict]) -> None:
     print(f"  分片可拉取 {playable}/{len(picked)} 条")
 
     blocks = []
+    used_urls: set[str] = set()
     for std, lines in selected.items():
         if std in KIDS_CHANNELS:
             group = "少儿频道"
@@ -733,6 +709,10 @@ def build(items: list[dict]) -> None:
         else:
             group = "卫视"
         for it in lines:
+            # 同一 URL 只归一个频道，避免跨频道重复线路被误当成备用线。
+            if it["url"] in used_urls:
+                continue
+            used_urls.add(it["url"])
             logo = it["logo"] or f"{FM_RAW}/tv/{std.upper()}.png"
             block = [
                 extinf_line(std, display_name(std), logo, group, it),
@@ -742,6 +722,29 @@ def build(items: list[dict]) -> None:
             blocks.append("\n".join(block))
 
     header = f'#EXTM3U x-tvg-url="{FM_RAW}/e.xml"'
+    # 少数频道只在旧包里还有可用线路（如河北4K、睛彩青少），作为静态补丁保留。
+    pinned_path = ROOT / "sources" / "pinned" / "legacy-extra.m3u"
+    pinned_blocks: list[str] = []
+    if pinned_path.exists():
+        cur: list[str] = []
+        for ln in pinned_path.read_text(encoding="utf-8").splitlines()[1:]:
+            if not ln.strip():
+                continue
+            if ln.startswith("#EXTINF"):
+                if cur:
+                    pinned_blocks.append("\n".join(cur))
+                cur = [ln]
+            else:
+                cur.append(ln)
+                if not ln.startswith("#"):
+                    pinned_blocks.append("\n".join(cur))
+                    cur = []
+        if cur:
+            pinned_blocks.append("\n".join(cur))
+        existing_urls = {b.splitlines()[-1] for b in blocks}
+        added = [b for b in pinned_blocks if b.splitlines()[-1] not in existing_urls]
+        blocks.extend(added)
+        print(f"  静态补丁频道 {len({b.splitlines()[0].split(',')[-1].strip() for b in added})} 个 / {len(added)} 条")
     DIST.mkdir(parents=True, exist_ok=True)
     out = DIST / "pack-cctv-satellite.m3u"
     existing = {b.splitlines()[-1] for b in blocks}
@@ -754,6 +757,14 @@ def build(items: list[dict]) -> None:
 
     final_urls = {b.splitlines()[-1] for b in blocks}
     final_lines = [it for it in (items + hk_items) if it.get("url") in final_urls]
+    pinned_stats_path = ROOT / "sources" / "pinned" / "legacy-stats.json"
+    if pinned_stats_path.exists():
+        try:
+            pinned_stats = json.loads(pinned_stats_path.read_text(encoding="utf-8")).get("lines", [])
+        except Exception:
+            pinned_stats = []
+        have = {it.get("url") for it in final_lines}
+        final_lines.extend(x for x in pinned_stats if x.get("url") in final_urls and x.get("url") not in have)
     write_line_stats(final_lines)
     ASSETS.mkdir(parents=True, exist_ok=True)
     (ASSETS / out.name).write_bytes(out.read_bytes())

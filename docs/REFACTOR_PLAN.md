@@ -1,7 +1,7 @@
 # 电视台 / tv-live 架构评审与重构执行清单
 
 > 基线：`main` / `7c41fde`（1.4.10）  
-> 批次 1～10 已同步到 `main`；批次 10 为 1.4.15 王小二坏线清理版本。
+> 批次 1～11 已同步到 `main`；批次 11 为 1.4.16 源池重做版本。
 > 目的：把已经确认的问题固定下来，按批次执行、逐项勾选，避免后续只做“看得见的功能”而漏掉结构性债。  
 > 原则：不推倒重写；先封风险，再做可测试性，最后迁移 UI。每个批次都必须能单独编译、可回滚。
 
@@ -200,6 +200,15 @@ APK assets → BuiltinSources → 本地 m3u → IptvRepository
 - [x] CCTV卫生健康只有 11 秒响应的线，暂不收入。
 - [x] 版本 1.4.15 / versionCode 20。
 
+### 批次 11：源池重做
+
+- [x] 主源收敛为 Guovin/iptv-api、mzky/checklist、vbskycn/iptv，iptv-org 补国际/港澳台。
+- [x] 移除 suxiang、wwb521、fanmingming、ibert、hacks、kulao、zbds、yonsm 等固定入口，动态发现源暂停参与主包。
+- [x] 保留 1.4.15 的 100 频道白名单；河北4K、睛彩青少、炫动卡通、台视新闻用静态补丁保留。
+- [x] 选线改为“有可拉分片就不混入不可拉线路”，整台无可拉线路才留 2 条兜底。
+- [x] 包内 100 频道 / 472 条线路，深检可拉 429 条（90.9%）。
+- [x] 版本 1.4.16 / versionCode 21。
+
 ## 3. 执行记录
 
 | 日期 | 批次 | 改动 | 验证 | 备注 |
@@ -218,6 +227,7 @@ APK assets → BuiltinSources → 本地 m3u → IptvRepository
 | 2026-11-28 | 批次 8 / v1.4.13 | 线路探测记录首字节延迟、按延迟选最快活线；播放中连续缓冲 4 秒自动换线（每轮 2 次）；Media3 10～30 秒缓冲 + 跨协议重定向；IJK packet buffering + 12MB；设置页显示平均延迟 | `PlaybackCoordinatorTest` 11 项、`:core:data`/`:core:util`/`:feature:live`/`:tv` 单测通过；`:tv:lintOriginalRelease` 0 error/26 warning；云端 run 46130714142 成功；APK 1.4.13 / versionCode 18，Release v1.4.13 已发布 | CDN `https://aka.doubaocdn.com/s/QmTrNmCVBc`；加速为客户端选线/缓冲优化，不改变源站带宽 |
 | 2026-12-03 | 批次 9 / v1.4.14 | 王小二 TVBox `lives` 直播段接入；只补测活线路，新增 CCTV卫生健康、河北4K、苏州4K、睛彩青少；卡顿换线冷却 30 秒、稳定 60 秒后重置、卡顿检测 6 秒 | 源包 799 条 / 109 频道，新增 36 条活线；Python 10 项、`:feature:live`/`:tv` 单测通过；云端 run 47022744993 成功 | 不接 `sites` 点播段；睛彩广场舞/竞技/篮球排除；上线后发现 24 条深检不可拉、26 条首字节 >1 秒 |
 | 2026-12-03 | 批次 10 / v1.4.15 | 剔除王小二坏线，只留 10 条可拉分片且首字节 ≤1.5 秒的线路；CCTV卫生健康暂不收入 | 源包 773 条 / 100 频道；Python 10 项通过；待云端构建 | 解决 1.4.14 新线被误判为可用导致的卡顿 |
+| 2026-12-03 | 批次 11 / v1.4.16 | 源池收敛到 Guovin + mzky + vbskycn + iptv-org；100 频道白名单；有可拉线路时不再混入不可拉线路 | 源包 472 条 / 100 频道，可拉 429 条（90.9%）；待云端构建 | 直接针对“播放几秒就卡、频繁换线”的坏线来源 |
 | 2026-11-28 | 批次 7 / v1.4.12 | `sources_pipeline` 拆包、频道别名统一、`Configs` 读取迁移、新增/已有源自签名 TLS 开关、`contentVersion` 跳过重复下载、`:tv` 导航测试 + lint、版本 1.4.12 | unittest 8 项、`:tv:testOriginalReleaseUnitTest`、`:tv:lintOriginalRelease`（0 error/26 warning）通过；云端 run 46127411932 成功；APK 1.4.12 / versionCode 17，签名 SHA-256 `65:E9:...:10:CB`；Release v1.4.12 已发布 | v1.4.11 为中间包，最终以 v1.4.12 交付；CDN `https://aka.doubaocdn.com/s/UAc5Fq8CJf` |
 | 2026-11-28 | 批次 6 | 源清单按 APK 签名证书签名；App 先验签再逐文件校验 SHA-256；新增 `sign_sources.py`；build/refresh 两条 workflow 均接入；SEC-07 随云同步字段删除关闭 | `SourceManifestTest` 3 项通过；`:core:data`/`:core:util`/`:feature:live` 单测通过；`:tv:compileOriginalReleaseKotlin` 通过；云端 run 46121470785 成功；APK 内清单 `Verified OK` | 源清单签名使用现有 APK keystore，不新增密钥；APK 版本仍为 1.4.10 |
 

@@ -1,0 +1,88 @@
+{
+  "lines": [
+    {
+      "channel": "炫动卡通",
+      "source": "ibert o_s_cn",
+      "url": "http://223.110.245.139/PLTV/4/224/3221226388/index.m3u8",
+      "alive": false,
+      "playable": null,
+      "kind": "error",
+      "status_code": null,
+      "content_type": "",
+      "latency_ms": 16412,
+      "error": "<urlopen error timed out>"
+    },
+    {
+      "channel": "炫动卡通",
+      "source": "crawl raw.githubusercontent.com#3",
+      "url": "http://49.234.31.101:7033/tsfile/live/1039_1.m3u8?key=txiptv&playlive=1&authid=0",
+      "alive": true,
+      "playable": true,
+      "kind": "hls",
+      "status_code": 206,
+      "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
+      "latency_ms": 539,
+      "error": ""
+    },
+    {
+      "channel": "睛彩青少",
+      "source": "wangxiaoer/综合直播",
+      "url": "http://gslbserv.itv.cmvideo.cn:80/3000000020000011525/index.m3u8?channel-id=FifastbLive&Contentid=3000000020000011525&livemode=1&stbId=BingCha",
+      "alive": true,
+      "playable": true,
+      "kind": "hls",
+      "status_code": 206,
+      "content_type": "application/vnd.apple.mpegurl",
+      "latency_ms": 1341,
+      "error": ""
+    },
+    {
+      "channel": "河北4K",
+      "source": "wangxiaoer/Kimentanm",
+      "url": "https://event.pull.hebtv.com:443/live/live101.m3u8",
+      "alive": true,
+      "playable": true,
+      "kind": "hls",
+      "status_code": 206,
+      "content_type": "application/vnd.apple.mpegurl",
+      "latency_ms": 437,
+      "error": ""
+    },
+    {
+      "channel": "华视",
+      "source": "hkmotw",
+      "url": "http://litv.zapi.us.kg/?id=4gtv-4gtv052",
+      "alive": false,
+      "playable": null,
+      "kind": "error",
+      "status_code": null,
+      "content_type": "",
+      "latency_ms": 762,
+      "error": "<urlopen error [Errno -2] Name or service not known>"
+    },
+    {
+      "channel": "华视",
+      "source": "hkmotw",
+      "url": "http://222.128.55.152:9080/live/hs.m3u8",
+      "alive": false,
+      "playable": null,
+      "kind": "error",
+      "status_code": null,
+      "content_type": "",
+      "latency_ms": 907,
+      "error": "<urlopen error [Errno 111] Connection refused>"
+    },
+    {
+      "channel": "台视新闻",
+      "source": "hkmotw",
+      "url": "https://live.wcetv.com/hls/master-ttvnews.m3u8",
+      "alive": true,
+      "playable": true,
+      "kind": "hls",
+      "status_code": 206,
+      "content_type": "application/vnd.apple.mpegurl",
+      "latency_ms": 349,
+      "error": ""
+    }
+  ]
+}
