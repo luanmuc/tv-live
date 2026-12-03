@@ -90,7 +90,7 @@ fun MainContent(
             mainContentState.handlePlayerError()
         }
     }
-    // 播放中连续缓冲超过 4 秒就换到延迟更低的线路；起播缓冲不触发。
+    // 播放中连续缓冲超过 6 秒才换线；起播缓冲不触发，避免刚打开就跳线。
     LaunchedEffect(
         videoPlayerState.isBuffering,
         videoPlayerState.hasPlayedOnce,
@@ -99,17 +99,16 @@ fun MainContent(
         if (!videoPlayerState.isBuffering || !videoPlayerState.hasPlayedOnce || videoPlayerState.error != null) {
             return@LaunchedEffect
         }
-        delay(4_000)
+        delay(6_000)
         while (
             videoPlayerState.isBuffering &&
             videoPlayerState.hasPlayedOnce &&
             videoPlayerState.error == null
         ) {
             if (!mainContentState.handlePlayerStall()) break
-            delay(4_000)
+            delay(6_000)
         }
     }
-
     val channelNumberSelectState = rememberChannelNumberSelectState {
         val idx = it.toInt() - 1
         filteredChannelGroupListProvider().channelList.getOrNull(idx)?.let { channel ->

@@ -48,8 +48,10 @@ from sources_pipeline.common import (
     PROBE_WORKERS,
     ROOT,
     SOURCE_STATS,
+    UA,
 )
-from sources_pipeline.parsing import clean_url, fetch, parse, parse_txt, valid_url
+from sources_pipeline.parsing import clean_url, fetch, parse, parse_tvbox_lives, parse_txt, valid_url
+from hkmotw_ids import HKMOTW, HKMOTW_BACKUP, HKMOTW_GROUP, HKMOTW_ORDER
 
 SX_RAW = "https://raw.githubusercontent.com/suxuang/myIPTV/main/"
 VB_RAW = "https://raw.githubusercontent.com/vbskycn/iptv/master/tv/"
@@ -88,6 +90,8 @@ CANDIDATES = [
     ("hacks game", "https://live.hacks.tools/tv/ipv4/categories/游戏频道.txt"),
     # 裤佬：非 GitHub 的每日直播源（TXT/M3U 混合内容）
     ("kulao live", "https://iptv.445569.xyz/live.m3u"),
+    # 王小二：TVBox 配置，只取 lives 直播段（sites 点播段不参与直播包）
+    ("wangxiaoer tvbox", "https://9280.kstore.vip/newwex.json"),
 ]
 
 
@@ -151,10 +155,7 @@ def collect() -> list[dict]:
         except Exception as exc:  # noqa: BLE001
             return label, url, None, str(exc)[:300]
 
-    with futures.ThreadPoolExecutor(max_workers=8) as pool_exec:
-        fetched = list(pool_exec.map(fetch_one, candidates))
-
-    for label, url, text, error in fetched:
+    def ingest(label: str, url: str, text: str) -> None:
         st = {
             "label": label,
             "url": url,
@@ -165,16 +166,12 @@ def collect() -> list[dict]:
             "error": "",
         }
         SOURCE_STATS[label] = st
-        if text is None:
-            st["error"] = error
-            print(f"  [警告] {label} 拉取失败：{error}")
-            continue
         try:
             items = parse(text)
         except Exception as exc:  # noqa: BLE001
             st["error"] = str(exc)[:300]
             print(f"  [警告] {label} 解析失败：{exc}")
-            continue
+            return
         st["fetched"] = len(items)
         kept = 0
         for it in items:
@@ -195,6 +192,65 @@ def collect() -> list[dict]:
             f"  {label}: {len(items)} 条，新增 {kept} 条"
             f"（匹配 {st['matched']}，重复 {st['duplicate']}）"
         )
+
+    with futures.ThreadPoolExecutor(max_workers=8) as pool_exec:
+        fetched = list(pool_exec.map(fetch_one, candidates))
+
+    for label, url, text, error in fetched:
+        if text is None:
+            SOURCE_STATS[label] = {
+                "label": label,
+                "url": url,
+                "fetched": 0,
+                "matched": 0,
+                "new": 0,
+                "duplicate": 0,
+                "error": error,
+            }
+            print(f"  [警告] {label} 拉取失败：{error}")
+            continue
+
+        # 王小二这类 TVBox 配置：lives 才是直播入口，sites 是点播站点，跳过。
+        if url.lower().endswith(".json") or text.lstrip().startswith("{"):
+            try:
+                lives = parse_tvbox_lives(text)
+            except Exception as exc:  # noqa: BLE001
+                SOURCE_STATS[label] = {
+                    "label": label,
+                    "url": url,
+                    "fetched": 0,
+                    "matched": 0,
+                    "new": 0,
+                    "duplicate": 0,
+                    "error": str(exc)[:300],
+                }
+                print(f"  [警告] {label} TVBox 配置解析失败：{exc}")
+                continue
+            print(f"  {label}: TVBox 配置，发现 {len(lives)} 个直播入口")
+            for live in lives:
+                sub_label = f"{label}/{live['name']}"
+                try:
+                    sub_text = fetch(
+                        live["url"],
+                        timeout=FETCH_TIMEOUT,
+                        user_agent=live.get("ua") or None,
+                    )
+                except Exception as exc:  # noqa: BLE001
+                    SOURCE_STATS[sub_label] = {
+                        "label": sub_label,
+                        "url": live["url"],
+                        "fetched": 0,
+                        "matched": 0,
+                        "new": 0,
+                        "duplicate": 0,
+                        "error": str(exc)[:300],
+                    }
+                    print(f"  [警告] {sub_label} 拉取失败：{exc}")
+                    continue
+                ingest(sub_label, live["url"], sub_text)
+            continue
+
+        ingest(label, url, text)
     return list(pool.values())
 
 

@@ -68,6 +68,7 @@ class MainContentState(
     val currentPlaybackEpgProgramme get() = _currentPlaybackEpgProgramme
 
     private var _tempChannelScreenHideJob: Job? = null
+    private var _stablePlaybackResetJob: Job? = null
 
     private var _isTempChannelScreenVisible by mutableStateOf(false)
     var isTempChannelScreenVisible
@@ -153,12 +154,13 @@ class MainContentState(
             LineHealth.mark(currentChannelLine.url, true)
             settingsViewModel.iptvChannelLinePlayableUrlList += currentChannelLine.url
             settingsViewModel.iptvChannelLinePlayableHostList += currentChannelLine.url.urlHost()
-            resetAutoSwitchLine()
+            scheduleStablePlaybackReset()
         }
 
         videoPlayerState.onError {
             if (_currentPlaybackEpgProgramme != null) return@onError
 
+            cancelStablePlaybackReset()
             LineHealth.mark(currentChannelLine.url, false)
             settingsViewModel.iptvChannelLinePlayableUrlList -= currentChannelLine.url
             settingsViewModel.iptvChannelLinePlayableHostList -= currentChannelLine.url.urlHost()
@@ -278,7 +280,10 @@ class MainContentState(
     ) {
         settingsViewModel.iptvChannelLastPlay = channel
 
-        if (channel != _currentChannel) playbackCoordinator.reset()
+        if (channel != _currentChannel) {
+            playbackCoordinator.reset()
+            _stablePlaybackResetJob?.cancel()
+        }
 
         if (channel == _currentChannel && lineIdx == _currentChannelLineIdx && playbackEpgProgramme == _currentPlaybackEpgProgramme) return
 
@@ -321,8 +326,28 @@ class MainContentState(
         }
     }
 
-    /** 播放成功，允许下次重新自动换线 */
+    /**
+     * 播放稳定 60 秒后才清空换线次数。
+     *
+     * 不能在 onReady 立即 reset：线路刚 ready 就报错/卡顿时会把次数清掉，
+     * 导致在整组线路之间无限循环换线。
+     */
+    private fun scheduleStablePlaybackReset() {
+        _stablePlaybackResetJob?.cancel()
+        _stablePlaybackResetJob = coroutineScope.launch {
+            delay(60_000)
+            playbackCoordinator.reset()
+        }
+    }
+
+    private fun cancelStablePlaybackReset() {
+        _stablePlaybackResetJob?.cancel()
+        _stablePlaybackResetJob = null
+    }
+
+    /** 保留给外部显式重置（例如用户手动切台）。 */
     fun resetAutoSwitchLine() {
+        _stablePlaybackResetJob?.cancel()
         playbackCoordinator.reset()
     }
 
@@ -345,6 +370,7 @@ class MainContentState(
             PlaybackCoordinator.Decision.Ignored -> return
             PlaybackCoordinator.Decision.Exhausted -> {
                 log.d("线路全部不可用：${_currentChannel.name}")
+                Snackbar.show("线路全部不可用，已停止自动换线；请检查网络或换源")
             }
 
             is PlaybackCoordinator.Decision.Switch -> {
@@ -376,11 +402,12 @@ class MainContentState(
             PlaybackCoordinator.Decision.Ignored -> true
             PlaybackCoordinator.Decision.Exhausted -> {
                 log.d("线路持续卡顿，暂停自动换线：${_currentChannel.name}")
-                Snackbar.show("线路持续卡顿，已暂停自动换线")
+                Snackbar.show("线路持续卡顿，已暂停自动换线；多频道同时这样通常是网络问题")
                 false
             }
 
             is PlaybackCoordinator.Decision.Switch -> {
+                cancelStablePlaybackReset()
                 log.d("播放卡顿，自动换线到 ${_currentChannel.name} 第 ${decision.lineIndex + 1}/${decision.total} 条")
                 Snackbar.show("线路卡顿，自动切换到线路 ${decision.lineIndex + 1}/${decision.total}")
                 changeCurrentChannel(_currentChannel, decision.lineIndex, _currentPlaybackEpgProgramme)

@@ -55,11 +55,38 @@ class SourcesPipelinePackageTest(unittest.TestCase):
         self.assertEqual("CCTV5+", channels.standard_name("CCTV5+"))
         self.assertIsNone(channels.standard_name("不存在的频道"))
 
+    def test_tv_station_aliases_for_wangxiaoer(self) -> None:
+        self.assertEqual("CCTV4", channels.standard_name("CCTV4亚洲"))
+        self.assertEqual("CCTV卫生健康", channels.standard_name("CCTV卫生健康"))
+        self.assertEqual("河北4K", channels.standard_name("河北4K"))
+        self.assertEqual("苏州4K", channels.standard_name("苏州4K"))
+        self.assertEqual("睛彩青少", channels.standard_name("睛彩青少"))
+        self.assertIsNone(channels.standard_name("睛彩广场舞"))
+        self.assertIsNone(channels.standard_name("睛彩竞技"))
+        self.assertIsNone(channels.standard_name("睛彩篮球"))
+
     def test_parsing_helpers(self) -> None:
         self.assertEqual("http://a/b.m3u8", parsing.clean_url("http://a/b.m3u8|User-Agent=x"))
         self.assertFalse(parsing.valid_url("file:///etc/passwd"))
         items = parsing.parse("#EXTM3U\n#EXTINF:-1,CCTV1\nhttp://a/1.m3u8\n")
         self.assertEqual("CCTV1", items[0]["raw_name"])
+
+    def test_parse_tvbox_lives_skips_vod_and_bad_urls(self) -> None:
+        import json
+
+        payload = json.dumps({
+            "sites": [{"key": "vod", "name": "点播站"}],
+            "lives": [
+                {"name": "综合直播", "url": "http://a/live.php", "ua": "UA/1"},
+                {"name": "坏地址", "url": "file:///etc/passwd"},
+            ],
+        })
+        lives = parsing.parse_tvbox_lives(payload)
+        self.assertEqual([{
+            "name": "综合直播",
+            "url": "http://a/live.php",
+            "ua": "UA/1",
+        }], lives)
 
     def test_cli_entry_still_imports(self) -> None:
         self.assertTrue(callable(build_pack.main))

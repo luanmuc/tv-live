@@ -67,7 +67,7 @@ def _load_channel_aliases() -> dict[str, str]:
 
 CHANNEL_ALIAS = _load_channel_aliases()
 
-KIDS_ORDER = ["CCTV14", "金鹰卡通", "卡酷少儿", "优漫卡通", "嘉佳卡通", "哈哈炫动", "炫动卡通", "动漫秀场"]
+KIDS_ORDER = ["CCTV14", "金鹰卡通", "卡酷少儿", "优漫卡通", "嘉佳卡通", "哈哈炫动", "炫动卡通", "动漫秀场", "睛彩青少"]
 KIDS_CHANNELS = set(KIDS_ORDER)
 
 # 卫视显示顺序：先一线卫视，再按大区，最后教育台

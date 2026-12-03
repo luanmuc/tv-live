@@ -107,7 +107,7 @@ class PlaybackCoordinator(
 
     companion object {
         const val DEFAULT_COOLDOWN_MS = 1000L
-        const val DEFAULT_STALL_COOLDOWN_MS = 12_000L
+        const val DEFAULT_STALL_COOLDOWN_MS = 30_000L
         const val MAX_STALL_ATTEMPTS = 2
     }
 }
