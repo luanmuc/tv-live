@@ -1,16 +1,52 @@
 {
-  "generated_at": "2026-12-03T10:05:39+00:00",
+  "generated_at": "2026-12-03T20:09:03+00:00",
   "lines": [
     {
-      "channel": "CCTV3",
+      "channel": "CCTV1",
       "source": "guovin result",
-      "url": "http://74.91.26.218:82/live/cctv3hd.m3u8",
+      "url": "http://74.91.26.218:82/live/cctv1hd.m3u8",
       "alive": true,
       "playable": true,
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl",
-      "latency_ms": 2195,
+      "latency_ms": 67,
+      "error": ""
+    },
+    {
+      "channel": "CCTV4",
+      "source": "guovin result",
+      "url": "http://173.208.212.130:8181/1080p/cctv4.m3u8",
+      "alive": true,
+      "playable": true,
+      "kind": "hls",
+      "status_code": 206,
+      "content_type": "application/vnd.apple.mpegurl",
+      "latency_ms": 82,
+      "error": ""
+    },
+    {
+      "channel": "CCTV5+",
+      "source": "guovin result",
+      "url": "http://223.78.65.165:9901/tsfile/live/0006_1.m3u8?key=txiptv&playlive=1&authid=0",
+      "alive": true,
+      "playable": true,
+      "kind": "hls",
+      "status_code": 206,
+      "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
+      "latency_ms": 3832,
+      "error": ""
+    },
+    {
+      "channel": "CCTV5+",
+      "source": "guovin result",
+      "url": "http://120.76.248.139/live/bfgd/4200000246.m3u8",
+      "alive": true,
+      "playable": true,
+      "kind": "hls",
+      "status_code": 200,
+      "content_type": "text/html; charset=utf-8",
+      "latency_ms": 449,
       "error": ""
     },
     {
@@ -22,7 +58,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl",
-      "latency_ms": 1184,
+      "latency_ms": 61,
       "error": ""
     },
     {
@@ -34,7 +70,55 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl",
-      "latency_ms": 2258,
+      "latency_ms": 67,
+      "error": ""
+    },
+    {
+      "channel": "CCTV13",
+      "source": "guovin result",
+      "url": "http://120.76.248.139/live/bfgd/4200000067.m3u8",
+      "alive": true,
+      "playable": true,
+      "kind": "hls",
+      "status_code": 200,
+      "content_type": "text/html; charset=utf-8",
+      "latency_ms": 442,
+      "error": ""
+    },
+    {
+      "channel": "CCTV17",
+      "source": "guovin result",
+      "url": "https://live.264788.xyz/channel/cctv17?streamid=348c8c0c04a6d2b900e5a3bcb4af8ce1&livekey=01WgOR41rriMmMkzNsd0UoaxJRwetZdxIvtVk",
+      "alive": true,
+      "playable": true,
+      "kind": "ts",
+      "status_code": 200,
+      "content_type": "video/mp4",
+      "latency_ms": 1178,
+      "error": ""
+    },
+    {
+      "channel": "CCTV17",
+      "source": "guovin result",
+      "url": "https://live.264788.xyz/channel/cctv17?streamid=f9c36f1e95b5b35eac89cc89583e7c0a&livekey=01WgOR41rriMmMkzNsd0UoaxJRwetZdxIvtVk",
+      "alive": true,
+      "playable": true,
+      "kind": "ts",
+      "status_code": 200,
+      "content_type": "video/mp4",
+      "latency_ms": 1207,
+      "error": ""
+    },
+    {
+      "channel": "CETV1",
+      "source": "guovin result",
+      "url": "http://120.76.248.139/live/bfgd/4200000135.m3u8",
+      "alive": true,
+      "playable": true,
+      "kind": "hls",
+      "status_code": 200,
+      "content_type": "text/html; charset=utf-8",
+      "latency_ms": 440,
       "error": ""
     },
     {
@@ -46,7 +130,7 @@
       "kind": "error",
       "status_code": null,
       "content_type": "",
-      "latency_ms": 606,
+      "latency_ms": 1252,
       "error": "HTTP Error 660: "
     },
     {
@@ -64,25 +148,37 @@
     {
       "channel": "风云音乐",
       "source": "guovin result",
-      "url": "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=fyyy",
+      "url": "https://live.264788.xyz/channel/fengyunyinyue?streamid=be37d16b874e7ba11dd383d7ecd75752&livekey=01WgOR41rriMmMkzNsd0UoaxJRwetZdxIvtVk",
       "alive": true,
-      "playable": false,
-      "kind": "hls",
-      "status_code": 206,
-      "content_type": "application/vnd.apple.mpegurl",
-      "latency_ms": 1596,
+      "playable": true,
+      "kind": "ts",
+      "status_code": 200,
+      "content_type": "video/mp4",
+      "latency_ms": 1103,
       "error": ""
     },
     {
       "channel": "风云音乐",
       "source": "guovin result",
-      "url": "http://38.75.136.137:98/gslb/dsdqpub/fyyy.m3u8?auth=testpub",
+      "url": "https://live.264788.xyz/channel/fengyunyinyue?streamid=1b41fb9153cba3ee19bd5d1b323da27e&livekey=01WgOR41rriMmMkzNsd0UoaxJRwetZdxIvtVk",
       "alive": true,
-      "playable": false,
-      "kind": "hls",
-      "status_code": 206,
-      "content_type": "application/vnd.apple.mpegurl",
-      "latency_ms": 10309,
+      "playable": true,
+      "kind": "ts",
+      "status_code": 200,
+      "content_type": "video/mp4",
+      "latency_ms": 1129,
+      "error": ""
+    },
+    {
+      "channel": "风云剧场",
+      "source": "guovin result",
+      "url": "https://live.264788.xyz/channel/fengyunjuchang?streamid=31e7b5b7032d25dd215a4069cdee1a48&livekey=01WgOR41rriMmMkzNsd0UoaxJRwetZdxIvtVk",
+      "alive": true,
+      "playable": true,
+      "kind": "ts",
+      "status_code": 200,
+      "content_type": "video/mp4",
+      "latency_ms": 1087,
       "error": ""
     },
     {
@@ -90,24 +186,12 @@
       "source": "guovin result",
       "url": "http://173.208.212.130:8181/720p/fyjc.m3u8",
       "alive": true,
-      "playable": false,
+      "playable": true,
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl",
-      "latency_ms": 4997,
+      "latency_ms": 68,
       "error": ""
-    },
-    {
-      "channel": "风云剧场",
-      "source": "guovin result",
-      "url": "https://hls-gateway.vpstv.net/streams/708861.m3u8",
-      "alive": false,
-      "playable": null,
-      "kind": "error",
-      "status_code": null,
-      "content_type": "",
-      "latency_ms": 2209,
-      "error": "HTTP Error 403: Forbidden"
     },
     {
       "channel": "广东卫视",
@@ -118,19 +202,19 @@
       "kind": "ts",
       "status_code": 206,
       "content_type": "video/mp4",
-      "latency_ms": 349,
+      "latency_ms": 632,
       "error": ""
     },
     {
-      "channel": "浙江卫视",
+      "channel": "广东卫视",
       "source": "guovin result",
-      "url": "https://ali-m-l.cztv.com/channels/lantian/channel001/1080p.m3u8",
+      "url": "http://120.76.248.139/live/bfgd/4200000092.m3u8",
       "alive": true,
       "playable": true,
       "kind": "hls",
-      "status_code": 206,
-      "content_type": "application/x-mpegurl",
-      "latency_ms": 385,
+      "status_code": 200,
+      "content_type": "text/html; charset=utf-8",
+      "latency_ms": 437,
       "error": ""
     },
     {
@@ -142,7 +226,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/x-mpegurl",
-      "latency_ms": 115,
+      "latency_ms": 1101,
       "error": ""
     },
     {
@@ -154,7 +238,115 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl",
-      "latency_ms": 246,
+      "latency_ms": 547,
+      "error": ""
+    },
+    {
+      "channel": "北京卫视",
+      "source": "guovin result",
+      "url": "http://120.76.248.139/live/bfgd/4200000083.m3u8",
+      "alive": true,
+      "playable": true,
+      "kind": "hls",
+      "status_code": 200,
+      "content_type": "text/html; charset=utf-8",
+      "latency_ms": 438,
+      "error": ""
+    },
+    {
+      "channel": "湖北卫视",
+      "source": "guovin result",
+      "url": "http://120.76.248.139/live/bfgd/4200000102.m3u8",
+      "alive": true,
+      "playable": true,
+      "kind": "hls",
+      "status_code": 200,
+      "content_type": "text/html; charset=utf-8",
+      "latency_ms": 448,
+      "error": ""
+    },
+    {
+      "channel": "黑龙江卫视",
+      "source": "guovin result",
+      "url": "http://120.76.248.139/live/bfgd/4200000095.m3u8",
+      "alive": true,
+      "playable": true,
+      "kind": "hls",
+      "status_code": 200,
+      "content_type": "text/html; charset=utf-8",
+      "latency_ms": 451,
+      "error": ""
+    },
+    {
+      "channel": "东南卫视",
+      "source": "guovin result",
+      "url": "http://120.76.248.139/live/bfgd/4200000483.m3u8",
+      "alive": true,
+      "playable": true,
+      "kind": "hls",
+      "status_code": 200,
+      "content_type": "text/html; charset=utf-8",
+      "latency_ms": 444,
+      "error": ""
+    },
+    {
+      "channel": "甘肃卫视",
+      "source": "guovin result",
+      "url": "http://120.76.248.139/live/bfgd/4200000119.m3u8",
+      "alive": true,
+      "playable": true,
+      "kind": "hls",
+      "status_code": 200,
+      "content_type": "text/html; charset=utf-8",
+      "latency_ms": 448,
+      "error": ""
+    },
+    {
+      "channel": "广西卫视",
+      "source": "guovin result",
+      "url": "http://120.76.248.139/live/bfgd/4200000116.m3u8",
+      "alive": true,
+      "playable": true,
+      "kind": "hls",
+      "status_code": 200,
+      "content_type": "text/html; charset=utf-8",
+      "latency_ms": 443,
+      "error": ""
+    },
+    {
+      "channel": "贵州卫视",
+      "source": "guovin result",
+      "url": "https://live.264788.xyz/channel/guizhouweishi?streamid=091bd59ea031989839c23459bb8cc9d4&livekey=01WgOR41rriMmMkzNsd0UoaxJRwetZdxIvtVk",
+      "alive": true,
+      "playable": true,
+      "kind": "ts",
+      "status_code": 200,
+      "content_type": "video/mp4",
+      "latency_ms": 255,
+      "error": ""
+    },
+    {
+      "channel": "海南卫视",
+      "source": "guovin result",
+      "url": "http://120.76.248.139/live/bfgd/4200000473.m3u8",
+      "alive": true,
+      "playable": true,
+      "kind": "hls",
+      "status_code": 200,
+      "content_type": "text/html; charset=utf-8",
+      "latency_ms": 437,
+      "error": ""
+    },
+    {
+      "channel": "河北卫视",
+      "source": "guovin result",
+      "url": "http://120.76.248.139/live/bfgd/4200000108.m3u8",
+      "alive": true,
+      "playable": true,
+      "kind": "hls",
+      "status_code": 200,
+      "content_type": "text/html; charset=utf-8",
+      "latency_ms": 572,
       "error": ""
     },
     {
@@ -166,7 +358,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl",
-      "latency_ms": 341,
+      "latency_ms": 1264,
       "error": ""
     },
     {
@@ -178,7 +370,19 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 176,
+      "latency_ms": 401,
+      "error": ""
+    },
+    {
+      "channel": "江西卫视",
+      "source": "guovin result",
+      "url": "https://live.264788.xyz/channel/jiangxiweishi?streamid=555198f31caa33506ac6abb70d788959&livekey=01WgOR41rriMmMkzNsd0UoaxJRwetZdxIvtVk",
+      "alive": true,
+      "playable": true,
+      "kind": "ts",
+      "status_code": 200,
+      "content_type": "video/mp4",
+      "latency_ms": 215,
       "error": ""
     },
     {
@@ -190,7 +394,31 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 7030,
+      "latency_ms": 378,
+      "error": ""
+    },
+    {
+      "channel": "内蒙古卫视",
+      "source": "guovin result",
+      "url": "https://live.264788.xyz/channel/neimengguweishi?streamid=81a015dbecf3031d7d847b7a9b059f67&livekey=01WgOR41rriMmMkzNsd0UoaxJRwetZdxIvtVk",
+      "alive": true,
+      "playable": true,
+      "kind": "ts",
+      "status_code": 200,
+      "content_type": "video/mp4",
+      "latency_ms": 197,
+      "error": ""
+    },
+    {
+      "channel": "内蒙古卫视",
+      "source": "guovin result",
+      "url": "https://live.264788.xyz/channel/neimengguweishi?streamid=3e7340acf8869ac1c7dad1bb836dcd35&livekey=01WgOR41rriMmMkzNsd0UoaxJRwetZdxIvtVk",
+      "alive": true,
+      "playable": true,
+      "kind": "ts",
+      "status_code": 200,
+      "content_type": "video/mp4",
+      "latency_ms": 158,
       "error": ""
     },
     {
@@ -202,7 +430,139 @@
       "kind": "hls",
       "status_code": 200,
       "content_type": "application/vnd.apple.mpegurl",
-      "latency_ms": 148,
+      "latency_ms": 857,
+      "error": ""
+    },
+    {
+      "channel": "宁夏卫视",
+      "source": "guovin result",
+      "url": "https://live.264788.xyz/channel/ningxiaweishi?streamid=e1236348f815c36a0429357e5b5c5f10&livekey=01WgOR41rriMmMkzNsd0UoaxJRwetZdxIvtVk",
+      "alive": true,
+      "playable": true,
+      "kind": "ts",
+      "status_code": 200,
+      "content_type": "video/mp4",
+      "latency_ms": 167,
+      "error": ""
+    },
+    {
+      "channel": "宁夏卫视",
+      "source": "guovin result",
+      "url": "https://live.264788.xyz/channel/ningxiaweishi?streamid=1b2952717a920173e66d4a348f9dcb5c&livekey=01WgOR41rriMmMkzNsd0UoaxJRwetZdxIvtVk",
+      "alive": true,
+      "playable": true,
+      "kind": "ts",
+      "status_code": 200,
+      "content_type": "video/mp4",
+      "latency_ms": 210,
+      "error": ""
+    },
+    {
+      "channel": "青海卫视",
+      "source": "guovin result",
+      "url": "http://120.76.248.139/live/bfgd/4200000111.m3u8",
+      "alive": true,
+      "playable": true,
+      "kind": "hls",
+      "status_code": 200,
+      "content_type": "text/html; charset=utf-8",
+      "latency_ms": 559,
+      "error": ""
+    },
+    {
+      "channel": "山东卫视",
+      "source": "guovin result",
+      "url": "http://120.76.248.139/live/bfgd/4200000099.m3u8",
+      "alive": true,
+      "playable": true,
+      "kind": "hls",
+      "status_code": 200,
+      "content_type": "text/html; charset=utf-8",
+      "latency_ms": 442,
+      "error": ""
+    },
+    {
+      "channel": "山西卫视",
+      "source": "guovin result",
+      "url": "https://live.264788.xyz/channel/shanxiweishi?streamid=eeb7d60ca6e0db131ea7a092a3cd28d2&livekey=01WgOR41rriMmMkzNsd0UoaxJRwetZdxIvtVk",
+      "alive": true,
+      "playable": true,
+      "kind": "ts",
+      "status_code": 200,
+      "content_type": "video/mp4",
+      "latency_ms": 164,
+      "error": ""
+    },
+    {
+      "channel": "山西卫视",
+      "source": "guovin result",
+      "url": "https://live.264788.xyz/channel/shanxiweishi?streamid=69e002ac7467d661ff7ad0671ed43f16&livekey=01WgOR41rriMmMkzNsd0UoaxJRwetZdxIvtVk",
+      "alive": true,
+      "playable": true,
+      "kind": "ts",
+      "status_code": 200,
+      "content_type": "video/mp4",
+      "latency_ms": 141,
+      "error": ""
+    },
+    {
+      "channel": "陕西卫视",
+      "source": "guovin result",
+      "url": "https://live.264788.xyz/channel/shaanxiweishi?streamid=9dc887dba8ecb4e4143baf4f2373800c&livekey=01WgOR41rriMmMkzNsd0UoaxJRwetZdxIvtVk",
+      "alive": true,
+      "playable": true,
+      "kind": "ts",
+      "status_code": 200,
+      "content_type": "video/mp4",
+      "latency_ms": 178,
+      "error": ""
+    },
+    {
+      "channel": "四川卫视",
+      "source": "guovin result",
+      "url": "https://live.264788.xyz/channel/sichuanweishi4k?streamid=21be5901ee81559c827dc84e46f26452&livekey=01WgOR41rriMmMkzNsd0UoaxJRwetZdxIvtVk",
+      "alive": true,
+      "playable": true,
+      "kind": "ts",
+      "status_code": 200,
+      "content_type": "video/mp4",
+      "latency_ms": 167,
+      "error": ""
+    },
+    {
+      "channel": "四川卫视",
+      "source": "guovin result",
+      "url": "https://live.264788.xyz/channel/sichuanweishi4k?streamid=401bf692a1a8b91298f26077d53316d6&livekey=01WgOR41rriMmMkzNsd0UoaxJRwetZdxIvtVk",
+      "alive": true,
+      "playable": true,
+      "kind": "ts",
+      "status_code": 200,
+      "content_type": "video/mp4",
+      "latency_ms": 208,
+      "error": ""
+    },
+    {
+      "channel": "深圳卫视",
+      "source": "guovin result",
+      "url": "http://120.76.248.139/live/bfgd/4200000100.m3u8",
+      "alive": true,
+      "playable": true,
+      "kind": "hls",
+      "status_code": 200,
+      "content_type": "text/html; charset=utf-8",
+      "latency_ms": 445,
+      "error": ""
+    },
+    {
+      "channel": "西藏卫视",
+      "source": "guovin result",
+      "url": "https://live.264788.xyz/channel/xizangweishi?streamid=4b4e8ea919f1cfd5e43deed1d1675251&livekey=01WgOR41rriMmMkzNsd0UoaxJRwetZdxIvtVk",
+      "alive": true,
+      "playable": true,
+      "kind": "ts",
+      "status_code": 200,
+      "content_type": "video/mp4",
+      "latency_ms": 208,
       "error": ""
     },
     {
@@ -214,7 +574,43 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 6152,
+      "latency_ms": 366,
+      "error": ""
+    },
+    {
+      "channel": "西藏卫视",
+      "source": "guovin result",
+      "url": "http://120.76.248.139/live/bfgd/4200000121.m3u8",
+      "alive": true,
+      "playable": true,
+      "kind": "hls",
+      "status_code": 200,
+      "content_type": "text/html; charset=utf-8",
+      "latency_ms": 562,
+      "error": ""
+    },
+    {
+      "channel": "新疆卫视",
+      "source": "guovin result",
+      "url": "https://live.264788.xyz/channel/xinjiangweishi?streamid=4f481f56ae39ce5d24203471de9df635&livekey=01WgOR41rriMmMkzNsd0UoaxJRwetZdxIvtVk",
+      "alive": true,
+      "playable": true,
+      "kind": "ts",
+      "status_code": 200,
+      "content_type": "video/mp4",
+      "latency_ms": 163,
+      "error": ""
+    },
+    {
+      "channel": "云南卫视",
+      "source": "guovin result",
+      "url": "http://120.76.248.139/live/bfgd/4200000482.m3u8",
+      "alive": true,
+      "playable": true,
+      "kind": "hls",
+      "status_code": 200,
+      "content_type": "text/html; charset=utf-8",
+      "latency_ms": 441,
       "error": ""
     },
     {
@@ -250,8 +646,8 @@
       "kind": "error",
       "status_code": null,
       "content_type": "",
-      "latency_ms": 909,
-      "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'zby.130519.xyz'. (_ssl.c:1010)>"
+      "latency_ms": 926,
+      "error": "<urlopen error [SSL: SSLV3_ALERT_HANDSHAKE_FAILURE] ssl/tls alert handshake failure (_ssl.c:1018)>"
     },
     {
       "channel": "动漫秀场",
@@ -262,8 +658,8 @@
       "kind": "error",
       "status_code": null,
       "content_type": "",
-      "latency_ms": 976,
-      "error": "HTTP Error 503: Service Unavailable"
+      "latency_ms": 3206,
+      "error": "HTTP Error 403: Forbidden"
     },
     {
       "channel": "哈哈炫动",
@@ -274,8 +670,8 @@
       "kind": "error",
       "status_code": null,
       "content_type": "",
-      "latency_ms": 753,
-      "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'zby.130519.xyz'. (_ssl.c:1010)>"
+      "latency_ms": 1222,
+      "error": "<urlopen error [SSL: SSLV3_ALERT_HANDSHAKE_FAILURE] ssl/tls alert handshake failure (_ssl.c:1018)>"
     },
     {
       "channel": "哈哈炫动",
@@ -298,7 +694,7 @@
       "kind": "hls",
       "status_code": 200,
       "content_type": "application/vnd.apple.mpegurl",
-      "latency_ms": 345,
+      "latency_ms": 1463,
       "error": ""
     },
     {
@@ -310,7 +706,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl",
-      "latency_ms": 213,
+      "latency_ms": 2077,
       "error": ""
     },
     {
@@ -322,19 +718,19 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl",
-      "latency_ms": 289,
+      "latency_ms": 1898,
       "error": ""
     },
     {
       "channel": "翡翠台",
-      "source": "guovin result",
+      "source": "hkmotw",
       "url": "http://r.jdshipin.com/62WM7",
       "alive": true,
-      "playable": null,
+      "playable": false,
       "kind": "hls",
       "status_code": 200,
       "content_type": "application/vnd.apple.mpegurl",
-      "latency_ms": 1200,
+      "latency_ms": 514,
       "error": ""
     },
     {
@@ -346,7 +742,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 171,
+      "latency_ms": 368,
       "error": ""
     },
     {
@@ -358,7 +754,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 101,
+      "latency_ms": 374,
       "error": ""
     },
     {
@@ -370,7 +766,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 157,
+      "latency_ms": 388,
       "error": ""
     },
     {
@@ -382,7 +778,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 103,
+      "latency_ms": 499,
       "error": ""
     },
     {
@@ -394,7 +790,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 163,
+      "latency_ms": 402,
       "error": ""
     },
     {
@@ -406,7 +802,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 128,
+      "latency_ms": 433,
       "error": ""
     },
     {
@@ -418,7 +814,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 181,
+      "latency_ms": 385,
       "error": ""
     },
     {
@@ -430,7 +826,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 122,
+      "latency_ms": 384,
       "error": ""
     },
     {
@@ -442,7 +838,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 143,
+      "latency_ms": 471,
       "error": ""
     },
     {
@@ -454,7 +850,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 194,
+      "latency_ms": 461,
       "error": ""
     },
     {
@@ -466,7 +862,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 200,
+      "latency_ms": 376,
       "error": ""
     },
     {
@@ -478,7 +874,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 155,
+      "latency_ms": 435,
       "error": ""
     },
     {
@@ -490,7 +886,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 109,
+      "latency_ms": 372,
       "error": ""
     },
     {
@@ -502,7 +898,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 141,
+      "latency_ms": 369,
       "error": ""
     },
     {
@@ -514,7 +910,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 187,
+      "latency_ms": 385,
       "error": ""
     },
     {
@@ -526,7 +922,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 99,
+      "latency_ms": 380,
       "error": ""
     },
     {
@@ -538,7 +934,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 185,
+      "latency_ms": 381,
       "error": ""
     },
     {
@@ -550,7 +946,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 190,
+      "latency_ms": 460,
       "error": ""
     },
     {
@@ -562,7 +958,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 1766,
+      "latency_ms": 452,
       "error": ""
     },
     {
@@ -574,7 +970,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 109,
+      "latency_ms": 386,
       "error": ""
     },
     {
@@ -586,7 +982,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 114,
+      "latency_ms": 393,
       "error": ""
     },
     {
@@ -598,7 +994,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 192,
+      "latency_ms": 374,
       "error": ""
     },
     {
@@ -610,7 +1006,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 162,
+      "latency_ms": 374,
       "error": ""
     },
     {
@@ -622,7 +1018,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 125,
+      "latency_ms": 416,
       "error": ""
     },
     {
@@ -634,7 +1030,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 275,
+      "latency_ms": 615,
       "error": ""
     },
     {
@@ -646,7 +1042,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 99,
+      "latency_ms": 377,
       "error": ""
     },
     {
@@ -658,7 +1054,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 111,
+      "latency_ms": 469,
       "error": ""
     },
     {
@@ -670,7 +1066,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 148,
+      "latency_ms": 387,
       "error": ""
     },
     {
@@ -682,7 +1078,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 99,
+      "latency_ms": 375,
       "error": ""
     },
     {
@@ -694,7 +1090,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 160,
+      "latency_ms": 376,
       "error": ""
     },
     {
@@ -706,7 +1102,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 171,
+      "latency_ms": 374,
       "error": ""
     },
     {
@@ -718,7 +1114,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 95,
+      "latency_ms": 423,
       "error": ""
     },
     {
@@ -730,7 +1126,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 122,
+      "latency_ms": 474,
       "error": ""
     },
     {
@@ -742,7 +1138,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 106,
+      "latency_ms": 371,
       "error": ""
     },
     {
@@ -754,7 +1150,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 2124,
+      "latency_ms": 460,
       "error": ""
     },
     {
@@ -766,7 +1162,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 205,
+      "latency_ms": 386,
       "error": ""
     },
     {
@@ -778,7 +1174,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 1259,
+      "latency_ms": 385,
       "error": ""
     },
     {
@@ -790,7 +1186,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 89,
+      "latency_ms": 375,
       "error": ""
     },
     {
@@ -802,7 +1198,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 104,
+      "latency_ms": 373,
       "error": ""
     },
     {
@@ -814,7 +1210,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 115,
+      "latency_ms": 499,
       "error": ""
     },
     {
@@ -826,7 +1222,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 101,
+      "latency_ms": 496,
       "error": ""
     },
     {
@@ -838,7 +1234,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 584,
+      "latency_ms": 1430,
       "error": ""
     },
     {
@@ -850,7 +1246,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 175,
+      "latency_ms": 387,
       "error": ""
     },
     {
@@ -862,7 +1258,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 184,
+      "latency_ms": 381,
       "error": ""
     },
     {
@@ -874,7 +1270,19 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 143,
+      "latency_ms": 453,
+      "error": ""
+    },
+    {
+      "channel": "CCTV5",
+      "source": "mzky checklist",
+      "url": "http://125.42.150.191:9901/tsfile/live/1004_1.m3u8?key=txiptv&playlive=1&authid=0",
+      "alive": true,
+      "playable": true,
+      "kind": "hls",
+      "status_code": 206,
+      "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
+      "latency_ms": 365,
       "error": ""
     },
     {
@@ -886,7 +1294,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 152,
+      "latency_ms": 377,
       "error": ""
     },
     {
@@ -898,7 +1306,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 347,
+      "latency_ms": 598,
       "error": ""
     },
     {
@@ -910,7 +1318,31 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 152,
+      "latency_ms": 481,
+      "error": ""
+    },
+    {
+      "channel": "CCTV5+",
+      "source": "mzky checklist",
+      "url": "http://59.39.89.130:60901/tsfile/live/0016_1.m3u8?key=txiptv&playlive=1&authid=0",
+      "alive": true,
+      "playable": true,
+      "kind": "hls",
+      "status_code": 206,
+      "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
+      "latency_ms": 595,
+      "error": ""
+    },
+    {
+      "channel": "CCTV5+",
+      "source": "mzky checklist",
+      "url": "http://222.134.245.16:9901/tsfile/live/0016_1.m3u8?key=txiptv&playlive=1&authid=0",
+      "alive": true,
+      "playable": true,
+      "kind": "hls",
+      "status_code": 206,
+      "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
+      "latency_ms": 2086,
       "error": ""
     },
     {
@@ -922,7 +1354,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 102,
+      "latency_ms": 389,
       "error": ""
     },
     {
@@ -934,7 +1366,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 94,
+      "latency_ms": 377,
       "error": ""
     },
     {
@@ -946,7 +1378,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 566,
+      "latency_ms": 487,
       "error": ""
     },
     {
@@ -958,7 +1390,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 181,
+      "latency_ms": 375,
       "error": ""
     },
     {
@@ -970,7 +1402,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 103,
+      "latency_ms": 377,
       "error": ""
     },
     {
@@ -982,7 +1414,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 165,
+      "latency_ms": 467,
       "error": ""
     },
     {
@@ -994,7 +1426,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 275,
+      "latency_ms": 587,
       "error": ""
     },
     {
@@ -1006,7 +1438,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 128,
+      "latency_ms": 380,
       "error": ""
     },
     {
@@ -1018,7 +1450,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 202,
+      "latency_ms": 368,
       "error": ""
     },
     {
@@ -1030,7 +1462,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 104,
+      "latency_ms": 374,
       "error": ""
     },
     {
@@ -1042,7 +1474,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 563,
+      "latency_ms": 524,
       "error": ""
     },
     {
@@ -1054,7 +1486,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 165,
+      "latency_ms": 379,
       "error": ""
     },
     {
@@ -1066,7 +1498,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 97,
+      "latency_ms": 379,
       "error": ""
     },
     {
@@ -1078,7 +1510,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 99,
+      "latency_ms": 501,
       "error": ""
     },
     {
@@ -1090,7 +1522,19 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 421,
+      "latency_ms": 470,
+      "error": ""
+    },
+    {
+      "channel": "CCTV7",
+      "source": "mzky checklist",
+      "url": "http://221.13.234.82:9901/tsfile/live/0007_1.m3u8?key=txiptv&playlive=1&authid=0",
+      "alive": true,
+      "playable": true,
+      "kind": "hls",
+      "status_code": 206,
+      "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
+      "latency_ms": 394,
       "error": ""
     },
     {
@@ -1102,7 +1546,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 183,
+      "latency_ms": 397,
       "error": ""
     },
     {
@@ -1114,7 +1558,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 104,
+      "latency_ms": 374,
       "error": ""
     },
     {
@@ -1126,7 +1570,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 104,
+      "latency_ms": 373,
       "error": ""
     },
     {
@@ -1138,7 +1582,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 99,
+      "latency_ms": 378,
       "error": ""
     },
     {
@@ -1150,7 +1594,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 477,
+      "latency_ms": 816,
       "error": ""
     },
     {
@@ -1162,7 +1606,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 181,
+      "latency_ms": 503,
       "error": ""
     },
     {
@@ -1174,7 +1618,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 147,
+      "latency_ms": 470,
       "error": ""
     },
     {
@@ -1186,7 +1630,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 167,
+      "latency_ms": 382,
       "error": ""
     },
     {
@@ -1198,7 +1642,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 104,
+      "latency_ms": 370,
       "error": ""
     },
     {
@@ -1210,7 +1654,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 141,
+      "latency_ms": 494,
       "error": ""
     },
     {
@@ -1222,7 +1666,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 474,
+      "latency_ms": 454,
       "error": ""
     },
     {
@@ -1234,7 +1678,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 192,
+      "latency_ms": 537,
       "error": ""
     },
     {
@@ -1246,7 +1690,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 174,
+      "latency_ms": 377,
       "error": ""
     },
     {
@@ -1258,7 +1702,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 1185,
+      "latency_ms": 384,
       "error": ""
     },
     {
@@ -1270,7 +1714,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 214,
+      "latency_ms": 369,
       "error": ""
     },
     {
@@ -1282,7 +1726,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 127,
+      "latency_ms": 480,
       "error": ""
     },
     {
@@ -1294,7 +1738,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 183,
+      "latency_ms": 475,
       "error": ""
     },
     {
@@ -1306,7 +1750,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 184,
+      "latency_ms": 389,
       "error": ""
     },
     {
@@ -1318,7 +1762,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 102,
+      "latency_ms": 384,
       "error": ""
     },
     {
@@ -1330,7 +1774,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 163,
+      "latency_ms": 380,
       "error": ""
     },
     {
@@ -1342,7 +1786,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 91,
+      "latency_ms": 409,
       "error": ""
     },
     {
@@ -1354,7 +1798,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 101,
+      "latency_ms": 378,
       "error": ""
     },
     {
@@ -1366,7 +1810,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 1129,
+      "latency_ms": 460,
       "error": ""
     },
     {
@@ -1378,7 +1822,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 435,
+      "latency_ms": 527,
       "error": ""
     },
     {
@@ -1390,7 +1834,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 376,
+      "latency_ms": 367,
       "error": ""
     },
     {
@@ -1402,7 +1846,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 88,
+      "latency_ms": 364,
       "error": ""
     },
     {
@@ -1414,7 +1858,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 131,
+      "latency_ms": 369,
       "error": ""
     },
     {
@@ -1426,7 +1870,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 125,
+      "latency_ms": 380,
       "error": ""
     },
     {
@@ -1438,7 +1882,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 950,
+      "latency_ms": 458,
       "error": ""
     },
     {
@@ -1450,7 +1894,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 114,
+      "latency_ms": 455,
       "error": ""
     },
     {
@@ -1462,7 +1906,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 132,
+      "latency_ms": 364,
       "error": ""
     },
     {
@@ -1474,7 +1918,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 207,
+      "latency_ms": 368,
       "error": ""
     },
     {
@@ -1486,7 +1930,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 114,
+      "latency_ms": 363,
       "error": ""
     },
     {
@@ -1498,7 +1942,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 1149,
+      "latency_ms": 450,
       "error": ""
     },
     {
@@ -1510,7 +1954,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 174,
+      "latency_ms": 374,
       "error": ""
     },
     {
@@ -1522,7 +1966,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 180,
+      "latency_ms": 380,
       "error": ""
     },
     {
@@ -1534,7 +1978,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 182,
+      "latency_ms": 368,
       "error": ""
     },
     {
@@ -1546,7 +1990,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 91,
+      "latency_ms": 370,
       "error": ""
     },
     {
@@ -1558,7 +2002,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 115,
+      "latency_ms": 389,
       "error": ""
     },
     {
@@ -1570,7 +2014,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 98,
+      "latency_ms": 379,
       "error": ""
     },
     {
@@ -1582,7 +2026,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 88,
+      "latency_ms": 501,
       "error": ""
     },
     {
@@ -1594,7 +2038,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 151,
+      "latency_ms": 370,
       "error": ""
     },
     {
@@ -1606,7 +2050,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 202,
+      "latency_ms": 381,
       "error": ""
     },
     {
@@ -1618,7 +2062,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 113,
+      "latency_ms": 373,
       "error": ""
     },
     {
@@ -1630,7 +2074,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 86,
+      "latency_ms": 370,
       "error": ""
     },
     {
@@ -1642,7 +2086,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 8581,
+      "latency_ms": 376,
       "error": ""
     },
     {
@@ -1654,7 +2098,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 100,
+      "latency_ms": 377,
       "error": ""
     },
     {
@@ -1666,7 +2110,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 386,
+      "latency_ms": 381,
       "error": ""
     },
     {
@@ -1678,7 +2122,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 144,
+      "latency_ms": 502,
       "error": ""
     },
     {
@@ -1690,7 +2134,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 192,
+      "latency_ms": 386,
       "error": ""
     },
     {
@@ -1702,7 +2146,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 186,
+      "latency_ms": 384,
       "error": ""
     },
     {
@@ -1714,7 +2158,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 129,
+      "latency_ms": 383,
       "error": ""
     },
     {
@@ -1726,7 +2170,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 102,
+      "latency_ms": 398,
       "error": ""
     },
     {
@@ -1738,7 +2182,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 109,
+      "latency_ms": 388,
       "error": ""
     },
     {
@@ -1750,7 +2194,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 110,
+      "latency_ms": 382,
       "error": ""
     },
     {
@@ -1762,7 +2206,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 140,
+      "latency_ms": 458,
       "error": ""
     },
     {
@@ -1774,7 +2218,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 233,
+      "latency_ms": 349,
       "error": ""
     },
     {
@@ -1786,7 +2230,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 184,
+      "latency_ms": 429,
       "error": ""
     },
     {
@@ -1798,7 +2242,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 224,
+      "latency_ms": 381,
       "error": ""
     },
     {
@@ -1810,7 +2254,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 164,
+      "latency_ms": 380,
       "error": ""
     },
     {
@@ -1822,7 +2266,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 127,
+      "latency_ms": 369,
       "error": ""
     },
     {
@@ -1834,7 +2278,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 101,
+      "latency_ms": 394,
       "error": ""
     },
     {
@@ -1846,7 +2290,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 135,
+      "latency_ms": 381,
       "error": ""
     },
     {
@@ -1858,7 +2302,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 109,
+      "latency_ms": 384,
       "error": ""
     },
     {
@@ -1870,7 +2314,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 131,
+      "latency_ms": 453,
       "error": ""
     },
     {
@@ -1882,7 +2326,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 603,
+      "latency_ms": 383,
       "error": ""
     },
     {
@@ -1894,7 +2338,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 159,
+      "latency_ms": 362,
       "error": ""
     },
     {
@@ -1906,7 +2350,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 177,
+      "latency_ms": 380,
       "error": ""
     },
     {
@@ -1918,7 +2362,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 185,
+      "latency_ms": 378,
       "error": ""
     },
     {
@@ -1930,7 +2374,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 168,
+      "latency_ms": 387,
       "error": ""
     },
     {
@@ -1942,7 +2386,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 213,
+      "latency_ms": 383,
       "error": ""
     },
     {
@@ -1954,7 +2398,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 113,
+      "latency_ms": 457,
       "error": ""
     },
     {
@@ -1966,7 +2410,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 292,
+      "latency_ms": 583,
       "error": ""
     },
     {
@@ -1978,7 +2422,19 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 2172,
+      "latency_ms": 447,
+      "error": ""
+    },
+    {
+      "channel": "CCTV17",
+      "source": "mzky checklist",
+      "url": "http://222.134.245.16:9901/tsfile/live/0019_1.m3u8?key=txiptv&playlive=1&authid=0",
+      "alive": true,
+      "playable": true,
+      "kind": "hls",
+      "status_code": 206,
+      "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
+      "latency_ms": 10238,
       "error": ""
     },
     {
@@ -1990,7 +2446,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 180,
+      "latency_ms": 373,
       "error": ""
     },
     {
@@ -2002,7 +2458,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 432,
+      "latency_ms": 381,
       "error": ""
     },
     {
@@ -2014,7 +2470,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 230,
+      "latency_ms": 379,
       "error": ""
     },
     {
@@ -2026,7 +2482,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 208,
+      "latency_ms": 387,
       "error": ""
     },
     {
@@ -2038,7 +2494,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 194,
+      "latency_ms": 368,
       "error": ""
     },
     {
@@ -2050,7 +2506,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 178,
+      "latency_ms": 391,
       "error": ""
     },
     {
@@ -2062,7 +2518,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 196,
+      "latency_ms": 390,
       "error": ""
     },
     {
@@ -2074,7 +2530,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 170,
+      "latency_ms": 369,
       "error": ""
     },
     {
@@ -2086,7 +2542,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 139,
+      "latency_ms": 382,
       "error": ""
     },
     {
@@ -2098,7 +2554,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 180,
+      "latency_ms": 385,
       "error": ""
     },
     {
@@ -2110,7 +2566,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 184,
+      "latency_ms": 385,
       "error": ""
     },
     {
@@ -2122,7 +2578,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 186,
+      "latency_ms": 380,
       "error": ""
     },
     {
@@ -2134,7 +2590,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 196,
+      "latency_ms": 377,
       "error": ""
     },
     {
@@ -2146,7 +2602,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 180,
+      "latency_ms": 389,
       "error": ""
     },
     {
@@ -2158,7 +2614,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 209,
+      "latency_ms": 381,
       "error": ""
     },
     {
@@ -2170,7 +2626,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 164,
+      "latency_ms": 393,
       "error": ""
     },
     {
@@ -2182,7 +2638,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 178,
+      "latency_ms": 380,
       "error": ""
     },
     {
@@ -2194,7 +2650,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 170,
+      "latency_ms": 382,
       "error": ""
     },
     {
@@ -2206,7 +2662,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 173,
+      "latency_ms": 387,
       "error": ""
     },
     {
@@ -2218,7 +2674,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 161,
+      "latency_ms": 379,
       "error": ""
     },
     {
@@ -2230,7 +2686,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 200,
+      "latency_ms": 392,
       "error": ""
     },
     {
@@ -2242,7 +2698,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 179,
+      "latency_ms": 387,
       "error": ""
     },
     {
@@ -2254,7 +2710,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 172,
+      "latency_ms": 1415,
       "error": ""
     },
     {
@@ -2266,7 +2722,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 170,
+      "latency_ms": 385,
       "error": ""
     },
     {
@@ -2278,7 +2734,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 196,
+      "latency_ms": 377,
       "error": ""
     },
     {
@@ -2290,7 +2746,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 214,
+      "latency_ms": 389,
       "error": ""
     },
     {
@@ -2302,7 +2758,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 180,
+      "latency_ms": 387,
       "error": ""
     },
     {
@@ -2314,7 +2770,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 157,
+      "latency_ms": 396,
       "error": ""
     },
     {
@@ -2326,7 +2782,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 200,
+      "latency_ms": 379,
       "error": ""
     },
     {
@@ -2338,7 +2794,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 199,
+      "latency_ms": 380,
       "error": ""
     },
     {
@@ -2350,7 +2806,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 168,
+      "latency_ms": 391,
       "error": ""
     },
     {
@@ -2362,7 +2818,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 170,
+      "latency_ms": 377,
       "error": ""
     },
     {
@@ -2374,7 +2830,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 191,
+      "latency_ms": 388,
       "error": ""
     },
     {
@@ -2386,7 +2842,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 195,
+      "latency_ms": 381,
       "error": ""
     },
     {
@@ -2398,7 +2854,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 169,
+      "latency_ms": 382,
       "error": ""
     },
     {
@@ -2410,7 +2866,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 256,
+      "latency_ms": 384,
       "error": ""
     },
     {
@@ -2422,7 +2878,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 181,
+      "latency_ms": 378,
       "error": ""
     },
     {
@@ -2434,7 +2890,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 165,
+      "latency_ms": 383,
       "error": ""
     },
     {
@@ -2446,7 +2902,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 195,
+      "latency_ms": 379,
       "error": ""
     },
     {
@@ -2458,7 +2914,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 189,
+      "latency_ms": 370,
       "error": ""
     },
     {
@@ -2470,7 +2926,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 194,
+      "latency_ms": 382,
       "error": ""
     },
     {
@@ -2482,7 +2938,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 208,
+      "latency_ms": 376,
       "error": ""
     },
     {
@@ -2494,7 +2950,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 161,
+      "latency_ms": 374,
       "error": ""
     },
     {
@@ -2506,7 +2962,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 223,
+      "latency_ms": 398,
       "error": ""
     },
     {
@@ -2518,7 +2974,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 91,
+      "latency_ms": 380,
       "error": ""
     },
     {
@@ -2530,7 +2986,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 165,
+      "latency_ms": 383,
       "error": ""
     },
     {
@@ -2542,7 +2998,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 99,
+      "latency_ms": 361,
       "error": ""
     },
     {
@@ -2554,7 +3010,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 360,
+      "latency_ms": 385,
       "error": ""
     },
     {
@@ -2566,7 +3022,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 92,
+      "latency_ms": 369,
       "error": ""
     },
     {
@@ -2578,7 +3034,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 165,
+      "latency_ms": 370,
       "error": ""
     },
     {
@@ -2590,7 +3046,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 8514,
+      "latency_ms": 378,
       "error": ""
     },
     {
@@ -2602,7 +3058,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 146,
+      "latency_ms": 374,
       "error": ""
     },
     {
@@ -2614,7 +3070,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 151,
+      "latency_ms": 375,
       "error": ""
     },
     {
@@ -2626,7 +3082,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 104,
+      "latency_ms": 375,
       "error": ""
     },
     {
@@ -2638,7 +3094,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 161,
+      "latency_ms": 368,
       "error": ""
     },
     {
@@ -2650,7 +3106,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 122,
+      "latency_ms": 381,
       "error": ""
     },
     {
@@ -2662,7 +3118,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 143,
+      "latency_ms": 381,
       "error": ""
     },
     {
@@ -2674,7 +3130,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 160,
+      "latency_ms": 376,
       "error": ""
     },
     {
@@ -2686,7 +3142,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 125,
+      "latency_ms": 386,
       "error": ""
     },
     {
@@ -2698,7 +3154,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 96,
+      "latency_ms": 376,
       "error": ""
     },
     {
@@ -2710,7 +3166,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 153,
+      "latency_ms": 384,
       "error": ""
     },
     {
@@ -2722,7 +3178,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 155,
+      "latency_ms": 370,
       "error": ""
     },
     {
@@ -2734,7 +3190,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 157,
+      "latency_ms": 368,
       "error": ""
     },
     {
@@ -2746,7 +3202,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 96,
+      "latency_ms": 371,
       "error": ""
     },
     {
@@ -2758,7 +3214,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 156,
+      "latency_ms": 374,
       "error": ""
     },
     {
@@ -2770,7 +3226,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 91,
+      "latency_ms": 374,
       "error": ""
     },
     {
@@ -2782,7 +3238,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 90,
+      "latency_ms": 384,
       "error": ""
     },
     {
@@ -2794,7 +3250,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 154,
+      "latency_ms": 370,
       "error": ""
     },
     {
@@ -2806,7 +3262,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 170,
+      "latency_ms": 367,
       "error": ""
     },
     {
@@ -2818,7 +3274,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 150,
+      "latency_ms": 378,
       "error": ""
     },
     {
@@ -2830,7 +3286,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 139,
+      "latency_ms": 377,
       "error": ""
     },
     {
@@ -2842,7 +3298,19 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 124,
+      "latency_ms": 377,
+      "error": ""
+    },
+    {
+      "channel": "湖南卫视",
+      "source": "mzky checklist",
+      "url": "http://115.48.160.191:9901/tsfile/live/0108_1.m3u8?key=txiptv&playlive=1&authid=0",
+      "alive": true,
+      "playable": true,
+      "kind": "hls",
+      "status_code": 206,
+      "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
+      "latency_ms": 374,
       "error": ""
     },
     {
@@ -2854,7 +3322,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 160,
+      "latency_ms": 382,
       "error": ""
     },
     {
@@ -2866,7 +3334,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 97,
+      "latency_ms": 376,
       "error": ""
     },
     {
@@ -2878,7 +3346,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 110,
+      "latency_ms": 389,
       "error": ""
     },
     {
@@ -2890,7 +3358,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 162,
+      "latency_ms": 399,
       "error": ""
     },
     {
@@ -2902,7 +3370,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 120,
+      "latency_ms": 382,
       "error": ""
     },
     {
@@ -2914,7 +3382,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 96,
+      "latency_ms": 377,
       "error": ""
     },
     {
@@ -2926,7 +3394,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 163,
+      "latency_ms": 470,
       "error": ""
     },
     {
@@ -2938,7 +3406,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 102,
+      "latency_ms": 459,
       "error": ""
     },
     {
@@ -2950,7 +3418,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 154,
+      "latency_ms": 457,
       "error": ""
     },
     {
@@ -2962,7 +3430,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 136,
+      "latency_ms": 462,
       "error": ""
     },
     {
@@ -2974,7 +3442,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 115,
+      "latency_ms": 457,
       "error": ""
     },
     {
@@ -2986,7 +3454,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 135,
+      "latency_ms": 489,
       "error": ""
     },
     {
@@ -2998,7 +3466,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 164,
+      "latency_ms": 452,
       "error": ""
     },
     {
@@ -3010,7 +3478,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 130,
+      "latency_ms": 501,
       "error": ""
     },
     {
@@ -3022,7 +3490,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 1299,
+      "latency_ms": 364,
       "error": ""
     },
     {
@@ -3034,7 +3502,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 125,
+      "latency_ms": 484,
       "error": ""
     },
     {
@@ -3046,7 +3514,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 162,
+      "latency_ms": 497,
       "error": ""
     },
     {
@@ -3058,7 +3526,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 415,
+      "latency_ms": 365,
       "error": ""
     },
     {
@@ -3070,7 +3538,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 436,
+      "latency_ms": 356,
       "error": ""
     },
     {
@@ -3082,7 +3550,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 402,
+      "latency_ms": 347,
       "error": ""
     },
     {
@@ -3094,7 +3562,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 142,
+      "latency_ms": 486,
       "error": ""
     },
     {
@@ -3106,7 +3574,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 338,
+      "latency_ms": 359,
       "error": ""
     },
     {
@@ -3118,7 +3586,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 279,
+      "latency_ms": 358,
       "error": ""
     },
     {
@@ -3130,7 +3598,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 1274,
+      "latency_ms": 355,
       "error": ""
     },
     {
@@ -3142,7 +3610,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 122,
+      "latency_ms": 358,
       "error": ""
     },
     {
@@ -3154,7 +3622,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 313,
+      "latency_ms": 340,
       "error": ""
     },
     {
@@ -3166,7 +3634,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 130,
+      "latency_ms": 736,
       "error": ""
     },
     {
@@ -3178,7 +3646,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 216,
+      "latency_ms": 347,
       "error": ""
     },
     {
@@ -3190,7 +3658,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 86,
+      "latency_ms": 491,
       "error": ""
     },
     {
@@ -3202,7 +3670,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 1171,
+      "latency_ms": 355,
       "error": ""
     },
     {
@@ -3214,7 +3682,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 210,
+      "latency_ms": 339,
       "error": ""
     },
     {
@@ -3226,7 +3694,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 202,
+      "latency_ms": 354,
       "error": ""
     },
     {
@@ -3238,7 +3706,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 71,
+      "latency_ms": 360,
       "error": ""
     },
     {
@@ -3250,7 +3718,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 93,
+      "latency_ms": 486,
       "error": ""
     },
     {
@@ -3262,7 +3730,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 437,
+      "latency_ms": 344,
       "error": ""
     },
     {
@@ -3274,7 +3742,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 102,
+      "latency_ms": 744,
       "error": ""
     },
     {
@@ -3286,7 +3754,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 107,
+      "latency_ms": 499,
       "error": ""
     },
     {
@@ -3298,7 +3766,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 98,
+      "latency_ms": 520,
       "error": ""
     },
     {
@@ -3310,7 +3778,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 364,
+      "latency_ms": 347,
       "error": ""
     },
     {
@@ -3322,7 +3790,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 97,
+      "latency_ms": 453,
       "error": ""
     },
     {
@@ -3334,7 +3802,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 171,
+      "latency_ms": 469,
       "error": ""
     },
     {
@@ -3346,7 +3814,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 672,
+      "latency_ms": 365,
       "error": ""
     },
     {
@@ -3358,7 +3826,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 139,
+      "latency_ms": 472,
       "error": ""
     },
     {
@@ -3370,7 +3838,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 167,
+      "latency_ms": 340,
       "error": ""
     },
     {
@@ -3382,7 +3850,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 158,
+      "latency_ms": 361,
       "error": ""
     },
     {
@@ -3394,7 +3862,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 106,
+      "latency_ms": 356,
       "error": ""
     },
     {
@@ -3406,7 +3874,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 220,
+      "latency_ms": 493,
       "error": ""
     },
     {
@@ -3418,7 +3886,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 284,
+      "latency_ms": 345,
       "error": ""
     },
     {
@@ -3430,7 +3898,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 76,
+      "latency_ms": 353,
       "error": ""
     },
     {
@@ -3442,7 +3910,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 179,
+      "latency_ms": 463,
       "error": ""
     },
     {
@@ -3454,7 +3922,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 233,
+      "latency_ms": 346,
       "error": ""
     },
     {
@@ -3466,7 +3934,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 203,
+      "latency_ms": 349,
       "error": ""
     },
     {
@@ -3478,7 +3946,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 115,
+      "latency_ms": 467,
       "error": ""
     },
     {
@@ -3490,7 +3958,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 149,
+      "latency_ms": 361,
       "error": ""
     },
     {
@@ -3502,7 +3970,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 173,
+      "latency_ms": 343,
       "error": ""
     },
     {
@@ -3514,7 +3982,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 176,
+      "latency_ms": 344,
       "error": ""
     },
     {
@@ -3526,7 +3994,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 134,
+      "latency_ms": 353,
       "error": ""
     },
     {
@@ -3538,7 +4006,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 107,
+      "latency_ms": 353,
       "error": ""
     },
     {
@@ -3550,7 +4018,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 122,
+      "latency_ms": 382,
       "error": ""
     },
     {
@@ -3562,7 +4030,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 166,
+      "latency_ms": 370,
       "error": ""
     },
     {
@@ -3574,7 +4042,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 119,
+      "latency_ms": 353,
       "error": ""
     },
     {
@@ -3586,7 +4054,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 77,
+      "latency_ms": 343,
       "error": ""
     },
     {
@@ -3598,7 +4066,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 90,
+      "latency_ms": 348,
       "error": ""
     },
     {
@@ -3610,7 +4078,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 108,
+      "latency_ms": 351,
       "error": ""
     },
     {
@@ -3622,7 +4090,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 168,
+      "latency_ms": 1173,
       "error": ""
     },
     {
@@ -3634,7 +4102,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 133,
+      "latency_ms": 497,
       "error": ""
     },
     {
@@ -3646,7 +4114,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 174,
+      "latency_ms": 369,
       "error": ""
     },
     {
@@ -3658,7 +4126,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 146,
+      "latency_ms": 359,
       "error": ""
     },
     {
@@ -3670,7 +4138,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 123,
+      "latency_ms": 475,
       "error": ""
     },
     {
@@ -3682,7 +4150,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 110,
+      "latency_ms": 460,
       "error": ""
     },
     {
@@ -3694,7 +4162,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 65,
+      "latency_ms": 361,
       "error": ""
     },
     {
@@ -3706,7 +4174,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 78,
+      "latency_ms": 347,
       "error": ""
     },
     {
@@ -3718,7 +4186,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 152,
+      "latency_ms": 354,
       "error": ""
     },
     {
@@ -3730,7 +4198,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 111,
+      "latency_ms": 349,
       "error": ""
     },
     {
@@ -3742,7 +4210,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 171,
+      "latency_ms": 399,
       "error": ""
     },
     {
@@ -3754,7 +4222,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 198,
+      "latency_ms": 456,
       "error": ""
     },
     {
@@ -3766,7 +4234,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 125,
+      "latency_ms": 510,
       "error": ""
     },
     {
@@ -3778,7 +4246,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 164,
+      "latency_ms": 348,
       "error": ""
     },
     {
@@ -3790,7 +4258,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 98,
+      "latency_ms": 343,
       "error": ""
     },
     {
@@ -3802,7 +4270,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 175,
+      "latency_ms": 367,
       "error": ""
     },
     {
@@ -3814,7 +4282,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 87,
+      "latency_ms": 1178,
       "error": ""
     },
     {
@@ -3826,7 +4294,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 96,
+      "latency_ms": 349,
       "error": ""
     },
     {
@@ -3838,7 +4306,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 77,
+      "latency_ms": 393,
       "error": ""
     },
     {
@@ -3850,7 +4318,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 90,
+      "latency_ms": 483,
       "error": ""
     },
     {
@@ -3862,7 +4330,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 185,
+      "latency_ms": 371,
       "error": ""
     },
     {
@@ -3874,7 +4342,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 162,
+      "latency_ms": 394,
       "error": ""
     },
     {
@@ -3886,7 +4354,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 101,
+      "latency_ms": 520,
       "error": ""
     },
     {
@@ -3898,7 +4366,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 177,
+      "latency_ms": 528,
       "error": ""
     },
     {
@@ -3910,7 +4378,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 141,
+      "latency_ms": 477,
       "error": ""
     },
     {
@@ -3922,7 +4390,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 132,
+      "latency_ms": 556,
       "error": ""
     },
     {
@@ -3934,7 +4402,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 65,
+      "latency_ms": 619,
       "error": ""
     },
     {
@@ -3946,7 +4414,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 155,
+      "latency_ms": 521,
       "error": ""
     },
     {
@@ -3958,7 +4426,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 70,
+      "latency_ms": 391,
       "error": ""
     },
     {
@@ -3970,7 +4438,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 282,
+      "latency_ms": 613,
       "error": ""
     },
     {
@@ -3982,7 +4450,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 103,
+      "latency_ms": 503,
       "error": ""
     },
     {
@@ -3994,7 +4462,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 69,
+      "latency_ms": 546,
       "error": ""
     },
     {
@@ -4006,7 +4474,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 102,
+      "latency_ms": 468,
       "error": ""
     },
     {
@@ -4018,7 +4486,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 97,
+      "latency_ms": 474,
       "error": ""
     },
     {
@@ -4030,7 +4498,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 126,
+      "latency_ms": 461,
       "error": ""
     },
     {
@@ -4042,7 +4510,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 119,
+      "latency_ms": 697,
       "error": ""
     },
     {
@@ -4054,7 +4522,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 292,
+      "latency_ms": 601,
       "error": ""
     },
     {
@@ -4066,7 +4534,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 138,
+      "latency_ms": 529,
       "error": ""
     },
     {
@@ -4078,7 +4546,19 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 70,
+      "latency_ms": 522,
+      "error": ""
+    },
+    {
+      "channel": "贵州卫视",
+      "source": "mzky checklist",
+      "url": "http://218.13.170.98:9901/tsfile/live/1014_1.m3u8?key=txiptv&playlive=1&authid=0",
+      "alive": true,
+      "playable": true,
+      "kind": "hls",
+      "status_code": 206,
+      "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
+      "latency_ms": 454,
       "error": ""
     },
     {
@@ -4090,7 +4570,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 165,
+      "latency_ms": 461,
       "error": ""
     },
     {
@@ -4102,7 +4582,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 157,
+      "latency_ms": 368,
       "error": ""
     },
     {
@@ -4114,7 +4594,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 275,
+      "latency_ms": 538,
       "error": ""
     },
     {
@@ -4126,7 +4606,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 271,
+      "latency_ms": 558,
       "error": ""
     },
     {
@@ -4138,7 +4618,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 3070,
+      "latency_ms": 436,
       "error": ""
     },
     {
@@ -4150,7 +4630,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 197,
+      "latency_ms": 461,
       "error": ""
     },
     {
@@ -4162,7 +4642,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 286,
+      "latency_ms": 553,
       "error": ""
     },
     {
@@ -4174,7 +4654,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 113,
+      "latency_ms": 365,
       "error": ""
     },
     {
@@ -4186,7 +4666,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 152,
+      "latency_ms": 464,
       "error": ""
     },
     {
@@ -4198,7 +4678,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 99,
+      "latency_ms": 551,
       "error": ""
     },
     {
@@ -4210,7 +4690,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 157,
+      "latency_ms": 462,
       "error": ""
     },
     {
@@ -4222,7 +4702,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 2902,
+      "latency_ms": 450,
       "error": ""
     },
     {
@@ -4234,7 +4714,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 157,
+      "latency_ms": 455,
       "error": ""
     },
     {
@@ -4246,7 +4726,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 2885,
+      "latency_ms": 455,
       "error": ""
     },
     {
@@ -4258,7 +4738,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 131,
+      "latency_ms": 457,
       "error": ""
     },
     {
@@ -4270,7 +4750,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 184,
+      "latency_ms": 476,
       "error": ""
     },
     {
@@ -4282,7 +4762,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 2829,
+      "latency_ms": 426,
       "error": ""
     },
     {
@@ -4294,7 +4774,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 219,
+      "latency_ms": 484,
       "error": ""
     },
     {
@@ -4306,7 +4786,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 185,
+      "latency_ms": 465,
       "error": ""
     },
     {
@@ -4318,7 +4798,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 152,
+      "latency_ms": 468,
       "error": ""
     },
     {
@@ -4330,7 +4810,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 2926,
+      "latency_ms": 1127,
       "error": ""
     },
     {
@@ -4342,7 +4822,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 184,
+      "latency_ms": 495,
       "error": ""
     },
     {
@@ -4354,7 +4834,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 157,
+      "latency_ms": 480,
       "error": ""
     },
     {
@@ -4366,7 +4846,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 154,
+      "latency_ms": 469,
       "error": ""
     },
     {
@@ -4378,7 +4858,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 170,
+      "latency_ms": 446,
       "error": ""
     },
     {
@@ -4390,7 +4870,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 182,
+      "latency_ms": 478,
       "error": ""
     },
     {
@@ -4402,7 +4882,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 152,
+      "latency_ms": 458,
       "error": ""
     },
     {
@@ -4426,7 +4906,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 116,
+      "latency_ms": 396,
       "error": ""
     },
     {
@@ -4438,7 +4918,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 110,
+      "latency_ms": 356,
       "error": ""
     },
     {
@@ -4450,7 +4930,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 247,
+      "latency_ms": 448,
       "error": ""
     },
     {
@@ -4462,7 +4942,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 173,
+      "latency_ms": 381,
       "error": ""
     },
     {
@@ -4474,7 +4954,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 163,
+      "latency_ms": 436,
       "error": ""
     },
     {
@@ -4486,7 +4966,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 149,
+      "latency_ms": 471,
       "error": ""
     },
     {
@@ -4498,7 +4978,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 208,
+      "latency_ms": 461,
       "error": ""
     },
     {
@@ -4510,7 +4990,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 144,
+      "latency_ms": 362,
       "error": ""
     },
     {
@@ -4522,7 +5002,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 189,
+      "latency_ms": 455,
       "error": ""
     },
     {
@@ -4534,7 +5014,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 197,
+      "latency_ms": 466,
       "error": ""
     },
     {
@@ -4546,7 +5026,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 174,
+      "latency_ms": 470,
       "error": ""
     },
     {
@@ -4558,7 +5038,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 169,
+      "latency_ms": 403,
       "error": ""
     },
     {
@@ -4570,7 +5050,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 156,
+      "latency_ms": 461,
       "error": ""
     },
     {
@@ -4582,7 +5062,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 151,
+      "latency_ms": 458,
       "error": ""
     },
     {
@@ -4594,7 +5074,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 3232,
+      "latency_ms": 450,
       "error": ""
     },
     {
@@ -4606,7 +5086,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 145,
+      "latency_ms": 480,
       "error": ""
     },
     {
@@ -4618,7 +5098,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 3228,
+      "latency_ms": 466,
       "error": ""
     },
     {
@@ -4630,7 +5110,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 3204,
+      "latency_ms": 464,
       "error": ""
     },
     {
@@ -4642,7 +5122,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 3198,
+      "latency_ms": 1145,
       "error": ""
     },
     {
@@ -4654,7 +5134,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 146,
+      "latency_ms": 465,
       "error": ""
     },
     {
@@ -4666,7 +5146,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 89,
+      "latency_ms": 491,
       "error": ""
     },
     {
@@ -4678,7 +5158,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 194,
+      "latency_ms": 349,
       "error": ""
     },
     {
@@ -4690,7 +5170,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 3186,
+      "latency_ms": 437,
       "error": ""
     },
     {
@@ -4702,7 +5182,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 304,
+      "latency_ms": 638,
       "error": ""
     },
     {
@@ -4714,7 +5194,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 111,
+      "latency_ms": 396,
       "error": ""
     },
     {
@@ -4726,7 +5206,19 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 1582,
+      "latency_ms": 625,
+      "error": ""
+    },
+    {
+      "channel": "东南卫视",
+      "source": "mzky checklist",
+      "url": "http://218.13.170.98:9901/tsfile/live/1015_1.m3u8?key=txiptv&playlive=1&authid=0",
+      "alive": true,
+      "playable": true,
+      "kind": "hls",
+      "status_code": 206,
+      "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
+      "latency_ms": 452,
       "error": ""
     },
     {
@@ -4738,7 +5230,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 89,
+      "latency_ms": 491,
       "error": ""
     },
     {
@@ -4750,7 +5242,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 155,
+      "latency_ms": 351,
       "error": ""
     },
     {
@@ -4762,7 +5254,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 2659,
+      "latency_ms": 445,
       "error": ""
     },
     {
@@ -4774,7 +5266,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 168,
+      "latency_ms": 351,
       "error": ""
     },
     {
@@ -4786,7 +5278,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 165,
+      "latency_ms": 374,
       "error": ""
     },
     {
@@ -4798,7 +5290,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 3750,
+      "latency_ms": 452,
       "error": ""
     },
     {
@@ -4810,7 +5302,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 384,
+      "latency_ms": 512,
       "error": ""
     },
     {
@@ -4822,7 +5314,43 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 122,
+      "latency_ms": 423,
+      "error": ""
+    },
+    {
+      "channel": "云南卫视",
+      "source": "mzky checklist",
+      "url": "http://222.134.245.16:9901/tsfile/live/0119_1.m3u8?key=txiptv&playlive=1&authid=0",
+      "alive": true,
+      "playable": true,
+      "kind": "hls",
+      "status_code": 206,
+      "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
+      "latency_ms": 5023,
+      "error": ""
+    },
+    {
+      "channel": "甘肃卫视",
+      "source": "mzky checklist",
+      "url": "http://222.134.245.16:9901/tsfile/live/0141_1.m3u8?key=txiptv&playlive=1&authid=0",
+      "alive": true,
+      "playable": true,
+      "kind": "hls",
+      "status_code": 206,
+      "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
+      "latency_ms": 4971,
+      "error": ""
+    },
+    {
+      "channel": "青海卫视",
+      "source": "mzky checklist",
+      "url": "http://222.134.245.16:9901/tsfile/live/0140_1.m3u8?key=txiptv&playlive=1&authid=0",
+      "alive": true,
+      "playable": true,
+      "kind": "hls",
+      "status_code": 206,
+      "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
+      "latency_ms": 4969,
       "error": ""
     },
     {
@@ -4834,7 +5362,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 262,
+      "latency_ms": 1644,
       "error": ""
     },
     {
@@ -4846,7 +5374,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 290,
+      "latency_ms": 630,
       "error": ""
     },
     {
@@ -4858,7 +5386,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 246,
+      "latency_ms": 668,
       "error": ""
     },
     {
@@ -4870,7 +5398,31 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 318,
+      "latency_ms": 575,
+      "error": ""
+    },
+    {
+      "channel": "内蒙古卫视",
+      "source": "mzky checklist",
+      "url": "http://222.134.245.16:9901/tsfile/live/0109_1.m3u8?key=txiptv&playlive=1&authid=0",
+      "alive": true,
+      "playable": true,
+      "kind": "hls",
+      "status_code": 206,
+      "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
+      "latency_ms": 4807,
+      "error": ""
+    },
+    {
+      "channel": "新疆卫视",
+      "source": "mzky checklist",
+      "url": "http://222.134.245.16:9901/tsfile/live/0110_1.m3u8?key=txiptv&playlive=1&authid=0",
+      "alive": true,
+      "playable": true,
+      "kind": "hls",
+      "status_code": 206,
+      "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
+      "latency_ms": 4774,
       "error": ""
     },
     {
@@ -4882,7 +5434,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 181,
+      "latency_ms": 379,
       "error": ""
     },
     {
@@ -4894,7 +5446,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 103,
+      "latency_ms": 372,
       "error": ""
     },
     {
@@ -4906,7 +5458,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 2213,
+      "latency_ms": 386,
       "error": ""
     },
     {
@@ -4918,7 +5470,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 102,
+      "latency_ms": 375,
       "error": ""
     },
     {
@@ -4930,7 +5482,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 129,
+      "latency_ms": 382,
       "error": ""
     },
     {
@@ -4942,7 +5494,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 207,
+      "latency_ms": 1374,
       "error": ""
     },
     {
@@ -4954,7 +5506,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 107,
+      "latency_ms": 490,
       "error": ""
     },
     {
@@ -4966,7 +5518,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 143,
+      "latency_ms": 486,
       "error": ""
     },
     {
@@ -4978,7 +5530,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 333,
+      "latency_ms": 379,
       "error": ""
     },
     {
@@ -4990,7 +5542,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 1389,
+      "latency_ms": 350,
       "error": ""
     },
     {
@@ -5002,7 +5554,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl;charset=utf-8",
-      "latency_ms": 238,
+      "latency_ms": 466,
       "error": ""
     },
     {
@@ -5014,7 +5566,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 334,
+      "latency_ms": 604,
       "error": ""
     },
     {
@@ -5026,7 +5578,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl",
-      "latency_ms": 97,
+      "latency_ms": 380,
       "error": ""
     },
     {
@@ -5038,43 +5590,19 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/x-mpegurl",
-      "latency_ms": 112,
-      "error": ""
-    },
-    {
-      "channel": "CGTN",
-      "source": "vbskycn ipv4",
-      "url": "https://0472.org/hls/cgtn.m3u8",
-      "alive": true,
-      "playable": true,
-      "kind": "hls",
-      "status_code": 200,
-      "content_type": "application/vnd.apple.mpegurl",
-      "latency_ms": 914,
-      "error": ""
-    },
-    {
-      "channel": "CGTN阿语",
-      "source": "vbskycn ipv4",
-      "url": "https://0472.org/hls/cgtna.m3u8",
-      "alive": true,
-      "playable": true,
-      "kind": "hls",
-      "status_code": 200,
-      "content_type": "application/vnd.apple.mpegurl",
-      "latency_ms": 786,
+      "latency_ms": 696,
       "error": ""
     },
     {
       "channel": "东方卫视",
       "source": "vbskycn ipv4",
-      "url": "http://bp-resource-dfl.bestv.cn/148/3/video.m3u8",
+      "url": "http://bp-resource-dfl.bestv.cn/155/3/video.m3u8",
       "alive": true,
       "playable": true,
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/x-mpegurl",
-      "latency_ms": 209,
+      "latency_ms": 800,
       "error": ""
     },
     {
@@ -5086,31 +5614,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl",
-      "latency_ms": 522,
-      "error": ""
-    },
-    {
-      "channel": "甘肃卫视",
-      "source": "vbskycn ipv4",
-      "url": "http://218.13.170.98:9901/tsfile/live/0141_1.m3u8",
-      "alive": true,
-      "playable": true,
-      "kind": "hls",
-      "status_code": 206,
-      "content_type": "application/vnd.apple.mpegurl; charset=utf-8",
-      "latency_ms": 6937,
-      "error": ""
-    },
-    {
-      "channel": "山西卫视",
-      "source": "vbskycn ipv4",
-      "url": "http://m3u8.channel.wsrtv.com.cn/cms/videos/nmip-media/channellive/channel7/playlist.m3u8",
-      "alive": true,
-      "playable": true,
-      "kind": "hls",
-      "status_code": 206,
-      "content_type": "application/vnd.apple.mpegurl",
-      "latency_ms": 174,
+      "latency_ms": 1839,
       "error": ""
     },
     {
@@ -5122,31 +5626,19 @@
       "kind": "hls",
       "status_code": 200,
       "content_type": "application/vnd.apple.mpegurl",
-      "latency_ms": 597,
+      "latency_ms": 593,
       "error": ""
     },
     {
-      "channel": "延边卫视",
+      "channel": "浙江卫视",
       "source": "vbskycn ipv4",
-      "url": "http://l.cztvcloud.com/channels/lantian/SXxinchang2/720p.m3u8#",
+      "url": "https://ali-m-l.cztv.com/channels/lantian/channel001/1080p.m3u8?",
       "alive": true,
       "playable": true,
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/x-mpegurl",
-      "latency_ms": 195,
-      "error": ""
-    },
-    {
-      "channel": "黑龙江卫视",
-      "source": "vbskycn ipv4",
-      "url": "https://idclive.hljtv.com:4430/live/hljws_own.m3u8",
-      "alive": true,
-      "playable": true,
-      "kind": "hls",
-      "status_code": 206,
-      "content_type": "application/vnd.apple.mpegurl",
-      "latency_ms": 296,
+      "latency_ms": 616,
       "error": ""
     },
     {
@@ -5158,19 +5650,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/x-mpegurl",
-      "latency_ms": 315,
-      "error": ""
-    },
-    {
-      "channel": "苏州4K",
-      "source": "vbskycn ipv4",
-      "url": "https://tylive.kan0512.com/norecord/csztv4k_4k.m3u8",
-      "alive": true,
-      "playable": true,
-      "kind": "hls",
-      "status_code": 206,
-      "content_type": "application/vnd.apple.mpegurl",
-      "latency_ms": 399,
+      "latency_ms": 788,
       "error": ""
     },
     {
@@ -5182,7 +5662,7 @@
       "kind": "hls",
       "status_code": 200,
       "content_type": "application/vnd.apple.mpegurl",
-      "latency_ms": 911,
+      "latency_ms": 535,
       "error": ""
     },
     {
@@ -5194,7 +5674,7 @@
       "kind": "hls",
       "status_code": 200,
       "content_type": "application/vnd.apple.mpegurl",
-      "latency_ms": 145,
+      "latency_ms": 1680,
       "error": ""
     },
     {
@@ -5206,7 +5686,19 @@
       "kind": "hls",
       "status_code": 200,
       "content_type": "application/vnd.apple.mpegurl",
-      "latency_ms": 460,
+      "latency_ms": 1839,
+      "error": ""
+    },
+    {
+      "channel": "CCTV13",
+      "source": "iptv-org cn",
+      "url": "http://go.bkpcp.top/mg/cctv13",
+      "alive": true,
+      "playable": true,
+      "kind": "hls",
+      "status_code": 200,
+      "content_type": "application/vnd.apple.mpegurl",
+      "latency_ms": 1172,
       "error": ""
     },
     {
@@ -5218,7 +5710,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl",
-      "latency_ms": 105,
+      "latency_ms": 480,
       "error": ""
     },
     {
@@ -5230,7 +5722,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl",
-      "latency_ms": 3688,
+      "latency_ms": 431,
       "error": ""
     },
     {
@@ -5242,7 +5734,7 @@
       "kind": "error",
       "status_code": null,
       "content_type": "",
-      "latency_ms": 12013,
+      "latency_ms": 11240,
       "error": "HTTP Error 401: Unauthorized"
     },
     {
@@ -5254,8 +5746,8 @@
       "kind": "error",
       "status_code": null,
       "content_type": "",
-      "latency_ms": 16431,
-      "error": "timed out"
+      "latency_ms": 16410,
+      "error": "<urlopen error timed out>"
     },
     {
       "channel": "美亚电影台",
@@ -5266,8 +5758,20 @@
       "kind": "error",
       "status_code": null,
       "content_type": "",
-      "latency_ms": 16433,
-      "error": "timed out"
+      "latency_ms": 16409,
+      "error": "<urlopen error timed out>"
+    },
+    {
+      "channel": "凤凰卫视中文台",
+      "source": "hkmotw",
+      "url": "http://223.110.245.139/ott.js.chinamobile.com/PLTV/3/224/3221226922/index.m3u8",
+      "alive": false,
+      "playable": null,
+      "kind": "error",
+      "status_code": null,
+      "content_type": "",
+      "latency_ms": 16410,
+      "error": "<urlopen error timed out>"
     },
     {
       "channel": "凤凰卫视资讯台",
@@ -5278,20 +5782,20 @@
       "kind": "error",
       "status_code": null,
       "content_type": "",
-      "latency_ms": 16422,
-      "error": "timed out"
+      "latency_ms": 16410,
+      "error": "<urlopen error timed out>"
     },
     {
       "channel": "ViuTV",
       "source": "hkmotw",
       "url": "http://php.jdshipin.com/TVOD/iptv.php?id=viutv",
-      "alive": false,
-      "playable": null,
-      "kind": "error",
-      "status_code": null,
-      "content_type": "",
-      "latency_ms": 934,
-      "error": "HTTP Error 503: Service Unavailable"
+      "alive": true,
+      "playable": true,
+      "kind": "hls",
+      "status_code": 200,
+      "content_type": "application/vnd.apple.mpegurl",
+      "latency_ms": 973,
+      "error": ""
     },
     {
       "channel": "莲花卫视",
@@ -5302,7 +5806,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl",
-      "latency_ms": 559,
+      "latency_ms": 1924,
       "error": ""
     },
     {
@@ -5314,7 +5818,7 @@
       "kind": "error",
       "status_code": null,
       "content_type": "",
-      "latency_ms": 16430,
+      "latency_ms": 49008,
       "error": "<urlopen error timed out>"
     },
     {
@@ -5326,7 +5830,7 @@
       "kind": "error",
       "status_code": null,
       "content_type": "",
-      "latency_ms": 16428,
+      "latency_ms": 49000,
       "error": "<urlopen error timed out>"
     },
     {
@@ -5338,8 +5842,8 @@
       "kind": "error",
       "status_code": null,
       "content_type": "",
-      "latency_ms": 16424,
-      "error": "timed out"
+      "latency_ms": 16418,
+      "error": "<urlopen error timed out>"
     },
     {
       "channel": "澳视体育",
@@ -5350,7 +5854,7 @@
       "kind": "error",
       "status_code": null,
       "content_type": "",
-      "latency_ms": 16429,
+      "latency_ms": 49006,
       "error": "<urlopen error timed out>"
     },
     {
@@ -5362,8 +5866,8 @@
       "kind": "error",
       "status_code": null,
       "content_type": "",
-      "latency_ms": 16420,
-      "error": "timed out"
+      "latency_ms": 16417,
+      "error": "<urlopen error timed out>"
     },
     {
       "channel": "大爱一台",
@@ -5374,7 +5878,7 @@
       "kind": "error",
       "status_code": null,
       "content_type": "",
-      "latency_ms": 979,
+      "latency_ms": 1084,
       "error": "HTTP Error 403: Forbidden"
     },
     {
@@ -5386,7 +5890,7 @@
       "kind": "error",
       "status_code": null,
       "content_type": "",
-      "latency_ms": 902,
+      "latency_ms": 1208,
       "error": "HTTP Error 403: Forbidden"
     },
     {
@@ -5398,8 +5902,8 @@
       "kind": "error",
       "status_code": null,
       "content_type": "",
-      "latency_ms": 578,
-      "error": "HTTP Error 503: Service Unavailable"
+      "latency_ms": 848,
+      "error": "<urlopen error [Errno -2] Name or service not known>"
     },
     {
       "channel": "东森洋片台",
@@ -5410,8 +5914,8 @@
       "kind": "error",
       "status_code": null,
       "content_type": "",
-      "latency_ms": 16424,
-      "error": "timed out"
+      "latency_ms": 16412,
+      "error": "<urlopen error timed out>"
     },
     {
       "channel": "东森新闻",
@@ -5422,8 +5926,8 @@
       "kind": "error",
       "status_code": null,
       "content_type": "",
-      "latency_ms": 564,
-      "error": "HTTP Error 503: Service Unavailable"
+      "latency_ms": 847,
+      "error": "<urlopen error [Errno -2] Name or service not known>"
     },
     {
       "channel": "民视",
@@ -5434,8 +5938,8 @@
       "kind": "error",
       "status_code": null,
       "content_type": "",
-      "latency_ms": 528,
-      "error": "HTTP Error 503: Service Unavailable"
+      "latency_ms": 845,
+      "error": "<urlopen error [Errno -2] Name or service not known>"
     },
     {
       "channel": "民视第一台",
@@ -5446,32 +5950,32 @@
       "kind": "error",
       "status_code": null,
       "content_type": "",
-      "latency_ms": 541,
-      "error": "HTTP Error 503: Service Unavailable"
+      "latency_ms": 844,
+      "error": "<urlopen error [Errno -2] Name or service not known>"
     },
     {
       "channel": "好消息电视台",
       "source": "hkmotw",
       "url": "https://live.streamingfast.net/osmflivech1.m3u8",
-      "alive": false,
-      "playable": null,
-      "kind": "error",
-      "status_code": null,
-      "content_type": "",
-      "latency_ms": 8584,
-      "error": "<urlopen error Tunnel connection failed: 502 Bad Gateway>"
+      "alive": true,
+      "playable": true,
+      "kind": "hls",
+      "status_code": 206,
+      "content_type": "application/vnd.apple.mpegurl",
+      "latency_ms": 611,
+      "error": ""
     },
     {
       "channel": "客家电视台",
       "source": "hkmotw",
       "url": "https://h5cul1yar48um3t.wcetv.com/hls/hakkatv.m3u8",
-      "alive": false,
-      "playable": null,
-      "kind": "error",
-      "status_code": null,
-      "content_type": "",
-      "latency_ms": 16428,
-      "error": "<urlopen error timed out>"
+      "alive": true,
+      "playable": true,
+      "kind": "hls",
+      "status_code": 206,
+      "content_type": "application/vnd.apple.mpegurl",
+      "latency_ms": 167,
+      "error": ""
     },
     {
       "channel": "原住民族电视台",
@@ -5482,8 +5986,8 @@
       "kind": "error",
       "status_code": null,
       "content_type": "",
-      "latency_ms": 8590,
-      "error": "timed out"
+      "latency_ms": 617,
+      "error": "HTTP Error 403: Forbidden"
     },
     {
       "channel": "公视三台",
@@ -5494,8 +5998,20 @@
       "kind": "error",
       "status_code": null,
       "content_type": "",
-      "latency_ms": 16425,
-      "error": "timed out"
+      "latency_ms": 16409,
+      "error": "<urlopen error timed out>"
+    },
+    {
+      "channel": "台视新闻",
+      "source": "hkmotw",
+      "url": "https://live.wcetv.com/hls/master-ttvnews.m3u8",
+      "alive": false,
+      "playable": null,
+      "kind": "error",
+      "status_code": null,
+      "content_type": "",
+      "latency_ms": 689,
+      "error": "<urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1018)>"
     },
     {
       "channel": "TVBS-Asia",
@@ -5506,7 +6022,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl",
-      "latency_ms": 434,
+      "latency_ms": 88,
       "error": ""
     },
     {
@@ -5518,20 +6034,8 @@
       "kind": "error",
       "status_code": null,
       "content_type": "",
-      "latency_ms": 16419,
-      "error": "timed out"
-    },
-    {
-      "channel": "凤凰卫视中文台",
-      "source": "hkmotw",
-      "url": "http://125.210.152.18:9090/live/FHZW_1200.m3u8",
-      "alive": false,
-      "playable": null,
-      "kind": "error",
-      "status_code": null,
-      "content_type": "",
-      "latency_ms": 16425,
-      "error": "timed out"
+      "latency_ms": 16406,
+      "error": "<urlopen error timed out>"
     },
     {
       "channel": "凤凰卫视资讯台",
@@ -5542,8 +6046,8 @@
       "kind": "error",
       "status_code": null,
       "content_type": "",
-      "latency_ms": 16426,
-      "error": "timed out"
+      "latency_ms": 16417,
+      "error": "<urlopen error timed out>"
     },
     {
       "channel": "美亚电影台",
@@ -5554,8 +6058,8 @@
       "kind": "error",
       "status_code": null,
       "content_type": "",
-      "latency_ms": 16425,
-      "error": "timed out"
+      "latency_ms": 16416,
+      "error": "<urlopen error timed out>"
     },
     {
       "channel": "澳视澳门",
@@ -5566,11 +6070,11 @@
       "kind": "error",
       "status_code": null,
       "content_type": "",
-      "latency_ms": 16424,
+      "latency_ms": 48993,
       "error": "<urlopen error timed out>"
     },
     {
-      "channel": "台视",
+      "channel": "台视新闻",
       "source": "hkmotw",
       "url": "http://38.64.72.148/hls/modn/list/4013/chunklist1.m3u8",
       "alive": true,
@@ -5578,7 +6082,7 @@
       "kind": "hls",
       "status_code": 206,
       "content_type": "application/vnd.apple.mpegurl",
-      "latency_ms": 447,
+      "latency_ms": 84,
       "error": ""
     },
     {
@@ -5652,25 +6156,13 @@
       "content_type": "",
       "latency_ms": 907,
       "error": "<urlopen error [Errno 111] Connection refused>"
-    },
-    {
-      "channel": "台视新闻",
-      "source": "hkmotw",
-      "url": "https://live.wcetv.com/hls/master-ttvnews.m3u8",
-      "alive": true,
-      "playable": true,
-      "kind": "hls",
-      "status_code": 206,
-      "content_type": "application/vnd.apple.mpegurl",
-      "latency_ms": 349,
-      "error": ""
     }
   ],
   "summary": {
-    "total": 472,
-    "alive": 434,
+    "total": 513,
+    "alive": 478,
     "unknown": 4,
-    "dead": 34,
-    "playable": 429
+    "dead": 31,
+    "playable": 476
   }
 }
