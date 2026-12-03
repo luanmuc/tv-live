@@ -48,7 +48,7 @@ tv-live/
 | 内置·央视卫视（多线路） | 100 个频道 / 472 条线路（含港澳台、少儿分组） | m3u 自带 `x-tvg-url` |
 | 内置·港澳台及国际 | 189 条线路（已剔除并入总包的频道） | m3u 自带 `x-tvg-url` |
 
-每频道最多 12 条线路（同一 host 最多 2 条），按「实测可播 → 存活 → 延迟」排序；只要该频道有可拉分片的线路，就不再混入不可拉线路，整台一条可拉线路都没有时才留 2 条兜底。主源固定为 Guovin/iptv-api、mzky/checklist、vbskycn/iptv，iptv-org 补国际/港澳台；不再让 `crawl_sources.py` 的动态发现源直接参与主包。CCTV 频道显示「CCTV-1 综合」这类中文全名，少儿频道单独分组。节目单按频道名匹配，台标优先用 m3u 内的 `tvg-logo`，缺省回落到台标模板。
+每频道最多 12 条线路（同一 host 最多 2 条），按「实测可播 → 存活 → 延迟」排序；只要该频道有可拉分片的线路，就不再混入不可拉线路，整台一条可拉线路都没有时才留 2 条兜底。主源固定为 mzky/checklist（主力）、Guovin/iptv-api、vbskycn/iptv，iptv-org 补国际/港澳台；不再让 `crawl_sources.py` 的动态发现源直接参与主包。CCTV 频道显示「CCTV-1 综合」这类中文全名，少儿频道单独分组。节目单按频道名匹配，台标优先用 m3u 内的 `tvg-logo`，缺省回落到台标模板。
 
 源评分和线路明细分别写到 `sources/dist/source-stats.json`、`sources/dist/line-stats.json`，每日任务会一起提交。
 
