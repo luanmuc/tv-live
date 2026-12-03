@@ -93,14 +93,14 @@ class Media3VideoPlayer(
                 .build()
         }
 
-        // 直播抗卡顿：起播先攒 6 秒再出声，最大前向缓冲 45 秒。
+        // 直播抗卡顿：起播先攒 8 秒再出声，最大前向缓冲 60 秒。
         // 这能扛住短时抖动，但如果源站持续低于码率，缓冲会被吃空，仍需要换源。
         val loadControl = DefaultLoadControl.Builder()
             .setBufferDurationsMs(
-                15_000,
-                45_000,
-                6_000,
-                6_000,
+                20_000,
+                60_000,
+                8_000,
+                8_000,
             )
             .setPrioritizeTimeOverSizeThresholds(true)
             .build()

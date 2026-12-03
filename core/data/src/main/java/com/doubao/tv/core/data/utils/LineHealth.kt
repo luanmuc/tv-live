@@ -20,6 +20,7 @@ import kotlinx.coroutines.launch
 import org.json.JSONObject
 import java.io.File
 import java.net.HttpURLConnection
+import java.net.URI
 import java.net.URL
 import java.util.Collections
 import java.util.concurrent.ConcurrentHashMap
@@ -53,6 +54,7 @@ object LineHealth {
     val checking: StateFlow<Set<String>> = _checking.asStateFlow()
 
     private val checkedAt = ConcurrentHashMap<String, Long>()
+    private val deepCheckedAt = ConcurrentHashMap<String, Long>()
     private val inFlight = ConcurrentHashMap.newKeySet<String>()
 
     private var job: Job? = null
@@ -145,7 +147,7 @@ object LineHealth {
             // 先让当前播放稳定几秒，再开始整轮扫描
             delay(4_000)
             Log.i(TAG, "开始后台检测 ${queue.size} 条线路")
-            runQueue(queue)
+            runQueue(queue, deep = false)
             val snapshot = _statusMap.value
             Log.i(TAG, "后台检测结束：可用 ${snapshot.count { it.value }} / ${snapshot.size}")
         }
@@ -157,7 +159,8 @@ object LineHealth {
         if (queue.isEmpty()) return
         val probeJob = scope.launch {
             delay(2_000)
-            runQueue(queue)
+            // 当前频道要换线时最需要知道“第一条分片能不能拉”，这里做深度预检。
+            runQueue(queue, deep = true)
         }
         channelJobs.add(probeJob)
         probeJob.invokeOnCompletion { channelJobs.remove(probeJob) }
@@ -173,7 +176,7 @@ object LineHealth {
         currentKey = ""
     }
 
-    private suspend fun runQueue(queue: List<ChannelLine>) = coroutineScope {
+    private suspend fun runQueue(queue: List<ChannelLine>, deep: Boolean) = coroutineScope {
         val channel = CoroutineChannel<ChannelLine>(CoroutineChannel.UNLIMITED)
         queue.forEach { channel.trySend(it) }
         channel.close()
@@ -182,29 +185,34 @@ object LineHealth {
             launch {
                 for (line in channel) {
                     if (!isActive) break
-                    probe(line)
+                    probe(line, deep)
                     delay(PAUSE_BETWEEN_MS)
                 }
             }
         }
     }
 
-    private suspend fun probe(line: ChannelLine) {
+    private suspend fun probe(line: ChannelLine, deep: Boolean) {
         val k = key(line.url)
         if (k.isEmpty()) return
 
         val now = System.currentTimeMillis()
-        if (now - (checkedAt[k] ?: 0L) < FRESH_MS) return
+        if (deep) {
+            if (now - (deepCheckedAt[k] ?: 0L) < FRESH_MS) return
+        } else if (now - (checkedAt[k] ?: 0L) < FRESH_MS) {
+            return
+        }
         if (!inFlight.add(k)) return
 
         _checking.update { it + k }
         try {
-            val result = request(line)
+            val result = request(line, deep)
             _statusMap.update { it + (k to result.alive) }
             if (result.alive && result.latencyMs >= 0) {
                 _latencyMap.update { it + (k to result.latencyMs) }
             }
             checkedAt[k] = System.currentTimeMillis()
+            if (deep) deepCheckedAt[k] = System.currentTimeMillis()
         } catch (ex: Exception) {
             _statusMap.update { it + (k to false) }
             checkedAt[k] = System.currentTimeMillis()
@@ -216,31 +224,121 @@ object LineHealth {
 
     private data class ProbeResult(val alive: Boolean, val latencyMs: Long)
 
-    private fun request(line: ChannelLine): ProbeResult {
-        val url = line.playableUrl
+    private fun request(line: ChannelLine, deep: Boolean): ProbeResult {
         val startedAt = System.nanoTime()
-        val conn = (URL(url).openConnection() as HttpURLConnection).apply {
-            connectTimeout = CONNECT_TIMEOUT_MS
-            readTimeout = READ_TIMEOUT_MS
-            instanceFollowRedirects = true
-            requestMethod = "GET"
-            setRequestProperty("Range", "bytes=0-2047")
-            setRequestProperty("Accept", "*/*")
-            setRequestProperty("User-Agent", line.httpUserAgent ?: "okhttp/4.12.0")
+        val url = line.playableUrl
+        val isHls = url.contains(".m3u8", ignoreCase = true) || line.manifestType == "hls"
+        if (deep && isHls) {
+            val alive = runCatching { deepHlsProbe(line) }.getOrDefault(false)
+            return ProbeResult(alive, (System.nanoTime() - startedAt) / 1_000_000)
         }
+        return headerProbe(line, startedAt)
+    }
+
+    /** 只读响应头和几十字节，用于整轮后台巡检，不在所有频道上下载分片。 */
+    private fun headerProbe(line: ChannelLine, startedAt: Long): ProbeResult {
+        val conn = open(line, "bytes=0-2047")
         return try {
             val code = conn.responseCode
             val alive = code in 200..399 || code == 416
             if (alive) {
-                // 只读一点点就断开，避免把直播流整段拖下来
                 runCatching { conn.inputStream.use { it.read(ByteArray(64)) } }
             }
-            val latency = (System.nanoTime() - startedAt) / 1_000_000
-            ProbeResult(alive, latency)
+            ProbeResult(alive, (System.nanoTime() - startedAt) / 1_000_000)
         } finally {
             conn.disconnect()
         }
     }
+
+    /**
+     * 当前频道的备用线路做“预加载式”深度探测：
+     * 拉播放列表 -> 找到第一条分片 -> 真读一小段分片。
+     * 这样能提前排除“能连上但分片拉不动”的线路，换线时不会切过去继续卡。
+     */
+    private fun deepHlsProbe(line: ChannelLine): Boolean {
+        val playlistUrl = line.playableUrl
+        val playlist = fetchText(playlistUrl, line, 64 * 1024) ?: return false
+        val segment = firstSegmentUrl(playlist, playlistUrl, line, 0) ?: return playlist.isNotBlank()
+        return probeSegment(segment, line)
+    }
+
+    private fun firstSegmentUrl(
+        playlist: String,
+        baseUrl: String,
+        line: ChannelLine,
+        depth: Int,
+    ): String? {
+        val lines = playlist.lineSequence().map { it.trim() }.filter { it.isNotEmpty() }.toList()
+        if (lines.isEmpty()) return null
+
+        // 主播放列表：先取第一个变体，再进入它的媒体列表找分片。
+        val variantTag = lines.indexOfFirst { it.startsWith("#EXT-X-STREAM-INF") }
+        if (variantTag >= 0 && depth < 2) {
+            val variant = lines.drop(variantTag + 1).firstOrNull { !it.startsWith("#") }
+            if (!variant.isNullOrBlank()) {
+                val variantUrl = resolve(baseUrl, variant)
+                val variantPlaylist = fetchText(variantUrl, line, 64 * 1024)
+                if (!variantPlaylist.isNullOrBlank()) {
+                    return firstSegmentUrl(variantPlaylist, variantUrl, line, depth + 1)
+                }
+            }
+        }
+
+        val segment = lines.firstOrNull { !it.startsWith("#") } ?: return null
+        return resolve(baseUrl, segment)
+    }
+
+    private fun fetchText(url: String, line: ChannelLine, limit: Int): String? {
+        val conn = open(line, null, url)
+        return try {
+            val code = conn.responseCode
+            if (code !in 200..399) return null
+            conn.inputStream.bufferedReader().use { reader ->
+                val out = StringBuilder()
+                val buf = CharArray(2048)
+                var total = 0
+                while (total < limit) {
+                    val n = reader.read(buf)
+                    if (n < 0) break
+                    out.append(buf, 0, n)
+                    total += n
+                }
+                out.toString()
+            }
+        } finally {
+            conn.disconnect()
+        }
+    }
+
+    private fun probeSegment(url: String, line: ChannelLine): Boolean {
+        val conn = open(line, "bytes=0-65535", url)
+        return try {
+            val code = conn.responseCode
+            code in 200..399 && runCatching {
+                conn.inputStream.use { it.read(ByteArray(2048)) }
+            }.isSuccess
+        } finally {
+            conn.disconnect()
+        }
+    }
+
+    private fun open(
+        line: ChannelLine,
+        range: String?,
+        url: String = line.playableUrl,
+    ): HttpURLConnection = (URL(url).openConnection() as HttpURLConnection).apply {
+        connectTimeout = CONNECT_TIMEOUT_MS
+        readTimeout = READ_TIMEOUT_MS
+        instanceFollowRedirects = true
+        requestMethod = "GET"
+        setRequestProperty("Accept", "*/*")
+        setRequestProperty("User-Agent", line.httpUserAgent ?: "okhttp/4.12.0")
+        if (range != null) setRequestProperty("Range", range)
+        setRequestProperty("Connection", "close")
+    }
+
+    private fun resolve(baseUrl: String, ref: String): String =
+        runCatching { URI(baseUrl).resolve(ref).toString() }.getOrDefault(ref)
 
     private fun ChannelLine.probeable(): Boolean {
         val u = playableUrl
