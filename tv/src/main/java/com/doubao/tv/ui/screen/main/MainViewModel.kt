@@ -20,6 +20,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.retryWhen
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
 import com.doubao.tv.core.data.entities.channel.ChannelFavoriteList
 import com.doubao.tv.core.data.entities.channel.ChannelGroupList
 import com.doubao.tv.core.data.entities.channel.ChannelGroupList.Companion.channelList
@@ -191,50 +192,87 @@ class MainViewModel : ViewModel() {
             return
         }
 
+        val ready = _uiState.value as? MainUiState.Ready ?: return
+        EpgList.clearCache()
+        val channelGroupList = ready.channelGroupList
+        val expectedChannelNames =
+            (channelGroupList.channelList + AppContainer.settings.current.iptvChannelFavoriteList.map { it.channel })
+                .map { it.epgName }
+                .toSet()
 
-        if (_uiState.value is MainUiState.Ready) {
-            EpgList.clearCache()
-            val channelGroupList = (_uiState.value as MainUiState.Ready).channelGroupList
+        val primarySource = AppContainer.settings.current.epgSourceFollowIptv
+            .takeIf { it }
+            ?.let {
+                val iptvRepository = IptvRepository(AppContainer.settings.current.iptvSourceCurrent)
+                iptvRepository.getEpgUrl()?.let { epgUrl ->
+                    EpgSource(
+                        name = AppContainer.settings.current.iptvSourceCurrent.name,
+                        url = epgUrl,
+                    )
+                }
+            } ?: AppContainer.settings.current.epgSourceCurrent
 
-            flow {
-                val epgSource = AppContainer.settings.current.epgSourceFollowIptv
-                    .takeIf { it }
-                    ?.let {
-                        val iptvRepository = IptvRepository(AppContainer.settings.current.iptvSourceCurrent)
-                        iptvRepository.getEpgUrl()?.let { epgUrl ->
-                            EpgSource(
-                                name = AppContainer.settings.current.iptvSourceCurrent.name,
-                                url = epgUrl,
-                            )
-                        }
-                    } ?: AppContainer.settings.current.epgSourceCurrent
-
-                emit(EpgRepository(epgSource).getEpgList())
+        // 当前源优先；失败后依次换国内镜像，避免某一个域名被运营商屏蔽就整页报错。
+        val candidates = buildList {
+            add(primarySource)
+            Constants.EPG_SOURCE_LIST.forEach { source ->
+                if (source.url != primarySource.url) add(source)
             }
-                .retryWhen { e, attempt ->
-                    if (attempt >= Constants.NETWORK_RETRY_COUNT) return@retryWhen false
-                    if (e !is HttpException) return@retryWhen false
+        }.filter { it.url.isNotBlank() }.distinctBy { it.url }
 
-                    delay(Constants.NETWORK_RETRY_INTERVAL)
-                    true
-                }
-                .catch {
-                    emit(EpgList())
-                    Snackbar.show("节目单获取失败，请检查网络连接", type = SnackbarType.ERROR)
-                }
-                .map { epgList ->
-                    withContext(Dispatchers.Default) {
-                        val filteredChannels =
-                            (channelGroupList.channelList + AppContainer.settings.current.iptvChannelFavoriteList.map { it.channel }).map { it.epgName }
-
-                        EpgList(epgList.filter { epg -> epg.channelList.any { it in filteredChannels } })
+        var epgList: EpgList? = null
+        var parsedButUnmatched: EpgList? = null
+        var lastError: Throwable? = null
+        for (source in candidates) {
+            val loaded = withTimeoutOrNull(Constants.EPG_SOURCE_TIMEOUT_MS) {
+                runCatching { EpgRepository(source).getEpgList() }
+                    .onFailure {
+                        lastError = it
+                        log.w("节目单源不可用（${source.name}），尝试下一个", it)
                     }
+                    .getOrNull()
+            }
+            if (loaded != null && loaded.isNotEmpty()) {
+                if (parsedButUnmatched == null) parsedButUnmatched = loaded
+                val hasMatchingChannel = loaded.any { epg ->
+                    epg.channelList.any { it in expectedChannelNames }
                 }
-                .map { epgList ->
-                    _uiState.value = (_uiState.value as MainUiState.Ready).copy(epgList = epgList)
+                if (hasMatchingChannel) {
+                    epgList = loaded
+                    log.i("节目单使用源：${source.name}")
+                    break
                 }
-                .collect()
+                log.w("节目单源无匹配频道（${source.name}），尝试下一个")
+            }
         }
+
+        // 所有源都失败时退回本机上一次成功缓存，至少不让节目单整页空掉。
+        if (epgList == null) {
+            for (source in candidates) {
+                val cached = EpgRepository(source).getCachedEpgList()
+                if (cached != null && cached.isNotEmpty()) {
+                    epgList = cached
+                    log.i("节目单全部源失败，使用缓存：${source.name}")
+                    break
+                }
+            }
+        }
+
+        if (epgList == null) {
+            // 有解析结果但频道名一个都没匹配上，保留它，至少不会误报网络错误。
+            epgList = parsedButUnmatched
+        }
+
+        if (epgList == null) {
+            log.e("节目单获取失败（所有源）", lastError)
+            Snackbar.show("节目单获取失败，请检查网络连接", type = SnackbarType.ERROR)
+        }
+        val availableEpgList = epgList ?: EpgList()
+
+        val filteredEpgList = withContext(Dispatchers.Default) {
+            EpgList(availableEpgList.filter { epg -> epg.channelList.any { it in expectedChannelNames } })
+        }
+        _uiState.value = (_uiState.value as? MainUiState.Ready ?: ready).copy(epgList = filteredEpgList)
     }
 
     private suspend fun mergeEpgMetadata() = withContext(Dispatchers.Default) {

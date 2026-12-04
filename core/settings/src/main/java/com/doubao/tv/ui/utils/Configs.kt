@@ -338,8 +338,9 @@ object Configs {
                 SP.getString(KEY.EPG_SOURCE_CURRENT.name, "")
                     .ifBlank { Globals.json.encodeToString(Constants.EPG_SOURCE_LIST.first()) }
             )
-            // 老版本存的 live.fanmingming.com/.cn 已失效，自动切到新默认源
-            return if (stored.url.isDeadFanmingmingHost()) Constants.EPG_SOURCE_LIST.first()
+            // 老版本默认源（fanmingming 镜像 / GitHub / jsDelivr）在部分网络不可达，
+            // 自动切到当前国内默认源，避免每次启动先等超时。
+            return if (stored.url.isLegacyEpgDefault()) Constants.EPG_SOURCE_LIST.first()
             else stored
         }
         set(value) = SP.putString(KEY.EPG_SOURCE_CURRENT.name, Globals.json.encodeToString(value))
@@ -588,6 +589,12 @@ private const val FANMINGMING_RAW = "https://raw.githubusercontent.com/fanmingmi
 
 private fun String.isDeadFanmingmingHost(): Boolean =
     contains("live.fanmingming.com") || contains("live.fanmingming.cn")
+
+/** 老版本内置默认源：这些地址在部分运营商网络下不可达，升级后自动换国内源。 */
+private fun String.isLegacyEpgDefault(): Boolean =
+    isDeadFanmingmingHost() ||
+        trim() == "$FANMINGMING_RAW/e.xml" ||
+        trim().startsWith("https://cdn.jsdelivr.net/gh/fanmingming/live")
 
 private fun String.fixDeadHost(): String =
     replace("https://live.fanmingming.com", FANMINGMING_RAW)

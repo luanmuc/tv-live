@@ -11,6 +11,7 @@ import com.doubao.tv.core.data.repositories.FileCacheRepository
 import com.doubao.tv.core.data.repositories.epg.fetcher.EpgFetcher
 import com.doubao.tv.core.data.utils.Globals
 import com.doubao.tv.core.data.utils.Logger
+import java.io.File
 import java.io.InputStream
 import java.text.SimpleDateFormat
 import java.util.Locale
@@ -57,6 +58,21 @@ class EpgRepository(private val source: EpgSource) :
     override suspend fun clearCache() {
         epgXmlRepository.clearCache()
         super.clearCache()
+    }
+
+    /**
+     * 读取本 source 上一次成功解析的节目单缓存（不判断日期）。
+     *
+     * 当天源站全挂时用它兜底，避免打开软件就直接报“获取失败”。
+     */
+    suspend fun getCachedEpgList(): EpgList? = withContext(Dispatchers.IO) {
+        runCatching {
+            val file = File(Globals.cacheDir, source.cacheFileName("json"))
+            if (!file.exists()) return@runCatching null
+            Globals.json.decodeFromString<EpgList>(file.readText())
+        }.onFailure {
+            log.w("读取节目单缓存失败（${source.name}）", it)
+        }.getOrNull()
     }
 
     companion object {
