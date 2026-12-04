@@ -9,3 +9,5 @@ http://gslbserv.itv.cmvideo.cn:80/3000000020000011525/index.m3u8?channel-id=Fifa
 https://event.pull.hebtv.com:443/live/live101.m3u8
 #EXTINF:-1 tvg-id="台视新闻" tvg-name="台视新闻" tvg-logo="https://live.fanmingming.cn/tv/台视新闻.png" group-title="港澳台",台视新闻
 https://live.wcetv.com/hls/master-ttvnews.m3u8
+#EXTINF:-1 tvg-id="CGTN阿语" tvg-name="CGTN阿语" tvg-logo="https://tb.zbds.top/logo/CGTN阿语.png" group-title="卫视",CGTN阿语
+https://0472.org/hls/cgtna.m3u8

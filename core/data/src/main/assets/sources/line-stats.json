@@ -6156,13 +6156,25 @@
       "content_type": "",
       "latency_ms": 907,
       "error": "<urlopen error [Errno 111] Connection refused>"
+    },
+    {
+      "channel": "CGTN阿语",
+      "source": "vbskycn ipv4",
+      "url": "https://0472.org/hls/cgtna.m3u8",
+      "alive": true,
+      "playable": true,
+      "kind": "hls",
+      "status_code": 200,
+      "content_type": "application/vnd.apple.mpegurl",
+      "latency_ms": 786,
+      "error": ""
     }
   ],
   "summary": {
-    "total": 513,
-    "alive": 478,
+    "total": 514,
+    "alive": 479,
     "unknown": 4,
     "dead": 31,
-    "playable": 476
+    "playable": 477
   }
 }

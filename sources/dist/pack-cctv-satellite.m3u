@@ -1027,3 +1027,5 @@ https://live.streamingfast.net/osmflivech1.m3u8
 http://litv.zapi.us.kg/?id=4gtv-4gtv052
 #EXTINF:-1 tvg-id="华视" tvg-name="华视" tvg-logo="https://live.fanmingming.cn/tv/华视新闻.png" group-title="港澳台",华视
 http://222.128.55.152:9080/live/hs.m3u8
+#EXTINF:-1 tvg-id="CGTN阿语" tvg-name="CGTN阿语" tvg-logo="https://tb.zbds.top/logo/CGTN阿语.png" group-title="卫视",CGTN阿语
+https://0472.org/hls/cgtna.m3u8
