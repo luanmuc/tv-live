@@ -362,7 +362,9 @@ class MainContentState(
             lineCount = _currentChannel.lineList.size,
             currentLineIdx = _currentChannelLineIdx,
             isCatchup = _currentPlaybackEpgProgramme != null,
-            isLineAlive = { idx -> LineHealth.status(_currentChannel.lineList[idx].url) == true },
+            // 卡顿换线只切到“已深度预检、首个分片能拉”的备用线；
+            // 还没预检完就宁可继续吃缓冲，避免切进另一条坏线。
+            isLineAlive = { idx -> LineHealth.isReady(_currentChannel.lineList[idx].url) },
             lineScore = { idx -> LineHealth.latency(_currentChannel.lineList[idx].url) ?: Long.MAX_VALUE },
         )
 
@@ -394,7 +396,9 @@ class MainContentState(
             lineCount = _currentChannel.lineList.size,
             currentLineIdx = _currentChannelLineIdx,
             isCatchup = false,
-            isLineAlive = { idx -> LineHealth.status(_currentChannel.lineList[idx].url) == true },
+            // 卡顿换线只切到“已深度预检、首个分片能拉”的备用线；
+            // 还没预检完就宁可继续吃缓冲，避免切进另一条坏线。
+            isLineAlive = { idx -> LineHealth.isReady(_currentChannel.lineList[idx].url) },
             lineScore = { idx -> LineHealth.latency(_currentChannel.lineList[idx].url) ?: Long.MAX_VALUE },
         )
 

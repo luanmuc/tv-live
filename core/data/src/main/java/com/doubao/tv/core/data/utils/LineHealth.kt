@@ -108,6 +108,12 @@ object LineHealth {
 
     fun status(url: String): Boolean? = _statusMap.value[key(url)]
 
+    /** 是否已经做过当前频道的“播放列表 + 首个分片”深度预检。 */
+    fun isDeepChecked(url: String): Boolean = deepCheckedAt.containsKey(key(url))
+
+    /** 只有深度预检通过、确认首个分片能拉的线路，才允许卡顿自动切过去。 */
+    fun isReady(url: String): Boolean = status(url) == true && isDeepChecked(url)
+
     fun latency(url: String): Long? = _latencyMap.value[key(url)]
 
     fun isChecking(url: String): Boolean = key(url) in _checking.value

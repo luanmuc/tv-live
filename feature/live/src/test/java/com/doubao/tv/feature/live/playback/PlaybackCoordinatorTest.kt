@@ -129,6 +129,18 @@ class PlaybackCoordinatorTest {
     }
 
     @Test
+    fun `stall does not fallback to unverified lines`() {
+        val decision = coordinator.onStall(
+            lineCount = 3,
+            currentLineIdx = 0,
+            isCatchup = false,
+            isLineAlive = { false },
+        )
+
+        assertTrue(decision is PlaybackCoordinator.Decision.Ignored)
+    }
+
+    @Test
     fun `stall never switches catchup playback`() {
         val decision = coordinator.onStall(3, 0, true) { true }
         assertTrue(decision is PlaybackCoordinator.Decision.Ignored)

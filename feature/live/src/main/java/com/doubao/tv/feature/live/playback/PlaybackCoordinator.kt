@@ -41,7 +41,8 @@ class PlaybackCoordinator(
             return Decision.Exhausted
         }
 
-        val nextIdx = chooseLine(lineCount, currentLineIdx, isLineAlive, lineScore)
+        val nextIdx = chooseLine(lineCount, currentLineIdx, isLineAlive, lineScore, allowFallback = true)
+            ?: currentLineIdx
         lastSwitchAt = timestamp
         attempts += 1
         return Decision.Switch(
@@ -71,7 +72,9 @@ class PlaybackCoordinator(
 
         if (stallAttempts >= MAX_STALL_ATTEMPTS) return Decision.Exhausted
 
-        val nextIdx = chooseLine(lineCount, currentLineIdx, isLineAlive, lineScore)
+        // 卡顿换线不兜底到未预检/失效线路；没有可切线路时继续等缓冲。
+        val nextIdx = chooseLine(lineCount, currentLineIdx, isLineAlive, lineScore, allowFallback = false)
+            ?: return Decision.Ignored
         lastStallSwitchAt = timestamp
         stallAttempts += 1
         return Decision.Switch(
@@ -81,16 +84,18 @@ class PlaybackCoordinator(
         )
     }
 
-    /** 从当前线路之后找一条活线；都未知/失效时按原顺序兜底。 */
+    /** 从当前线路之后找一条活线；allowFallback=false 时没有活线就返回 null。 */
     private fun chooseLine(
         lineCount: Int,
         currentLineIdx: Int,
         isLineAlive: (Int) -> Boolean,
         lineScore: (Int) -> Long,
-    ): Int {
+        allowFallback: Boolean,
+    ): Int? {
         val safeIdx = ((currentLineIdx % lineCount) + lineCount) % lineCount
         val candidates = (1 until lineCount).map { (safeIdx + it) % lineCount }
         val alive = candidates.filter(isLineAlive)
+        if (alive.isEmpty() && !allowFallback) return null
         val pool = alive.ifEmpty { candidates }
         return pool.minByOrNull { lineScore(it) } ?: safeIdx
     }
