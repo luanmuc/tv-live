@@ -4,6 +4,7 @@ import android.content.Context
 import android.util.Log
 import com.doubao.tv.core.data.entities.channel.Channel
 import com.doubao.tv.core.data.entities.channel.ChannelLine
+import com.doubao.tv.core.data.playback.PlaybackTuning
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -40,7 +41,6 @@ object LineHealth {
     private const val READ_TIMEOUT_MS = 3_000
     private const val FRESH_MS = 30 * 60 * 1000L
     private const val PAUSE_BETWEEN_MS = 120L
-
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
     private val _statusMap = MutableStateFlow<Map<String, Boolean>>(emptyMap())
@@ -164,7 +164,7 @@ object LineHealth {
         val queue = channel.lineList.filter { it.probeable() && key(it.url) != key(playingUrl ?: "") }
         if (queue.isEmpty()) return
         val probeJob = scope.launch {
-            delay(2_000)
+            delay(PlaybackTuning.CHANNEL_PROBE_DELAY_MS)
             // 当前频道要换线时最需要知道“第一条分片能不能拉”，这里做深度预检。
             runQueue(queue, deep = true)
         }
@@ -204,7 +204,7 @@ object LineHealth {
 
         val now = System.currentTimeMillis()
         if (deep) {
-            if (now - (deepCheckedAt[k] ?: 0L) < FRESH_MS) return
+            if (now - (deepCheckedAt[k] ?: 0L) < PlaybackTuning.DEEP_CHECK_FRESH_MS) return
         } else if (now - (checkedAt[k] ?: 0L) < FRESH_MS) {
             return
         }

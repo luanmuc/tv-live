@@ -146,6 +146,24 @@ class PlaybackCoordinatorTest {
         assertTrue(decision is PlaybackCoordinator.Decision.Ignored)
     }
 
+    @Test
+    fun `error can follow a stall after the short error cooldown`() {
+        coordinator.onStall(4, 0, false) { true }
+        clock += PlaybackCoordinator.DEFAULT_COOLDOWN_MS
+
+        val decision = coordinator.onError(4, 1, false) { true }
+        assertTrue(decision is PlaybackCoordinator.Decision.Switch)
+    }
+
+    @Test
+    fun `stall cannot follow an error during the stall cooldown`() {
+        coordinator.onError(4, 0, false) { true }
+        clock += PlaybackCoordinator.DEFAULT_COOLDOWN_MS
+
+        val decision = coordinator.onStall(4, 1, false) { true }
+        assertTrue(decision is PlaybackCoordinator.Decision.Ignored)
+    }
+
     private fun PlaybackCoordinator.Decision.lineIndexOrNull(): Int? =
         (this as? PlaybackCoordinator.Decision.Switch)?.lineIndex
 }

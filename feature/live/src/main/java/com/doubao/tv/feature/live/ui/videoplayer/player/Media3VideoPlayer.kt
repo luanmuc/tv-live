@@ -43,6 +43,7 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import com.doubao.tv.core.data.entities.channel.ChannelLine
+import com.doubao.tv.core.data.playback.PlaybackTuning
 import com.doubao.tv.core.util.utils.toHeaders
 import com.doubao.tv.ui.utils.Configs
 
@@ -93,14 +94,14 @@ class Media3VideoPlayer(
                 .build()
         }
 
-        // 直播抗卡顿：起播先攒 8 秒再出声，最大前向缓冲 60 秒。
-        // 这能扛住短时抖动，但如果源站持续低于码率，缓冲会被吃空，仍需要换源。
+        // 换台先快速出画面：起播只等 2.5 秒；播放中真断流则攒 6 秒再恢复。
+        // 稳定播放后仍向前填到 20~60 秒，兼顾换台速度和抗抖动。
         val loadControl = DefaultLoadControl.Builder()
             .setBufferDurationsMs(
-                20_000,
-                60_000,
-                8_000,
-                8_000,
+                PlaybackTuning.MIN_BUFFER_MS.toInt(),
+                PlaybackTuning.MAX_BUFFER_MS.toInt(),
+                PlaybackTuning.START_BUFFER_MS.toInt(),
+                PlaybackTuning.REBUFFER_MS.toInt(),
             )
             .setPrioritizeTimeOverSizeThresholds(true)
             .build()

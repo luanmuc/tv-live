@@ -28,8 +28,8 @@ import com.doubao.tv.core.data.entities.channel.ChannelList
 import com.doubao.tv.core.data.entities.epg.EpgProgramme
 import com.doubao.tv.core.data.entities.epg.EpgProgrammeReserve
 import com.doubao.tv.core.data.entities.epg.EpgProgrammeReserveList
+import com.doubao.tv.core.data.playback.PlaybackTuning
 import com.doubao.tv.core.data.utils.ChannelUtil
-import com.doubao.tv.core.data.utils.Constants
 import com.doubao.tv.core.data.utils.LineHealth
 import com.doubao.tv.core.data.utils.Loggable
 import com.doubao.tv.feature.live.playback.PlaybackCoordinator
@@ -182,7 +182,7 @@ class MainContentState(
                 _tempChannelScreenHideJob = coroutineScope.launch {
                     val name = _currentChannel.name
                     val lineIdx = _currentChannelLineIdx
-                    delay(Constants.UI_TEMP_CHANNEL_SCREEN_SHOW_DURATION)
+                    delay(PlaybackTuning.TEMP_SCREEN_HIDE_MS)
                     if (name == _currentChannel.name && lineIdx == _currentChannelLineIdx) {
                         _isTempChannelScreenVisible = false
                     }
@@ -362,8 +362,7 @@ class MainContentState(
             lineCount = _currentChannel.lineList.size,
             currentLineIdx = _currentChannelLineIdx,
             isCatchup = _currentPlaybackEpgProgramme != null,
-            // 卡顿换线只切到“已深度预检、首个分片能拉”的备用线；
-            // 还没预检完就宁可继续吃缓冲，避免切进另一条坏线。
+            // 报错优先切已验证线路；一条都没有时由策略兜底到顺序下一条。
             isLineAlive = { idx -> LineHealth.isReady(_currentChannel.lineList[idx].url) },
             lineScore = { idx -> LineHealth.latency(_currentChannel.lineList[idx].url) ?: Long.MAX_VALUE },
         )
@@ -386,7 +385,7 @@ class MainContentState(
     /**
      * 播放中连续缓冲时换到当前频道下一条更快的线路。
      *
-     * 与错误换线分开计数：错误可以把整组线路轮一遍，卡顿每轮最多换 2 次，
+     * 与报错共用会话换线计数，但卡顿更保守：只切已验证线路，一次会话最多 2 次，
      * 避免源站整体抖动时来回跳。
      */
     fun handlePlayerStall(): Boolean {

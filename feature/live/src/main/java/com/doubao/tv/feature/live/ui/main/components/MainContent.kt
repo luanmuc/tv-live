@@ -20,6 +20,7 @@ import com.doubao.tv.core.data.entities.epg.EpgList
 import com.doubao.tv.core.data.entities.epg.EpgList.Companion.match
 import com.doubao.tv.core.data.entities.epg.EpgList.Companion.recentProgramme
 import com.doubao.tv.core.data.entities.epg.EpgProgrammeReserveList
+import com.doubao.tv.core.data.playback.PlaybackTuning
 import com.doubao.tv.core.data.repositories.epg.EpgRepository
 import com.doubao.tv.core.data.repositories.iptv.IptvRepository
 import com.doubao.tv.core.data.utils.LineHealth
@@ -90,7 +91,7 @@ fun MainContent(
             mainContentState.handlePlayerError()
         }
     }
-    // 播放中连续缓冲超过 10 秒才换线；起播缓冲不触发，避免刚打开就跳线。
+    // 播放中连续缓冲超过阈值才换线；起播缓冲不触发，避免刚打开就跳线。
     LaunchedEffect(
         videoPlayerState.isBuffering,
         videoPlayerState.hasPlayedOnce,
@@ -99,14 +100,14 @@ fun MainContent(
         if (!videoPlayerState.isBuffering || !videoPlayerState.hasPlayedOnce || videoPlayerState.error != null) {
             return@LaunchedEffect
         }
-        delay(10_000)
+        delay(PlaybackTuning.STALL_DETECT_MS)
         while (
             videoPlayerState.isBuffering &&
             videoPlayerState.hasPlayedOnce &&
             videoPlayerState.error == null
         ) {
             if (!mainContentState.handlePlayerStall()) break
-            delay(10_000)
+            delay(PlaybackTuning.STALL_RECHECK_MS)
         }
     }
     val channelNumberSelectState = rememberChannelNumberSelectState {
