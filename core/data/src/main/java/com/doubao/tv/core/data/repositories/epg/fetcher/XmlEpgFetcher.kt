@@ -1,8 +1,7 @@
 package com.doubao.tv.core.data.repositories.epg.fetcher
 
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
 import okhttp3.ResponseBody
+import java.io.InputStream
 
 /**
  * 节目单xml数据获取
@@ -12,7 +11,5 @@ class XmlEpgFetcher : EpgFetcher {
         return url.endsWith(".xml")
     }
 
-    override suspend fun fetch(body: ResponseBody) = withContext(Dispatchers.IO) {
-        body.byteStream()
-    }
+    override suspend fun fetch(body: ResponseBody): InputStream = EpgBodyReader.readXml(body)
 }

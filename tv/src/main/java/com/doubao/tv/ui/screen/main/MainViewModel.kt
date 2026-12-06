@@ -20,7 +20,6 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.retryWhen
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import kotlinx.coroutines.withTimeoutOrNull
 import com.doubao.tv.core.data.entities.channel.ChannelFavoriteList
 import com.doubao.tv.core.data.entities.channel.ChannelGroupList
 import com.doubao.tv.core.data.entities.channel.ChannelGroupList.Companion.channelList
@@ -32,7 +31,8 @@ import com.doubao.tv.core.data.entities.epg.EpgList.Companion.match
 import com.doubao.tv.core.data.entities.epgsource.EpgSource
 import com.doubao.tv.core.data.entities.iptvsource.IptvSource
 import com.doubao.tv.core.data.network.HttpException
-import com.doubao.tv.core.data.repositories.epg.EpgRepository
+import com.doubao.tv.core.data.repositories.epg.EpgDiagnostics
+import com.doubao.tv.core.data.repositories.epg.EpgProbeResult
 import com.doubao.tv.core.data.repositories.iptv.IptvRepository
 import com.doubao.tv.core.data.utils.ChannelAlias
 import com.doubao.tv.core.data.utils.ChannelUtil
@@ -186,18 +186,21 @@ class MainViewModel : ViewModel() {
     private suspend fun refreshEpg() {
         if (!AppContainer.settings.current.epgEnable) return
 
-        if (Calendar.getInstance().get(Calendar.HOUR_OF_DAY) < AppContainer.settings.current.epgRefreshTimeThreshold) {
+        val ready = _uiState.value as? MainUiState.Ready ?: return
+        if (Calendar.getInstance().get(Calendar.HOUR_OF_DAY) < AppContainer.settings.current.epgRefreshTimeThreshold &&
+            ready.epgList.isNotEmpty()
+        ) {
             val threshold = AppContainer.settings.current.epgRefreshTimeThreshold.toString().padStart(2, '0') + ":00"
-            log.i("当前时间未到${threshold}，不获取节目单")
+            log.i("当前时间未到${threshold}，沿用已有节目单")
             return
         }
 
-        val ready = _uiState.value as? MainUiState.Ready ?: return
         EpgList.clearCache()
         val channelGroupList = ready.channelGroupList
         val expectedChannelNames =
             (channelGroupList.channelList + AppContainer.settings.current.iptvChannelFavoriteList.map { it.channel })
                 .map { it.epgName }
+                .filter { it.isNotBlank() }
                 .toSet()
 
         val primarySource = AppContainer.settings.current.epgSourceFollowIptv
@@ -212,7 +215,7 @@ class MainViewModel : ViewModel() {
                 }
             } ?: AppContainer.settings.current.epgSourceCurrent
 
-        // 当前源优先；失败后依次换国内镜像，避免某一个域名被运营商屏蔽就整页报错。
+        // 当前源优先；其余按 Constants 中的国内优先顺序补齐。
         val candidates = buildList {
             add(primarySource)
             Constants.EPG_SOURCE_LIST.forEach { source ->
@@ -220,59 +223,94 @@ class MainViewModel : ViewModel() {
             }
         }.filter { it.url.isNotBlank() }.distinctBy { it.url }
 
-        var epgList: EpgList? = null
-        var parsedButUnmatched: EpgList? = null
-        var lastError: Throwable? = null
-        for (source in candidates) {
-            val loaded = withTimeoutOrNull(Constants.EPG_SOURCE_TIMEOUT_MS) {
-                runCatching { EpgRepository(source).getEpgList() }
-                    .onFailure {
-                        lastError = it
-                        log.w("节目单源不可用（${source.name}），尝试下一个", it)
-                    }
-                    .getOrNull()
+        // 先测前三个（默认顺序下是 51zmt Gitee / epg.pw / 112114 Gitee）。
+        // 只要其中一个有足够匹配就停止，避免把 7 个源串行等满 20 秒。
+        val firstBatch = candidates.take(3)
+        val results = mutableListOf<EpgProbeResult>()
+        results += EpgDiagnostics.probe(
+            sources = firstBatch,
+            expectedChannelNames = expectedChannelNames,
+            timeoutMs = Constants.EPG_SOURCE_TIMEOUT_MS,
+            concurrency = 3,
+            forceRefresh = false,
+            allowCachedXmlOnFailure = true,
+        )
+
+        val firstBest = results
+            .filter { it.hasData && it.matchedChannels > 0 }
+            .maxByOrNull { it.score }
+        val enough = firstBest != null &&
+            firstBest.matchedChannels >= minOf(30, (expectedChannelNames.size / 2).coerceAtLeast(1))
+
+        if (!enough && candidates.size > firstBatch.size) {
+            results += EpgDiagnostics.probe(
+                sources = candidates.drop(firstBatch.size),
+                expectedChannelNames = expectedChannelNames,
+                timeoutMs = Constants.EPG_SOURCE_TIMEOUT_MS,
+                concurrency = 3,
+                forceRefresh = false,
+                allowCachedXmlOnFailure = true,
+            )
+        }
+
+        // 一个可匹配的源都没有时，再看本机缓存；缓存可能来自昨天，但总比整页报错好。
+        if (results.none { it.hasData && it.matchedChannels > 0 }) {
+            results += EpgDiagnostics.probeCache(candidates, expectedChannelNames)
+        }
+
+        results.sortedByDescending { it.score }.forEach { result ->
+            if (result.hasData) {
+                log.i(
+                    "EPG源检测 ${result.source.name}: 频道=${result.channelCount} " +
+                        "节目=${result.programmeCount} 匹配=${result.matchedChannels}/${expectedChannelNames.size} " +
+                        "核心=${result.keyMatchedChannels} 耗时=${result.durationMs}ms" +
+                        if (result.fromCache) "（缓存）" else ""
+                )
+            } else {
+                log.w(
+                    "EPG源检测 ${result.source.name}: 失败 " +
+                        (result.error?.message ?: if (result.timedOut) "超时" else "无数据") +
+                        " 耗时=${result.durationMs}ms"
+                )
             }
-            if (loaded != null && loaded.isNotEmpty()) {
-                if (parsedButUnmatched == null) parsedButUnmatched = loaded
-                val hasMatchingChannel = loaded.any { epg ->
-                    epg.channelList.any { it in expectedChannelNames }
-                }
-                if (hasMatchingChannel) {
-                    epgList = loaded
-                    log.i("节目单使用源：${source.name}")
-                    break
-                }
-                log.w("节目单源无匹配频道（${source.name}），尝试下一个")
+        }
+
+        val withData = results.filter { it.hasData }
+        val matched = withData.filter { it.matchedChannels > 0 }.sortedByDescending { it.score }
+        val best = matched.firstOrNull() ?: withData.maxByOrNull { it.channelCount }
+        val bestList = best?.epgList
+
+        if (best != null && bestList != null) {
+            // 最佳源提供节目单，其余可用源只补它没有的频道。
+            val merged = EpgDiagnostics.merge(
+                bestList,
+                matched.drop(1).take(2).mapNotNull { it.epgList },
+            )
+            val filtered = withContext(Dispatchers.Default) {
+                EpgList(merged.filter { epg -> epg.channelList.any { it in expectedChannelNames } })
             }
-        }
+            _uiState.value = (_uiState.value as? MainUiState.Ready ?: ready).copy(epgList = filtered)
 
-        // 所有源都失败时退回本机上一次成功缓存，至少不让节目单整页空掉。
-        if (epgList == null) {
-            for (source in candidates) {
-                val cached = EpgRepository(source).getCachedEpgList()
-                if (cached != null && cached.isNotEmpty()) {
-                    epgList = cached
-                    log.i("节目单全部源失败，使用缓存：${source.name}")
-                    break
-                }
+            if (best.matchedChannels == 0) {
+                Snackbar.show(
+                    "节目单已获取，但未匹配到当前频道（${best.channelCount} 个频道）",
+                    type = SnackbarType.DEFAULT,
+                )
+            } else {
+                log.i("节目单使用源：${best.source.name}，匹配 ${best.matchedChannels} 个频道")
+                Snackbar.show(
+                    "节目单：${best.source.name} · 匹配 ${best.matchedChannels} 个频道",
+                    type = SnackbarType.DEFAULT,
+                )
             }
+        } else {
+            log.e("节目单获取失败（${candidates.size} 个源均不可用）")
+            Snackbar.show(
+                "节目单获取失败：${candidates.size} 个源均不可用，请检查网络",
+                type = SnackbarType.ERROR,
+            )
+            _uiState.value = (_uiState.value as? MainUiState.Ready ?: ready).copy(epgList = EpgList())
         }
-
-        if (epgList == null) {
-            // 有解析结果但频道名一个都没匹配上，保留它，至少不会误报网络错误。
-            epgList = parsedButUnmatched
-        }
-
-        if (epgList == null) {
-            log.e("节目单获取失败（所有源）", lastError)
-            Snackbar.show("节目单获取失败，请检查网络连接", type = SnackbarType.ERROR)
-        }
-        val availableEpgList = epgList ?: EpgList()
-
-        val filteredEpgList = withContext(Dispatchers.Default) {
-            EpgList(availableEpgList.filter { epg -> epg.channelList.any { it in expectedChannelNames } })
-        }
-        _uiState.value = (_uiState.value as? MainUiState.Ready ?: ready).copy(epgList = filteredEpgList)
     }
 
     private suspend fun mergeEpgMetadata() = withContext(Dispatchers.Default) {

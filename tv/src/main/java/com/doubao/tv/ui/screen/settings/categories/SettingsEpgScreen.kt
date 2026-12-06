@@ -17,6 +17,7 @@ fun SettingsEpgScreen(
     modifier: Modifier = Modifier,
     settingsViewModel: SettingsViewModel = settingsVM,
     toEpgSourceScreen: () -> Unit = {},
+    toEpgDiagnosticsScreen: () -> Unit = {},
     toEpgRefreshTimeThresholdScreen: () -> Unit = {},
     onBackPressed: () -> Unit = {},
 ) {
@@ -53,6 +54,15 @@ fun SettingsEpgScreen(
                 headlineContent = "自定义节目单",
                 trailingContent = { Text(currentEpgSource.name) },
                 onSelect = toEpgSourceScreen,
+                link = true,
+            )
+        }
+
+        item {
+            SettingsListItem(
+                headlineContent = "节目单源检测",
+                supportingContent = "实测每个内置源的可达性、频道覆盖和节目数量，约需 10-30 秒",
+                onSelect = toEpgDiagnosticsScreen,
                 link = true,
             )
         }

@@ -80,6 +80,10 @@ sealed interface SettingsDestination {
     data object EpgSource : SettingsDestination
 
     @Serializable
+    @SerialName("EPG_DIAGNOSTICS")
+    data object EpgDiagnostics : SettingsDestination
+
+    @Serializable
     @SerialName("EPG_REFRESH_TIME_THRESHOLD")
     data object EpgRefreshTimeThreshold : SettingsDestination
 
@@ -139,6 +143,7 @@ sealed interface SettingsDestination {
                 "CHANNEL_GROUP_VISIBILITY" -> ChannelGroupVisibility
                 "IPTV_HYBRID_MODE" -> IptvHybridMode
                 "EPG_SOURCE" -> EpgSource
+                "EPG_DIAGNOSTICS" -> EpgDiagnostics
                 "EPG_REFRESH_TIME_THRESHOLD" -> EpgRefreshTimeThreshold
                 "UI_TIME_SHOW_MODE" -> UiTimeShowMode
                 "UI_SCREEN_AUTO_CLOSE_DELAY" -> UiScreenAutoCloseDelay

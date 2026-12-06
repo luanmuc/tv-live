@@ -68,12 +68,14 @@ object Constants {
     /**
      * 节目单来源
      *
-     * 按“国内可直连优先、单源失败自动换下一个”排序：
+     * 按“实测国内可直连、覆盖优先”排序：
      * 1. Gitee 51zmt 镜像（央卫覆盖全，含 CCTV1，国内稳定）
-     * 2. Gitee 112114 镜像（补充频道）
-     * 3. epg.pw（覆盖 697 个频道，含港澳台）
+     * 2. epg.pw（覆盖 697 个频道，含港澳台，实测匹配最高）
+     * 3. Gitee 112114 镜像（补充频道）
      * 4. laobaiepg（聚合源，备用）
-     * 5. fanmingming GitHub / jsDelivr（境外链路，最后兜底）
+     * 5. fanmingming GitHub（境外链路，备用）
+     * 6. 51zmt 原站（HTTP，部分网络不通，放后面避免拖慢首屏）
+     * 7. jsDelivr（部分网络 TLS 失败，最后兜底）
      */
     val EPG_SOURCE_LIST = EpgSourceList(
         listOf(
@@ -82,16 +84,12 @@ object Constants {
                 url = "https://gitee.com/taksssss/tv/raw/main/epg/51zmt.xml.gz",
             ),
             EpgSource(
-                name = "国内节目单 51zmt（原站）",
-                url = "http://epg.51zmt.top:8000/e.xml",
+                name = "国内节目单 epg.pw",
+                url = "https://epg.pw/xmltv/epg_CN.xml.gz",
             ),
             EpgSource(
                 name = "国内节目单 112114（Gitee）",
                 url = "https://gitee.com/taksssss/tv/raw/main/epg/112114.xml.gz",
-            ),
-            EpgSource(
-                name = "国内节目单 epg.pw",
-                url = "https://epg.pw/xmltv/epg_CN.xml.gz",
             ),
             EpgSource(
                 name = "国内节目单 laobaiepg",
@@ -100,6 +98,10 @@ object Constants {
             EpgSource(
                 name = "国内节目单 fanmingming",
                 url = "https://raw.githubusercontent.com/fanmingming/live/main/e.xml",
+            ),
+            EpgSource(
+                name = "国内节目单 51zmt（原站）",
+                url = "http://epg.51zmt.top:8000/e.xml",
             ),
             EpgSource(
                 name = "国内节目单 fanmingming（jsDelivr）",
@@ -114,7 +116,7 @@ object Constants {
     const val EPG_REFRESH_TIME_THRESHOLD = 2 // 不到2点不刷新
 
     /** 单个节目单源的最长等待时间，超时后自动换下一个源。 */
-    const val EPG_SOURCE_TIMEOUT_MS = 20_000L
+    const val EPG_SOURCE_TIMEOUT_MS = 15_000L
 
     /**
      * 频道图标提供

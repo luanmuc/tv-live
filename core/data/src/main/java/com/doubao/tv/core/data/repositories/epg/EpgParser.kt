@@ -16,9 +16,14 @@ import java.util.Locale
 import kotlin.time.measureTimedValue
 
 object EpgParser : Loggable("EpgParser") {
-    private fun parseTime(time: String): Long {
-        if (time.length < 14) return 0
-        return SimpleDateFormat("yyyyMMddHHmmss Z", Locale.getDefault()).parse(time)?.time ?: 0
+    private val timeFormat = ThreadLocal.withInitial {
+        SimpleDateFormat("yyyyMMddHHmmss Z", Locale.US)
+    }
+
+    private fun parseTime(time: String?): Long {
+        val value = time?.trim().orEmpty()
+        if (value.length < 14) return 0
+        return runCatching { timeFormat.get()!!.parse(value)?.time ?: 0 }.getOrDefault(0)
     }
 
     private data class ChannelItem(
@@ -34,6 +39,58 @@ object EpgParser : Loggable("EpgParser") {
         val title: String,
     )
 
+    /**
+     * 从当前 <programme> 开始标签一直跳到它的 END_TAG。
+     * 返回时 parser 位于 </programme>，外层再 next() 即可。
+     */
+    private fun skipProgramme(parser: XmlPullParser, depth: Int) {
+        while (true) {
+            when (parser.next()) {
+                XmlPullParser.END_DOCUMENT -> return
+                XmlPullParser.END_TAG -> if (parser.depth == depth) return
+                else -> Unit
+            }
+        }
+    }
+
+    private fun parseProgramme(
+        parser: XmlPullParser,
+        channelIds: Set<String>,
+    ): ProgrammeItem? {
+        val depth = parser.depth
+        val channel = parser.getAttributeValue(null, "channel")
+        if (channel.isNullOrBlank() || channel !in channelIds) {
+            skipProgramme(parser, depth)
+            return null
+        }
+
+        val start = parseTime(parser.getAttributeValue(null, "start"))
+        val end = parseTime(parser.getAttributeValue(null, "stop"))
+        var title = ""
+
+        // title 不一定紧跟在 programme 后面（有的源先给 desc / category），
+        // 必须一直找到 title 或 programme 结束，不能假设 nextTag() 就是 title。
+        while (true) {
+            when (parser.next()) {
+                XmlPullParser.END_DOCUMENT -> return ProgrammeItem(channel, start, end, title)
+                XmlPullParser.START_TAG -> {
+                    if (parser.name == "title") {
+                        title = runCatching { parser.nextText() }.getOrDefault("")
+                        // nextText 后已在 </title>；继续跳到 </programme>。
+                        skipProgramme(parser, depth)
+                        return ProgrammeItem(channel, start, end, title)
+                    }
+                }
+
+                XmlPullParser.END_TAG -> if (parser.depth == depth) {
+                    return ProgrammeItem(channel, start, end, title)
+                }
+
+                else -> Unit
+            }
+        }
+    }
+
     private suspend fun parse(inputStream: InputStream) = withContext(Dispatchers.IO) {
         inputStream.use { stream ->
             val parser: XmlPullParser = Xml.newPullParser()
@@ -46,59 +103,47 @@ object EpgParser : Loggable("EpgParser") {
 
             var lastChannel: ChannelItem? = null
             val channelList = mutableListOf<ChannelItem>()
+            val channelIds = mutableSetOf<String>()
             val programmeList = mutableListOf<ProgrammeItem>()
 
             var eventType = parser.eventType
             while (eventType != XmlPullParser.END_DOCUMENT) {
                 bytesRead = totalBytes - stream.available().toLong()
-                val progress = (bytesRead.toDouble() / totalBytes * 100).toInt()
-                if (progress / 10 > lastLoggedProgress / 10) {
-                    lastLoggedProgress = progress
-                    log.v("节目单xml解析进度：$progress%")
+                if (totalBytes > 0) {
+                    val progress = (bytesRead.toDouble() / totalBytes * 100).toInt()
+                    if (progress / 10 > lastLoggedProgress / 10) {
+                        lastLoggedProgress = progress
+                        log.v("节目单xml解析进度：$progress%")
+                    }
                 }
 
                 when (eventType) {
                     XmlPullParser.START_TAG -> {
                         when (parser.name) {
                             "channel" -> {
-                                lastChannel = ChannelItem(parser.getAttributeValue(null, "id"))
+                                lastChannel = ChannelItem(parser.getAttributeValue(null, "id").orEmpty())
                             }
 
                             "display-name" -> {
                                 lastChannel?.let {
-                                    runCatching {
-                                        val displayName =
-                                            ChannelAlias.standardChannelName(parser.nextText())
-                                        lastChannel.displayNames.add(displayName)
+                                    val displayName =
+                                        ChannelAlias.standardChannelName(parser.nextText())
+                                    if (displayName.isNotBlank()) {
+                                        it.displayNames.add(displayName)
                                     }
                                 }
                             }
 
                             "icon" -> {
                                 lastChannel?.let {
-                                    lastChannel.icon = parser.getAttributeValue(null, "src")
+                                    it.icon = parser.getAttributeValue(null, "src")
                                 }
                             }
 
                             "programme" -> {
-                                runCatching {
-                                    val channel = parser.getAttributeValue(null, "channel")
-                                    if (channelList.any { it.id == channel }) {
-                                        val start = parser.getAttributeValue(null, "start")
-                                        val stop = parser.getAttributeValue(null, "stop")
-                                        parser.nextTag()
-                                        val title = parser.nextText()
-
-                                        programmeList.add(
-                                            ProgrammeItem(
-                                                channel,
-                                                parseTime(start),
-                                                parseTime(stop),
-                                                title
-                                            )
-                                        )
-                                    }
-                                }
+                                runCatching { parseProgramme(parser, channelIds) }
+                                    .getOrNull()
+                                    ?.let { programmeList.add(it) }
                             }
                         }
                     }
@@ -107,10 +152,12 @@ object EpgParser : Loggable("EpgParser") {
                         when (parser.name) {
                             "channel" -> {
                                 lastChannel?.let {
-                                    if (it.displayNames.isNotEmpty()) {
+                                    if (it.displayNames.isNotEmpty() && it.id.isNotBlank()) {
                                         channelList.add(it)
+                                        channelIds.add(it.id)
                                     }
                                 }
+                                lastChannel = null
                             }
                         }
                     }
@@ -127,7 +174,7 @@ object EpgParser : Loggable("EpgParser") {
                         programmesByChannel[channel.id]?.map { programme ->
                             EpgProgramme(programme.start, programme.end, programme.title)
                         } ?: emptyList()
-                    ),
+                    )
                 )
             })
         }

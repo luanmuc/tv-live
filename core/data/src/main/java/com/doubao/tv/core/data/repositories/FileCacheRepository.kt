@@ -34,14 +34,27 @@ abstract class FileCacheRepository(
         else null
     }
 
+    /** 供子类在联网失败时读取上一次成功缓存。 */
+    protected suspend fun getCachedInputStreamOrNull(): InputStream? = getCacheInputStream()
+
     private suspend fun setCacheData(data: String) = withContext(Dispatchers.IO) {
         val file = getCacheFile()
-        file.writeText(data)
+        val tmp = File(file.parentFile, "${file.name}.tmp")
+        tmp.writeText(data)
+        if (!tmp.renameTo(file)) {
+            file.delete()
+            tmp.renameTo(file)
+        }
     }
 
     protected suspend fun setCacheInputStream(data: InputStream) = withContext(Dispatchers.IO) {
         val file = getCacheFile()
-        file.outputStream().use { data.copyTo(it) }
+        val tmp = File(file.parentFile, "${file.name}.tmp")
+        tmp.outputStream().use { data.copyTo(it) }
+        if (!tmp.renameTo(file)) {
+            file.delete()
+            tmp.renameTo(file)
+        }
     }
 
     protected suspend fun getOrRefreshInputStream(
@@ -61,11 +74,13 @@ abstract class FileCacheRepository(
         var data = getCacheInputStream()
 
         if (isExpired(getCacheFile().lastModified(), data)) {
+            data?.close()
             data = null
         }
 
         if (data == null || data.available() == 0) {
-            setCacheInputStream(refreshOp())
+            data?.close()
+            refreshOp().use { setCacheInputStream(it) }
         }
 
         getCacheInputStream()!!

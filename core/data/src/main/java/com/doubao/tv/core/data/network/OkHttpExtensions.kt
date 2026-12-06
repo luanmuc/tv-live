@@ -33,6 +33,19 @@ private val defaultClient: OkHttpClient by lazy {
 }
 
 /**
+ * 节目单专用客户端：给整次 call 设置硬超时，避免响应头已到、body 卡住时
+ * 只能等 30 秒 readTimeout，导致“单源 15 秒超时”失效。
+ */
+object EpgHttpClient {
+    val client: OkHttpClient by lazy {
+        defaultClient.newBuilder()
+            .callTimeout(15, TimeUnit.SECONDS)
+            .readTimeout(15, TimeUnit.SECONDS)
+            .build()
+    }
+}
+
+/**
  * 只对显式标记的源创建“信任自签名证书”的客户端；不修改全局 TLS 校验。
  * 客户端禁用重定向，避免从被信任 host 跳到任意第三方 host。
  */
@@ -130,5 +143,28 @@ suspend fun <T> String.request(
         } finally {
             response.close()
         }
+    }
+}
+
+/**
+ * 指定 OkHttpClient 的请求版本，供节目单这类需要独立硬超时的场景使用。
+ */
+suspend fun <T> String.requestWithClient(
+    client: OkHttpClient,
+    builder: (Request.Builder) -> Request.Builder = { it },
+    action: suspend CoroutineScope.(Response, Request) -> T,
+): T = withContext(Dispatchers.IO) {
+    val request = Request.Builder()
+        .url(this@requestWithClient)
+        .let(builder)
+        .build()
+
+    val response = client.newCall(request).await()
+
+    try {
+        if (!response.isSuccessful) throw Exception("${response.code}: ${response.message}")
+        action(response, response.request)
+    } finally {
+        response.close()
     }
 }

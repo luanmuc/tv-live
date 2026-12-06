@@ -22,6 +22,7 @@ import com.doubao.tv.core.data.entities.iptvsource.IptvSource
 import com.doubao.tv.core.data.entities.iptvsource.IptvSourceList
 import com.doubao.tv.core.data.repositories.epg.EpgRepository
 import com.doubao.tv.core.data.repositories.iptv.IptvRepository
+import com.doubao.tv.core.data.utils.Constants
 import com.doubao.tv.ui.material.Snackbar
 import com.doubao.tv.ui.screen.components.AppScreen
 import com.doubao.tv.ui.screen.settings.categories.SettingsAppScreen
@@ -36,6 +37,7 @@ import com.doubao.tv.ui.screen.settings.categories.SettingsUiScreen
 import com.doubao.tv.ui.screen.settings.categories.SettingsUpdateScreen
 import com.doubao.tv.ui.screen.settings.categories.SettingsVideoPlayerScreen
 import com.doubao.tv.ui.screen.settings.subcategories.SettingsChannelGroupVisibilityScreen
+import com.doubao.tv.ui.screen.settings.subcategories.SettingsEpgDiagnosticsScreen
 import com.doubao.tv.ui.screen.settings.subcategories.SettingsEpgRefreshTimeThresholdScreen
 import com.doubao.tv.ui.screen.settings.subcategories.SettingsEpgSourceScreen
 import com.doubao.tv.ui.screen.settings.subcategories.SettingsIptvHybridModeScreen
@@ -116,6 +118,9 @@ fun SettingsScreen(
                 composable<SettingsDestination.Epg> {
                     SettingsEpgScreen(
                         toEpgSourceScreen = { navController.navigateSingleTop(SettingsDestination.EpgSource) },
+                        toEpgDiagnosticsScreen = {
+                            navController.navigateSingleTop(SettingsDestination.EpgDiagnostics)
+                        },
                         toEpgRefreshTimeThresholdScreen = {
                             navController.navigateSingleTop(SettingsDestination.EpgRefreshTimeThreshold)
                         },
@@ -298,6 +303,21 @@ fun SettingsScreen(
                         onAddSource = {
                             settingsViewModel.epgSourceList =
                                 EpgSourceList(settingsViewModel.epgSourceList + it)
+                        },
+                        onBackPressed = { navController.navigateUp() },
+                    )
+                }
+
+                composable<SettingsDestination.EpgDiagnostics> {
+                    SettingsEpgDiagnosticsScreen(
+                        sourcesProvider = {
+                            Constants.EPG_SOURCE_LIST + settingsViewModel.epgSourceList
+                        },
+                        expectedChannelNamesProvider = {
+                            channelGroupListProvider().asSequence()
+                                .flatMap { group -> group.channelList.asSequence() }
+                                .map { channel -> channel.epgName }
+                                .toSet()
                         },
                         onBackPressed = { navController.navigateUp() },
                     )
