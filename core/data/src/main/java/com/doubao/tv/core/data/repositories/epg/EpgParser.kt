@@ -16,8 +16,10 @@ import java.util.Locale
 import kotlin.time.measureTimedValue
 
 object EpgParser : Loggable("EpgParser") {
-    private val timeFormat = ThreadLocal.withInitial {
-        SimpleDateFormat("yyyyMMddHHmmss Z", Locale.US)
+    // ThreadLocal.withInitial 在 Android 21-25 不可用，用 initialValue 兼容老电视。
+    private val timeFormat = object : ThreadLocal<SimpleDateFormat>() {
+        override fun initialValue(): SimpleDateFormat =
+            SimpleDateFormat("yyyyMMddHHmmss Z", Locale.US)
     }
 
     private fun parseTime(time: String?): Long {
