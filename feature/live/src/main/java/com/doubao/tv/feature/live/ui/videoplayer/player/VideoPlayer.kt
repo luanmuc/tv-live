@@ -30,6 +30,12 @@ abstract class VideoPlayer(
 
     abstract fun prepare(line: ChannelLine)
 
+    /** Media3 实现会静音预热一条备用线路；其他内核默认不处理。 */
+    open fun warmUp(line: ChannelLine) {}
+
+    /** 当前已预热备用线路的原始 URL；没有则返回 null。 */
+    open fun warmLineUrl(): String? = null
+
     abstract fun play()
 
     abstract fun pause()

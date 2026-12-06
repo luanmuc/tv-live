@@ -69,6 +69,7 @@ class MainContentState(
 
     private var _tempChannelScreenHideJob: Job? = null
     private var _stablePlaybackResetJob: Job? = null
+    private var _warmupJob: Job? = null
 
     private var _isTempChannelScreenVisible by mutableStateOf(false)
     var isTempChannelScreenVisible
@@ -155,6 +156,7 @@ class MainContentState(
             settingsViewModel.iptvChannelLinePlayableUrlList += currentChannelLine.url
             settingsViewModel.iptvChannelLinePlayableHostList += currentChannelLine.url.urlHost()
             scheduleStablePlaybackReset()
+            scheduleWarmUp()
         }
 
         videoPlayerState.onError {
@@ -287,6 +289,9 @@ class MainContentState(
 
         if (channel == _currentChannel && lineIdx == _currentChannelLineIdx && playbackEpgProgramme == _currentPlaybackEpgProgramme) return
 
+        _warmupJob?.cancel()
+        _warmupJob = null
+
         if (channel == _currentChannel && lineIdx != _currentChannelLineIdx) {
             settingsViewModel.iptvChannelLinePlayableUrlList -= currentChannelLine.url
             settingsViewModel.iptvChannelLinePlayableHostList -= currentChannelLine.url.urlHost()
@@ -345,6 +350,53 @@ class MainContentState(
         _stablePlaybackResetJob = null
     }
 
+    /**
+     * 当前线路稳定后，挑一条已深度预检的备用线做静音预热。
+     *
+     * 深度预检是后台并发跑的，刚 ready 时不一定已经有结果，所以先等 2 秒，
+     * 再每 2 秒重试，最多约 18 秒；一旦找到就用 Media3 的第二播放器持续跟到直播边缘。
+     */
+    private fun scheduleWarmUp() {
+        _warmupJob?.cancel()
+        if (_currentPlaybackEpgProgramme != null) return
+
+        _warmupJob = coroutineScope.launch {
+            // 先让当前线路稳定几秒，避免起播阶段和主播放器抢带宽。
+            delay(2_000)
+            repeat(8) {
+                val line = chooseWarmUpLine()
+                if (line != null) {
+                    log.d("预热备用线路：${_currentChannel.name} ${line.name ?: line.url}")
+                    videoPlayerState.warmUp(line)
+                    return@launch
+                }
+                delay(2_000)
+            }
+        }
+    }
+
+    private fun chooseWarmUpLine(): ChannelLine? {
+        if (_currentChannel.lineList.size <= 1) return null
+        return _currentChannel.lineList
+            .asSequence()
+            .filter { it.url != currentChannelLine.url }
+            .filter { it.playableUrl.startsWith("http") }
+            .filter {
+                it.manifestType == "hls" ||
+                    it.playableUrl.contains(".m3u8", ignoreCase = true)
+            }
+            .filter { LineHealth.isReady(it.url) }
+            .minByOrNull { LineHealth.latency(it.url) ?: Long.MAX_VALUE }
+    }
+
+    private fun lineScore(idx: Int): Long {
+        val line = _currentChannel.lineList[idx]
+        if (line.url == videoPlayerState.warmLineUrl() && LineHealth.isReady(line.url)) {
+            return Long.MIN_VALUE
+        }
+        return LineHealth.latency(line.url) ?: Long.MAX_VALUE
+    }
+
     /** 保留给外部显式重置（例如用户手动切台）。 */
     fun resetAutoSwitchLine() {
         _stablePlaybackResetJob?.cancel()
@@ -364,7 +416,7 @@ class MainContentState(
             isCatchup = _currentPlaybackEpgProgramme != null,
             // 报错优先切已验证线路；一条都没有时由策略兜底到顺序下一条。
             isLineAlive = { idx -> LineHealth.isReady(_currentChannel.lineList[idx].url) },
-            lineScore = { idx -> LineHealth.latency(_currentChannel.lineList[idx].url) ?: Long.MAX_VALUE },
+            lineScore = ::lineScore,
         )
 
         when (decision) {
@@ -398,7 +450,7 @@ class MainContentState(
             // 卡顿换线只切到“已深度预检、首个分片能拉”的备用线；
             // 还没预检完就宁可继续吃缓冲，避免切进另一条坏线。
             isLineAlive = { idx -> LineHealth.isReady(_currentChannel.lineList[idx].url) },
-            lineScore = { idx -> LineHealth.latency(_currentChannel.lineList[idx].url) ?: Long.MAX_VALUE },
+            lineScore = ::lineScore,
         )
 
         return when (decision) {

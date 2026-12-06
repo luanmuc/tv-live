@@ -5,9 +5,11 @@ import com.doubao.tv.AppContainer
 import android.content.Context
 import android.net.Uri
 import android.util.Base64
+import android.util.Log
 import android.view.SurfaceView
 import android.view.TextureView
 import androidx.annotation.OptIn
+import androidx.media3.common.AudioAttributes
 import androidx.media3.common.C
 import androidx.media3.common.Format
 import androidx.media3.common.MediaItem
@@ -53,6 +55,8 @@ class Media3VideoPlayer(
     private val coroutineScope: CoroutineScope,
 ) : VideoPlayer(coroutineScope) {
 
+    private val tag = "Media3VideoPlayer"
+
     private var videoPlayer = getPlayer()
 
     private var softDecode: Boolean? = null
@@ -62,6 +66,10 @@ class Media3VideoPlayer(
     private var currentChannelLine = ChannelLine()
     private val contentTypeAttempts = mutableMapOf<Int, Boolean>()
     private var updatePositionJob: Job? = null
+
+    /** 静音预热的备用线路；只预热 HLS，视频轨关闭，只保留音频解复用与缓冲。 */
+    private var standbyPlayer: ExoPlayer? = null
+    private var standbyLine: ChannelLine? = null
 
     private val onCuesListeners = mutableListOf<(ImmutableList<Cue>) -> Unit>()
 
@@ -116,6 +124,7 @@ class Media3VideoPlayer(
 
     private fun reInitPlayer() {
         onCuesListeners.clear()
+        releaseStandby()
         videoPlayer.removeListener(playerListener)
         videoPlayer.removeAnalyticsListener(metadataListener)
         videoPlayer.removeAnalyticsListener(eventLogger)
@@ -133,11 +142,11 @@ class Media3VideoPlayer(
         prepare()
     }
 
-    private fun getDataSourceFactory(): DefaultDataSource.Factory {
+    private fun getDataSourceFactory(line: ChannelLine = currentChannelLine): DefaultDataSource.Factory {
         return DefaultDataSource.Factory(
             context,
             DefaultHttpDataSource.Factory().apply {
-                setUserAgent(currentChannelLine.httpUserAgent ?: AppContainer.settings.current.videoPlayerUserAgent)
+                setUserAgent(line.httpUserAgent ?: AppContainer.settings.current.videoPlayerUserAgent)
                 setDefaultRequestProperties(AppContainer.settings.current.videoPlayerHeaders.toHeaders())
                 setConnectTimeoutMs(AppContainer.settings.current.videoPlayerLoadTimeout.toInt())
                 setReadTimeoutMs(AppContainer.settings.current.videoPlayerLoadTimeout.toInt())
@@ -148,8 +157,8 @@ class Media3VideoPlayer(
         )
     }
 
-    private fun getMediaSource(contentType: Int? = null): MediaSource? {
-        val uri = Uri.parse(currentChannelLine.playableUrl)
+    private fun getMediaSource(line: ChannelLine, contentType: Int? = null): MediaSource? {
+        val uri = Uri.parse(line.playableUrl)
         val mediaItem = MediaItem.fromUri(uri)
 
         var contentTypeForce = contentType
@@ -158,11 +167,11 @@ class Media3VideoPlayer(
             contentTypeForce = C.CONTENT_TYPE_RTSP
         }
 
-        if (currentChannelLine.manifestType == "mpd") {
+        if (line.manifestType == "mpd") {
             contentTypeForce = C.CONTENT_TYPE_DASH
         }
 
-        val dataSourceFactory = getDataSourceFactory()
+        val dataSourceFactory = getDataSourceFactory(line)
         return when (contentTypeForce ?: Util.inferContentType(uri)) {
             C.CONTENT_TYPE_HLS -> {
                 HlsMediaSource.Factory(dataSourceFactory).createMediaSource(mediaItem)
@@ -171,11 +180,11 @@ class Media3VideoPlayer(
             C.CONTENT_TYPE_DASH -> {
                 DashMediaSource.Factory(dataSourceFactory)
                     .apply {
-                        if (!(currentChannelLine.manifestType == "mpd" && currentChannelLine.licenseType == "clearkey" && currentChannelLine.licenseKey != null))
+                        if (!(line.manifestType == "mpd" && line.licenseType == "clearkey" && line.licenseKey != null))
                             return@apply
 
                         runCatching {
-                            val (drmKeyId, drmKey) = currentChannelLine.licenseKey!!.split(":")
+                            val (drmKeyId, drmKey) = line.licenseKey!!.split(":")
                             val encodedDrmKey = Base64.encodeToString(
                                 drmKey.chunked(2).map { it.toInt(16).toByte() }.toByteArray(),
                                 Base64.URL_SAFE or Base64.NO_PADDING or Base64.NO_WRAP
@@ -227,7 +236,7 @@ class Media3VideoPlayer(
 
     private fun prepare(contentType: Int? = null) {
         val uri = Uri.parse(currentChannelLine.playableUrl)
-        val mediaSource = getMediaSource(contentType)
+        val mediaSource = getMediaSource(currentChannelLine, contentType)
 
         if (mediaSource != null) {
             contentTypeAttempts[contentType ?: Util.inferContentType(uri)] = true
@@ -304,17 +313,7 @@ class Media3VideoPlayer(
             } else if (playbackState == Player.STATE_READY) {
                 triggerReady()
                 triggerDuration(videoPlayer.duration)
-
-                updatePositionJob?.cancel()
-                updatePositionJob = coroutineScope.launch {
-                    while (true) {
-                        val livePosition =
-                            System.currentTimeMillis() - videoPlayer.currentLiveOffset
-
-                        triggerCurrentPosition(if (livePosition > 0) livePosition else videoPlayer.currentPosition)
-                        delay(500)
-                    }
-                }
+                startPositionUpdates()
             }
 
             if (playbackState != Player.STATE_BUFFERING) {
@@ -495,6 +494,134 @@ class Media3VideoPlayer(
 
     private val eventLogger = EventLogger()
 
+    /** 备用线路只接受 HLS：其它协议/DASH 的 DRM 初始化不适合在后台重复做。 */
+    private fun ChannelLine.isHlsLine(): Boolean =
+        manifestType == "hls" || playableUrl.contains(".m3u8", ignoreCase = true)
+
+    /**
+     * 静音预热一条备用线路。
+     *
+     * 只关视频轨，保留音频轨持续拉到直播边缘：这样备用播放器既有近实时缓冲，
+     * 又不会占用第二个视频硬解码器。切过去时再打开视频轨并挂 Surface。
+     */
+    override fun warmUp(line: ChannelLine) {
+        if (line.playableUrl == currentChannelLine.playableUrl) return
+        if (standbyLine?.playableUrl == line.playableUrl && standbyPlayer != null) return
+        if (!line.isHlsLine()) return
+
+        releaseStandby()
+
+        val player = getPlayer().apply {
+            volume = 0f
+            setAudioAttributes(AudioAttributes.DEFAULT, false)
+            trackSelectionParameters = trackSelectionParameters.buildUpon()
+                .setTrackTypeDisabled(C.TRACK_TYPE_VIDEO, true)
+                .setTrackTypeDisabled(C.TRACK_TYPE_TEXT, true)
+                .build()
+        }
+
+        val mediaSource = runCatching { getMediaSource(line) }.getOrNull() ?: run {
+            player.release()
+            return
+        }
+
+        player.addListener(object : Player.Listener {
+            override fun onPlayerError(error: androidx.media3.common.PlaybackException) {
+                if (standbyPlayer === player) releaseStandby()
+            }
+        })
+
+        standbyPlayer = player
+        standbyLine = line
+        player.setMediaSource(mediaSource)
+        player.prepare()
+        player.playWhenReady = true
+        player.play()
+        Log.d(tag, "备用线路预热：${line.name ?: line.url}")
+    }
+
+    override fun warmLineUrl(): String? = standbyLine?.url
+
+    private fun releaseStandby() {
+        val player = standbyPlayer ?: return
+        standbyPlayer = null
+        standbyLine = null
+        runCatching {
+            player.stop()
+            player.release()
+        }
+    }
+
+    /**
+     * 如果切到的正是已经预热好的线路，直接接管备用播放器。
+     * 备用播放器一直在直播边缘走，Surface 挂上后不需要重新拉播放列表。
+     */
+    private fun promoteStandbyIfMatches(line: ChannelLine): Boolean {
+        val standby = standbyPlayer ?: return false
+        if (standbyLine?.playableUrl != line.playableUrl) return false
+        if (standby.playbackState == Player.STATE_IDLE) {
+            releaseStandby()
+            return false
+        }
+        // 防止变体选择落到纯音频流：没有视频轨的备用流不能接管画面。
+        if (standby.currentTracks.groups.none { it.mediaTrackGroup.type == C.TRACK_TYPE_VIDEO }) {
+            releaseStandby()
+            return false
+        }
+
+        val volume = videoPlayer.volume
+        videoPlayer.removeListener(playerListener)
+        videoPlayer.removeAnalyticsListener(metadataListener)
+        videoPlayer.removeAnalyticsListener(eventLogger)
+        videoPlayer.stop()
+        videoPlayer.release()
+
+        standbyPlayer = null
+        standbyLine = null
+        videoPlayer = standby
+        currentChannelLine = line
+        contentTypeAttempts.clear()
+        contentTypeAttempts[C.CONTENT_TYPE_HLS] = true
+
+        videoPlayer.volume = volume
+        videoPlayer.trackSelectionParameters = videoPlayer.trackSelectionParameters.buildUpon()
+            .setTrackTypeDisabled(C.TRACK_TYPE_VIDEO, false)
+            .setTrackTypeDisabled(C.TRACK_TYPE_TEXT, false)
+            .build()
+
+        videoPlayer.addListener(playerListener)
+        videoPlayer.addAnalyticsListener(metadataListener)
+        videoPlayer.addAnalyticsListener(eventLogger)
+
+        surfaceView?.let { videoPlayer.setVideoSurfaceView(it) }
+        textureView?.let { videoPlayer.setVideoTextureView(it) }
+
+        triggerPrepared()
+        if (videoPlayer.playbackState == Player.STATE_READY) {
+            triggerBuffering(false)
+            triggerReady()
+            triggerDuration(videoPlayer.duration)
+            startPositionUpdates()
+        } else {
+            triggerBuffering(videoPlayer.playbackState == Player.STATE_BUFFERING)
+        }
+        videoPlayer.play()
+        triggerIsPlayingChanged(videoPlayer.isPlaying)
+        Log.d(tag, "接管备用线路：${line.name ?: line.url}，状态=${videoPlayer.playbackState}")
+        return true
+    }
+
+    private fun startPositionUpdates() {
+        updatePositionJob?.cancel()
+        updatePositionJob = coroutineScope.launch {
+            while (true) {
+                val livePosition = System.currentTimeMillis() - videoPlayer.currentLiveOffset
+                triggerCurrentPosition(if (livePosition > 0) livePosition else videoPlayer.currentPosition)
+                delay(500)
+            }
+        }
+    }
+
     override fun initialize() {
         super.initialize()
         videoPlayer.addListener(playerListener)
@@ -504,6 +631,7 @@ class Media3VideoPlayer(
 
     override fun release() {
         onCuesListeners.clear()
+        releaseStandby()
         videoPlayer.removeListener(playerListener)
         videoPlayer.removeAnalyticsListener(metadataListener)
         videoPlayer.removeAnalyticsListener(eventLogger)
@@ -513,6 +641,9 @@ class Media3VideoPlayer(
     }
 
     override fun prepare(line: ChannelLine) {
+        if (promoteStandbyIfMatches(line)) return
+
+        releaseStandby()
         if (AppContainer.settings.current.videoPlayerStopPreviousMediaItem)
             videoPlayer.stop()
 
@@ -542,6 +673,7 @@ class Media3VideoPlayer(
     }
 
     override fun stop() {
+        releaseStandby()
         videoPlayer.stop()
         updatePositionJob?.cancel()
         super.stop()

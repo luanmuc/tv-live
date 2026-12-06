@@ -80,6 +80,13 @@ class VideoPlayerState(
         instance.prepare(line)
     }
 
+    /** 预加载备用线路；只有 Media3 内核支持，IJK 会自动忽略。 */
+    fun warmUp(line: ChannelLine) {
+        instance.warmUp(line)
+    }
+
+    fun warmLineUrl(): String? = instance.warmLineUrl()
+
     fun play() {
         instance.play()
     }
