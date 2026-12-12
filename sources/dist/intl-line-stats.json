@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-11T09:36:18+00:00",
+  "generated_at": "2026-12-12T10:01:51+00:00",
   "summary": {
-    "total": 195,
+    "total": 194,
     "alive": 82,
     "unknown": 0,
-    "dead": 113,
-    "selected": 192
+    "dead": 112,
+    "selected": 191
   },
   "lines": [
     {
@@ -13,56 +13,56 @@
       "alive": true,
       "kind": "hls",
       "status_code": 206,
-      "latency_ms": 84
+      "latency_ms": 80
     },
     {
       "url": "http://play.kankanlive.com/live/1711956137852982.m3u8",
       "alive": true,
       "kind": "hls",
       "status_code": 200,
-      "latency_ms": 1405
+      "latency_ms": 2311
     },
     {
       "url": "https://janya-digimix.akamaized.net/vglive-sk-999451/chinese/ngrp:angelchinese_all/playlist.m3u8",
       "alive": false,
       "kind": "other",
       "status_code": 206,
-      "latency_ms": 859
+      "latency_ms": 6569
     },
     {
       "url": "https://restream.pdtvhd.com/memfs/c1cd2ed0-3b2b-4c25-af98-a7fb0b1eb130.m3u8",
       "alive": true,
       "kind": "hls",
       "status_code": 200,
-      "latency_ms": 2027
+      "latency_ms": 782
     },
     {
       "url": "https://hplayer1.juyun.tv/camera/154379194.m3u8",
       "alive": true,
       "kind": "hls",
       "status_code": 200,
-      "latency_ms": 1503
+      "latency_ms": 3197
     },
     {
       "url": "https://stream2.jlntv.cn/baicheng1/sd/live.m3u8",
       "alive": true,
       "kind": "hls",
       "status_code": 206,
-      "latency_ms": 1782
+      "latency_ms": 1503
     },
     {
       "url": "http://ivi.bupt.edu.cn/hls/btv1.m3u8",
       "alive": false,
       "kind": "error",
       "status_code": null,
-      "latency_ms": 100045
+      "latency_ms": 98131
     },
     {
       "url": "http://go.bkpcp.top/mg/bjws",
       "alive": true,
       "kind": "hls",
       "status_code": 206,
-      "latency_ms": 3819
+      "latency_ms": 7857
     },
     {
       "url": "http://112.25.48.68/live/program/live/btws/1300000/mnf.m3u8",
@@ -76,35 +76,35 @@
       "alive": true,
       "kind": "hls",
       "status_code": 206,
-      "latency_ms": 857
+      "latency_ms": 946
     },
     {
       "url": "http://223.111.191.105/downflv.brtvcloud.com/kkkkasd/winfr.m3u8",
       "alive": false,
       "kind": "error",
       "status_code": null,
-      "latency_ms": 16418
+      "latency_ms": 16412
     },
     {
       "url": "https://cd-live-stream.news.cctvplus.com/live/smil:CHANNEL1.smil/playlist.m3u8",
       "alive": true,
       "kind": "hls",
       "status_code": 206,
-      "latency_ms": 677
+      "latency_ms": 449
     },
     {
       "url": "https://cd-live-stream.news.cctvplus.com/live/smil:CHANNEL2.smil/playlist.m3u8",
       "alive": true,
       "kind": "hls",
       "status_code": 206,
-      "latency_ms": 671
+      "latency_ms": 510
     },
     {
       "url": "http://74.91.26.218:82/live/cctv1hd.m3u8",
       "alive": true,
       "kind": "hls",
       "status_code": 206,
-      "latency_ms": 137
+      "latency_ms": 128
     },
     {
       "url": "http://69.30.245.50/live/cctv1.m3u8",
@@ -132,28 +132,28 @@
       "alive": false,
       "kind": "other",
       "status_code": 200,
-      "latency_ms": 128
+      "latency_ms": 126
     },
     {
       "url": "https://php.jdshipin.com/TVOD/iptv.php?id=cctv5p",
       "alive": true,
       "kind": "hls",
       "status_code": 200,
-      "latency_ms": 692
+      "latency_ms": 2676
     },
     {
       "url": "https://live.eac-news.com/CCTV/streams/cctv6.m3u8",
       "alive": false,
       "kind": "error",
       "status_code": null,
-      "latency_ms": 3042
+      "latency_ms": 1771
     },
     {
       "url": "http://69.30.245.50/live/cctv6.m3u8",
       "alive": true,
       "kind": "hls",
       "status_code": 206,
-      "latency_ms": 1114
+      "latency_ms": 125
     },
     {
       "url": "http://74.91.26.218:82/live/cctv7hd.m3u8",
@@ -167,56 +167,56 @@
       "alive": true,
       "kind": "hls",
       "status_code": 206,
-      "latency_ms": 1159
+      "latency_ms": 138
     },
     {
       "url": "http://192.151.150.154/live/cctv8k.m3u8",
       "alive": true,
       "kind": "hls",
       "status_code": 206,
-      "latency_ms": 135
+      "latency_ms": 136
     },
     {
       "url": "https://xykt-fix.github.io/Y77.m3u8",
       "alive": true,
       "kind": "hls",
       "status_code": 206,
-      "latency_ms": 109
+      "latency_ms": 27
     },
     {
       "url": "http://74.91.26.218:82/live/cctv10hd.m3u8",
       "alive": true,
       "kind": "hls",
       "status_code": 206,
-      "latency_ms": 131
+      "latency_ms": 129
     },
     {
       "url": "http://74.91.26.218:82/live/cctv11hd.m3u8",
       "alive": true,
       "kind": "hls",
       "status_code": 206,
-      "latency_ms": 137
+      "latency_ms": 133
     },
     {
       "url": "http://74.91.26.218:82/live/cctv12hd.m3u8",
       "alive": true,
       "kind": "hls",
       "status_code": 206,
-      "latency_ms": 128
+      "latency_ms": 134
     },
     {
       "url": "http://74.91.26.218:82/live/cctv13hd.m3u8",
       "alive": true,
       "kind": "hls",
       "status_code": 206,
-      "latency_ms": 135
+      "latency_ms": 136
     },
     {
       "url": "http://go.bkpcp.top/mg/cctv13",
       "alive": true,
       "kind": "hls",
       "status_code": 200,
-      "latency_ms": 3101
+      "latency_ms": 14401
     },
     {
       "url": "http://74.91.26.218:82/live/cctv14hd.m3u8",
@@ -230,35 +230,35 @@
       "alive": true,
       "kind": "hls",
       "status_code": 206,
-      "latency_ms": 137
+      "latency_ms": 130
     },
     {
       "url": "http://74.91.26.218:82/live/cctv16hd.m3u8",
       "alive": false,
       "kind": "other",
       "status_code": 200,
-      "latency_ms": 65
+      "latency_ms": 67
     },
     {
       "url": "http://74.91.26.218:82/live/cctv17hd.m3u8",
       "alive": true,
       "kind": "hls",
       "status_code": 206,
-      "latency_ms": 131
+      "latency_ms": 135
     },
     {
       "url": "http://38.75.136.137:98/gslb/dsdqpub/ystq.m3u8?auth=testpub",
       "alive": true,
       "kind": "hls",
       "status_code": 206,
-      "latency_ms": 195
+      "latency_ms": 188
     },
     {
       "url": "http://38.75.136.137:98/gslb/dsdqpub/ysjp.m3u8?auth=testpub",
       "alive": true,
       "kind": "hls",
       "status_code": 206,
-      "latency_ms": 185
+      "latency_ms": 1192
     },
     {
       "url": "http://38.75.136.137:98/gslb/dsdqpub/gefwq.m3u8?auth=testpub",
@@ -272,147 +272,147 @@
       "alive": true,
       "kind": "hls",
       "status_code": 206,
-      "latency_ms": 182
+      "latency_ms": 188
     },
     {
       "url": "http://38.75.136.137:98/gslb/dsdqpub/hjjc.m3u8?auth=testpub",
       "alive": true,
       "kind": "hls",
       "status_code": 206,
-      "latency_ms": 187
+      "latency_ms": 185
     },
     {
       "url": "http://38.75.136.137:98/gslb/dsdqpub/fyzq.m3u8?auth=testpub",
       "alive": true,
       "kind": "hls",
       "status_code": 206,
-      "latency_ms": 183
+      "latency_ms": 194
     },
     {
       "url": "http://38.75.136.137:98/gslb/dsdqpub/fyyy.m3u8?auth=testpub",
       "alive": true,
       "kind": "hls",
       "status_code": 206,
-      "latency_ms": 184
+      "latency_ms": 192
     },
     {
       "url": "http://38.75.136.137:98/gslb/dsdqpub/fyjc.m3u8?auth=testpub",
       "alive": true,
       "kind": "hls",
       "status_code": 206,
-      "latency_ms": 185
+      "latency_ms": 188
     },
     {
       "url": "http://38.75.136.137:98/gslb/dsdqpub/dyjc.m3u8?auth=testpub",
       "alive": true,
       "kind": "hls",
       "status_code": 206,
-      "latency_ms": 183
+      "latency_ms": 186
     },
     {
       "url": "http://38.75.136.137:98/gslb/dsdqpub/gfjs.m3u8?auth=testpub",
       "alive": true,
       "kind": "hls",
       "status_code": 206,
-      "latency_ms": 183
+      "latency_ms": 187
     },
     {
       "url": "http://38.75.136.137:98/gslb/dsdqpub/nxss.m3u8?auth=testpub",
       "alive": true,
       "kind": "hls",
       "status_code": 206,
-      "latency_ms": 192
+      "latency_ms": 190
     },
     {
       "url": "http://38.75.136.137:98/gslb/dsdqpub/sjdl.m3u8?auth=testpub",
       "alive": true,
       "kind": "hls",
       "status_code": 206,
-      "latency_ms": 187
+      "latency_ms": 188
     },
     {
       "url": "http://117.161.133.51:81/gitv_live/G_CETV-1/G_CETV-1.m3u8?p=GITV",
       "alive": false,
       "kind": "error",
       "status_code": null,
-      "latency_ms": 16418
+      "latency_ms": 16415
     },
     {
       "url": "http://117.161.133.51:81/gitv_live/G_CETV-2/G_CETV-2.m3u8?p=GITV",
       "alive": false,
       "kind": "error",
       "status_code": null,
-      "latency_ms": 16418
+      "latency_ms": 16415
     },
     {
       "url": "http://38.75.136.137:98/gslb/dsdqpub/cetv3.m3u8?auth=testpub",
       "alive": true,
       "kind": "hls",
       "status_code": 206,
-      "latency_ms": 193
+      "latency_ms": 183
     },
     {
       "url": "http://113.64.146.48:1688/hls/4/index.m3u8",
       "alive": true,
       "kind": "hls",
       "status_code": 206,
-      "latency_ms": 504
+      "latency_ms": 1508
     },
     {
       "url": "http://39.134.19.68/dbiptv.sn.chinamobile.com/PLTV/88888888/224/3221226465/index.m3u8",
       "alive": false,
       "kind": "error",
       "status_code": null,
-      "latency_ms": 16417
+      "latency_ms": 16414
     },
     {
       "url": "http://39.134.19.153/dbiptv.sn.chinamobile.com/PLTV/88888888/224/3221226462/index.m3u8",
       "alive": false,
       "kind": "error",
       "status_code": null,
-      "latency_ms": 16417
+      "latency_ms": 16414
     },
     {
       "url": "http://play1-qk.nmtv.cn/live/1735546697341033.m3u8",
       "alive": true,
       "kind": "hls",
       "status_code": 200,
-      "latency_ms": 1366
+      "latency_ms": 1311
     },
     {
       "url": "http://hls.weathertv.cn/tslslive/qCFIfHB/hls/live_sd.m3u8",
       "alive": false,
       "kind": "error",
       "status_code": null,
-      "latency_ms": 17274
+      "latency_ms": 18116
     },
     {
       "url": "http://hwapi.yntv.net/ew265l/848y54.m3u8",
       "alive": true,
       "kind": "hls",
       "status_code": 206,
-      "latency_ms": 1291
+      "latency_ms": 1419
     },
     {
       "url": "http://live.cztv.cc:85/live/xwpd.m3u8",
       "alive": false,
       "kind": "error",
       "status_code": null,
-      "latency_ms": 17057
+      "latency_ms": 16954
     },
     {
       "url": "http://live.cztv.cc:85/live/ggpd.m3u8",
       "alive": false,
       "kind": "error",
       "status_code": null,
-      "latency_ms": 17056
+      "latency_ms": 16948
     },
     {
       "url": "http://live.cztv.cc:85/live/sjpd.m3u8",
       "alive": false,
       "kind": "error",
       "status_code": null,
-      "latency_ms": 17055
+      "latency_ms": 16956
     },
     {
       "url": "http://125.210.152.18:9090/live/FXZL_750.m3u8",
@@ -426,7 +426,7 @@
       "alive": false,
       "kind": "error",
       "status_code": null,
-      "latency_ms": 2965
+      "latency_ms": 2635
     },
     {
       "url": "http://39.135.138.59:18890/PLTV/88888910/224/3221225655/index.m3u8",
@@ -440,35 +440,35 @@
       "alive": false,
       "kind": "other",
       "status_code": 200,
-      "latency_ms": 3534
+      "latency_ms": 1631
     },
     {
       "url": "https://restream.pdtvhd.com/memfs/0b1b95c9-3543-4af9-9fdb-cf45f1602f17.m3u8",
       "alive": false,
       "kind": "error",
       "status_code": null,
-      "latency_ms": 2893
+      "latency_ms": 1872
     },
     {
       "url": "http://117.156.28.119/270000001111/1110000028/index.m3u8",
       "alive": false,
       "kind": "error",
       "status_code": null,
-      "latency_ms": 16410
+      "latency_ms": 16417
     },
     {
       "url": "http://183.207.248.71/cntv/live1/fengshanggw/fengshanggw",
       "alive": false,
       "kind": "error",
       "status_code": null,
-      "latency_ms": 17292
+      "latency_ms": 17218
     },
     {
       "url": "http://ip1.xiaomidadi.cn:8004/pull/gxKimx73f16rgA4w/hls.m3u8",
       "alive": true,
       "kind": "hls",
       "status_code": 200,
-      "latency_ms": 856
+      "latency_ms": 634
     },
     {
       "url": "http://120.39.52.202:5140/福建综合",
@@ -482,77 +482,77 @@
       "alive": true,
       "kind": "hls",
       "status_code": 200,
-      "latency_ms": 806
+      "latency_ms": 611
     },
     {
       "url": "http://223.110.245.145/ott.js.chinamobile.com/PLTV/3/224/3221226303/index.m3u8",
       "alive": false,
       "kind": "error",
       "status_code": null,
-      "latency_ms": 16409
+      "latency_ms": 16410
     },
     {
       "url": "https://h5cul1yar48um3t.wcetv.com/hls/gdsatellite.m3u8",
       "alive": true,
       "kind": "hls",
       "status_code": 206,
-      "latency_ms": 270
+      "latency_ms": 237
     },
     {
       "url": "http://111.59.24.227:8181/tsfile/live/1001_1.m3u8?authid=0&key=txiptv&playlive=1",
       "alive": true,
       "kind": "hls",
       "status_code": 206,
-      "latency_ms": 517
+      "latency_ms": 524
     },
     {
       "url": "https://tencentplaybusiness.gztv.com/live/zonghes.m3u8",
       "alive": true,
       "kind": "hls",
       "status_code": 200,
-      "latency_ms": 1782
+      "latency_ms": 1478
     },
     {
       "url": "http://183.207.248.71/gitv/live1/G_GUIZHOU/G_GUIZHOU",
       "alive": false,
       "kind": "error",
       "status_code": null,
-      "latency_ms": 18237
+      "latency_ms": 17855
     },
     {
       "url": "https://stream.hrbtv.net/xwzh/playlist.m3u8?_upt=ef41dd531755913594",
       "alive": true,
       "kind": "hls",
       "status_code": 206,
-      "latency_ms": 1343
+      "latency_ms": 1323
     },
     {
       "url": "https://stream.hrbtv.net/yspd/playlist.m3u8",
       "alive": true,
       "kind": "hls",
       "status_code": 206,
-      "latency_ms": 1300
+      "latency_ms": 1272
     },
     {
       "url": "https://event.pull.hebtv.com/live/live101.m3u8",
       "alive": true,
       "kind": "hls",
       "status_code": 206,
-      "latency_ms": 3817
+      "latency_ms": 2673
     },
     {
       "url": "http://pili-live-hls.hebitv.com/hebi/hebi.m3u8",
       "alive": true,
       "kind": "hls",
       "status_code": 200,
-      "latency_ms": 820
+      "latency_ms": 763
     },
     {
       "url": "http://223.110.245.161/ott.js.chinamobile.com/PLTV/3/224/3221227492/index.m3u8",
       "alive": false,
       "kind": "error",
       "status_code": null,
-      "latency_ms": 16417
+      "latency_ms": 16409
     },
     {
       "url": "http://117.156.28.119/270000001111/1110000149/index.m3u8",
@@ -566,231 +566,231 @@
       "alive": false,
       "kind": "error",
       "status_code": null,
-      "latency_ms": 16416
+      "latency_ms": 16418
     },
     {
       "url": "https://homeplushls.wns.live/hls/stream.m3u8",
       "alive": false,
       "kind": "error",
       "status_code": null,
-      "latency_ms": 1282
+      "latency_ms": 956
     },
     {
       "url": "https://p8.vzan.com/slowlive/415983998730568937/live.m3u8",
       "alive": true,
       "kind": "hls",
       "status_code": 206,
-      "latency_ms": 1099
+      "latency_ms": 1076
     },
     {
       "url": "http://192.151.150.154/live/hnyl.m3u8",
       "alive": true,
       "kind": "hls",
       "status_code": 206,
-      "latency_ms": 126
+      "latency_ms": 133
     },
     {
       "url": "http://35848.hlsplay.aodianyun.com/guangdianyun_35848/tv_channel_346.m3u8",
       "alive": false,
       "kind": "error",
       "status_code": null,
-      "latency_ms": 2509
+      "latency_ms": 2652
     },
     {
       "url": "http://35848.hlsplay.aodianyun.com/guangdianyun_35848/tv_channel_348.m3u8",
       "alive": false,
       "kind": "error",
       "status_code": null,
-      "latency_ms": 2508
+      "latency_ms": 2645
     },
     {
       "url": "http://hlsal-ldvt.qing.mgtv.com/nn_live/nn_x64/dWlwPTEyNy4wLjAuMSZ1aWQ9cWluZy1jbXMmbm5fdGltZXpvbmU9OCZjZG5leF9pZD1hbF9obHNfbGR2dCZ1dWlkPTliODY4NmU5ZTM2YzYwMmMmZT02OTE0NjA0JnY9MSZpZD1ITldTWkdTVCZzPTcwN2RiYTc2YzJjNmJmMTQ4MmUyZGYzOWU2NWM3YWFi/HNWSZGST.m3u8",
       "alive": false,
       "kind": "error",
       "status_code": null,
-      "latency_ms": 1109
+      "latency_ms": 1244
     },
     {
       "url": "http://35848.hlsplay.aodianyun.com/guangdianyun_35848/tv_channel_349.m3u8",
       "alive": false,
       "kind": "error",
       "status_code": null,
-      "latency_ms": 2498
+      "latency_ms": 2659
     },
     {
       "url": "http://183.207.248.71/gitv/live1/G_JSCS/G_JSCS",
       "alive": false,
       "kind": "error",
       "status_code": null,
-      "latency_ms": 17208
+      "latency_ms": 17863
     },
     {
       "url": "http://223.110.245.151/ott.js.chinamobile.com/PLTV/3/224/3221225923/index.m3u8",
       "alive": false,
       "kind": "error",
       "status_code": null,
-      "latency_ms": 16411
+      "latency_ms": 16416
     },
     {
       "url": "http://223.110.243.134/PLTV/4/224/3221225937/index.m3u8",
       "alive": false,
       "kind": "error",
       "status_code": null,
-      "latency_ms": 16417
+      "latency_ms": 16415
     },
     {
       "url": "http://183.207.248.71/gitv/live1/G_JSGG/G_JSGG",
       "alive": false,
       "kind": "error",
       "status_code": null,
-      "latency_ms": 17209
+      "latency_ms": 17219
     },
     {
       "url": "http://39.134.24.166/dbiptv.sn.chinamobile.com/PLTV/88888890/224/3221226200/index.m3u8",
       "alive": false,
       "kind": "error",
       "status_code": null,
-      "latency_ms": 16411
+      "latency_ms": 16417
     },
     {
       "url": "http://183.207.248.71/gitv/live1/G_JSTY/G_JSTY",
       "alive": false,
       "kind": "error",
       "status_code": null,
-      "latency_ms": 17863
+      "latency_ms": 17921
     },
     {
       "url": "http://183.207.248.71/gitv/live1/G_JSZY/G_JSZY",
       "alive": false,
       "kind": "error",
       "status_code": null,
-      "latency_ms": 17212
+      "latency_ms": 17845
     },
     {
       "url": "https://play-live-hls.jxtvcn.com.cn/live-city/tv_jxtv6.m3u8",
       "alive": false,
       "kind": "error",
       "status_code": null,
-      "latency_ms": 4072
+      "latency_ms": 6003
     },
     {
       "url": "https://play-live-hls.jxtvcn.com.cn/live-city/tv_jxtv2.m3u8",
       "alive": false,
       "kind": "error",
       "status_code": null,
-      "latency_ms": 4012
+      "latency_ms": 5925
     },
     {
       "url": "https://play-live-hls.jxtvcn.com.cn/live-city/tv_jxtv3.m3u8",
       "alive": false,
       "kind": "error",
       "status_code": null,
-      "latency_ms": 3921
+      "latency_ms": 5833
     },
     {
       "url": "https://play-live-hls.jxtvcn.com.cn/live-city/tv_jxtv4.m3u8",
       "alive": false,
       "kind": "error",
       "status_code": null,
-      "latency_ms": 3920
+      "latency_ms": 6736
     },
     {
       "url": "https://play-live-hls.jxtvcn.com.cn/live-city/tv_jxtv5.m3u8",
       "alive": false,
       "kind": "error",
       "status_code": null,
-      "latency_ms": 3741
+      "latency_ms": 5763
     },
     {
       "url": "http://39.134.115.163:8080/PLTV/88888910/224/3221225705/index.m3u8",
       "alive": false,
       "kind": "error",
       "status_code": null,
-      "latency_ms": 16417
+      "latency_ms": 16414
     },
     {
       "url": "https://lsfb.avap.jilintv.cn/zqvk7vpj/channel/7e8474e6daea44ccaa5aa2300191439e/index.m3u8",
       "alive": false,
       "kind": "error",
       "status_code": null,
-      "latency_ms": 3478
+      "latency_ms": 3077
     },
     {
       "url": "https://lsfb.avap.jilintv.cn/zqvk7vpj/channel/0a76740c72b74fabae611845aa21e06a/index.m3u8",
       "alive": false,
       "kind": "error",
       "status_code": null,
-      "latency_ms": 3429
+      "latency_ms": 2984
     },
     {
       "url": "https://lsfb.avap.jilintv.cn/zqvk7vpj/channel/906341e6f19b4c4bacdc89941eb85d12/index.m3u8",
       "alive": false,
       "kind": "error",
       "status_code": null,
-      "latency_ms": 3300
+      "latency_ms": 3046
     },
     {
       "url": "https://lsfb.avap.jilintv.cn/zqvk7vpj/channel/3ffc4824dce54b92be185555923ce382/index.m3u8",
       "alive": false,
       "kind": "error",
       "status_code": null,
-      "latency_ms": 3253
+      "latency_ms": 2976
     },
     {
       "url": "https://stream.jmtv.com.cn/xwzh/sd/live.m3u8?_upt=341f4b8e1791883036",
       "alive": true,
       "kind": "hls",
       "status_code": 206,
-      "latency_ms": 1700
+      "latency_ms": 3633
     },
     {
       "url": "http://117.156.28.119/270000001111/1110000001/index.m3u8",
       "alive": false,
       "kind": "error",
       "status_code": null,
-      "latency_ms": 16417
+      "latency_ms": 16414
     },
     {
       "url": "http://110.185.237.164:8888/hls/30/index.m3u8",
       "alive": true,
       "kind": "hls",
       "status_code": 206,
-      "latency_ms": 563
+      "latency_ms": 2309
     },
     {
       "url": "https://liveplus.lzr.com.cn/xwzh/HD/live.m3u8",
       "alive": true,
       "kind": "hls",
       "status_code": 206,
-      "latency_ms": 1743
+      "latency_ms": 3016
     },
     {
       "url": "https://liveplus.lzr.com.cn/wlpd/HD/live.m3u8",
       "alive": true,
       "kind": "hls",
       "status_code": 206,
-      "latency_ms": 1698
+      "latency_ms": 2998
     },
     {
       "url": "http://118.122.2.29:9999/hls/47/index.m3u8",
       "alive": false,
       "kind": "error",
       "status_code": null,
-      "latency_ms": 16417
+      "latency_ms": 16416
     },
     {
       "url": "http://39.134.39.37/PLTV/88888888/224/3221226209/index.m3u8",
       "alive": false,
       "kind": "error",
       "status_code": null,
-      "latency_ms": 16414
+      "latency_ms": 16415
     },
     {
       "url": "https://play-live-hls.jxtvcn.com.cn/live-city/tv_nanchang.m3u8",
       "alive": false,
       "kind": "error",
       "status_code": null,
-      "latency_ms": 3085
+      "latency_ms": 4795
     },
     {
       "url": "http://1.24.190.98:10080/hls/40/index.m3u8",
@@ -804,21 +804,21 @@
       "alive": true,
       "kind": "hls",
       "status_code": 206,
-      "latency_ms": 1705
+      "latency_ms": 1261
     },
     {
       "url": "http://39.134.115.163:8080/PLTV/88888910/224/3221225726/index.m3u8",
       "alive": false,
       "kind": "error",
       "status_code": null,
-      "latency_ms": 16413
+      "latency_ms": 16408
     },
     {
       "url": "http://www.pxitv.com:8099/hls-live/livepkgr/_definst_/pxitvevent/pxtv1stream.m3u8",
       "alive": false,
       "kind": "error",
       "status_code": null,
-      "latency_ms": 2398
+      "latency_ms": 8322
     },
     {
       "url": "rtmp://splay-qukan.cztv.com/live/1792059352668052?auth_key=1886667371-a351173879224e5fbbb4412bf9f96eff-0-de13c2186941a507a27a3438213d2169",
@@ -839,35 +839,35 @@
       "alive": false,
       "kind": "error",
       "status_code": null,
-      "latency_ms": 16417
+      "latency_ms": 16402
     },
     {
       "url": "http://video10.qtv.com.cn/drm/qtv2at/manifest.m3u8",
       "alive": true,
       "kind": "hls",
       "status_code": 206,
-      "latency_ms": 1243
+      "latency_ms": 982
     },
     {
       "url": "http://119.166.53.110:85/tsfile/live/1002_1.m3u8?authid=0&key=txiptv&playlive=1",
       "alive": false,
       "kind": "error",
       "status_code": null,
-      "latency_ms": 16417
+      "latency_ms": 16416
     },
     {
       "url": "http://119.166.53.110:85/tsfile/live/1004_1.m3u8?authid=0&key=txiptv&playlive=1",
       "alive": false,
       "kind": "error",
       "status_code": null,
-      "latency_ms": 16413
+      "latency_ms": 16411
     },
     {
       "url": "http://video10.qtv.com.cn/drm/qtv5at/manifest.m3u8",
       "alive": true,
       "kind": "hls",
       "status_code": 206,
-      "latency_ms": 1044
+      "latency_ms": 576
     },
     {
       "url": "http://119.166.53.110:85/tsfile/live/0002_1.m3u8?authid=0&key=txiptv&playlive=1",
@@ -895,49 +895,49 @@
       "alive": false,
       "kind": "error",
       "status_code": null,
-      "latency_ms": 720
+      "latency_ms": 1132
     },
     {
       "url": "http://livealone302.iqilu.com/iqilu/sepd.m3u8",
       "alive": false,
       "kind": "error",
       "status_code": null,
-      "latency_ms": 567
+      "latency_ms": 1122
     },
     {
       "url": "http://livealone302.iqilu.com/iqilu/shpd.m3u8",
       "alive": false,
       "kind": "error",
       "status_code": null,
-      "latency_ms": 565
+      "latency_ms": 1115
     },
     {
       "url": "http://livealone302.iqilu.com/iqilu/qlpd.m3u8",
       "alive": false,
       "kind": "error",
       "status_code": null,
-      "latency_ms": 509
+      "latency_ms": 1099
     },
     {
       "url": "http://livealone302.iqilu.com/iqilu/typd.m3u8",
       "alive": false,
       "kind": "error",
       "status_code": null,
-      "latency_ms": 441
+      "latency_ms": 797
     },
     {
       "url": "http://livealone302.iqilu.com/iqilu/zypd.m3u8",
       "alive": false,
       "kind": "error",
       "status_code": null,
-      "latency_ms": 421
+      "latency_ms": 743
     },
     {
       "url": "https://livepull-tcms.sztv.com.cn/live/sz4Kpgm.m3u8",
       "alive": false,
       "kind": "error",
       "status_code": null,
-      "latency_ms": 3690
+      "latency_ms": 5044
     },
     {
       "url": "rtmp://124.167.237.85:9935/live/xwzh2_sb",
@@ -951,21 +951,21 @@
       "alive": false,
       "kind": "error",
       "status_code": null,
-      "latency_ms": 16410
+      "latency_ms": 16415
     },
     {
       "url": "http://scgctvshow.sctv.com/hdlive/sctv7/index.m3u8",
       "alive": false,
       "kind": "error",
       "status_code": null,
-      "latency_ms": 657
+      "latency_ms": 798
     },
     {
       "url": "http://stream2.jlntv.cn/sptv/sd/live.m3u8?_upt=f27750421743154598",
       "alive": true,
       "kind": "hls",
       "status_code": 206,
-      "latency_ms": 1601
+      "latency_ms": 1030
     },
     {
       "url": "http://39.134.115.163:8080/PLTV/88888910/224/3221225698/index.m3u8",
@@ -979,63 +979,63 @@
       "alive": false,
       "kind": "error",
       "status_code": null,
-      "latency_ms": 2401
+      "latency_ms": 2110
     },
     {
       "url": "https://chibrics.mediacdn.ru/cdn/brics/chinese/playlist.m3u8",
       "alive": true,
       "kind": "hls",
       "status_code": 206,
-      "latency_ms": 1413
+      "latency_ms": 1662
     },
     {
       "url": "https://voa-ingest.akamaized.net/hls/live/2033878/tvmc08/playlist.m3u8",
       "alive": true,
       "kind": "hls",
       "status_code": 200,
-      "latency_ms": 25
+      "latency_ms": 520
     },
     {
       "url": "http://stream2.xiancity.cn/xatv3/playlist.m3u8",
       "alive": false,
       "kind": "error",
       "status_code": null,
-      "latency_ms": 1154
+      "latency_ms": 1313
     },
     {
       "url": "http://stream2.xiancity.cn/xatv5/playlist.m3u8",
       "alive": false,
       "kind": "error",
       "status_code": null,
-      "latency_ms": 1132
+      "latency_ms": 1313
     },
     {
       "url": "http://ip1.xiaomidadi.cn:8004/pull/7PXtTuHrH6KsOblC/hls.m3u8",
       "alive": true,
       "kind": "hls",
       "status_code": 200,
-      "latency_ms": 817
+      "latency_ms": 603
     },
     {
       "url": "https://klmysjtzb.rcsxzx.com/hls/klmy2.m3u8",
       "alive": false,
       "kind": "error",
       "status_code": null,
-      "latency_ms": 49470
+      "latency_ms": 49145
     },
     {
       "url": "http://110.153.180.106:55555/out_3/index.m3u8",
       "alive": false,
       "kind": "error",
       "status_code": null,
-      "latency_ms": 16417
+      "latency_ms": 16412
     },
     {
       "url": "http://110.153.180.106:55555/out_2/index.m3u8",
       "alive": false,
       "kind": "error",
       "status_code": null,
-      "latency_ms": 16417
+      "latency_ms": 16411
     },
     {
       "url": "http://120.70.60.179:9901/tsfile/live/1002_1.m3u8?key=txiptv&playlive=1&authid=0",
@@ -1049,21 +1049,21 @@
       "alive": true,
       "kind": "hls",
       "status_code": 206,
-      "latency_ms": 652
+      "latency_ms": 638
     },
     {
       "url": "https://pili-live-hls-zdzz-tv.zzxwcm.cn/zdzz-tv/nqzh.m3u8",
       "alive": true,
       "kind": "hls",
       "status_code": 200,
-      "latency_ms": 1378
+      "latency_ms": 1513
     },
     {
       "url": "https://live.vtibet.cn/live/ZYWS20261016.stream.m3u8",
       "alive": true,
       "kind": "hls",
       "status_code": 206,
-      "latency_ms": 2231
+      "latency_ms": 4186
     },
     {
       "url": "http://223.110.245.167/ott.js.chinamobile.com/PLTV/3/224/3221225947/index.m3u8",
@@ -1077,28 +1077,28 @@
       "alive": true,
       "kind": "hls",
       "status_code": 206,
-      "latency_ms": 2603
+      "latency_ms": 2278
     },
     {
       "url": "http://223.110.245.139/PLTV/4/224/3221227008/index.m3u8",
       "alive": false,
       "kind": "error",
       "status_code": null,
-      "latency_ms": 16410
+      "latency_ms": 16416
     },
     {
       "url": "https://liveplay.ycrmt.cn/sxgd/zhpd.m3u8",
       "alive": true,
       "kind": "hls",
       "status_code": 206,
-      "latency_ms": 1189
+      "latency_ms": 1738
     },
     {
       "url": "https://liveplay.ycrmt.cn/sxgd/lysh.m3u8",
       "alive": true,
       "kind": "hls",
       "status_code": 206,
-      "latency_ms": 1169
+      "latency_ms": 1407
     },
     {
       "url": "http://183.207.249.15/PLTV/4/224/3221225933/index.m3u8",
@@ -1112,7 +1112,7 @@
       "alive": false,
       "kind": "error",
       "status_code": null,
-      "latency_ms": 18944
+      "latency_ms": 19313
     },
     {
       "url": "rtmp://splay-qukan.cztv.com/live/1792055184232041?auth_key=1886663369-8067bfcb3c684fe98dc7e8ab4b018582-0-3adb461e15e39f56e7a75b9b7f80377d",
@@ -1140,7 +1140,7 @@
       "alive": true,
       "kind": "hls",
       "status_code": 206,
-      "latency_ms": 1358
+      "latency_ms": 1342
     },
     {
       "url": "rtmp://splay-qukan.cztv.com/live/1792059771757250?auth_key=1886667772-951bbd2034684d73940470ed3eebc32a-0-adc4291abba5c186e3ead67a1683e790",
@@ -1154,14 +1154,14 @@
       "alive": false,
       "kind": "error",
       "status_code": null,
-      "latency_ms": 16414
+      "latency_ms": 16417
     },
     {
       "url": "http://103.172.187.30:12000/stream/mytv/null-11/master.m3u8",
       "alive": false,
       "kind": "error",
       "status_code": null,
-      "latency_ms": 16409
+      "latency_ms": 16417
     },
     {
       "url": "http://202.69.67.66:443/webcast/bshdlive-pc/playlist.m3u8",
@@ -1175,140 +1175,133 @@
       "alive": false,
       "kind": "error",
       "status_code": null,
-      "latency_ms": 16415
+      "latency_ms": 16417
     },
     {
       "url": "https://hoytv-live-stream.hoy.tv/ch76/index-fhd.m3u8",
       "alive": false,
       "kind": "error",
       "status_code": null,
-      "latency_ms": 470
+      "latency_ms": 511
     },
     {
       "url": "https://hoytv-live-stream.hoy.tv/ch78/index.m3u8",
       "alive": false,
       "kind": "error",
       "status_code": null,
-      "latency_ms": 434
+      "latency_ms": 439
     },
     {
       "url": "https://hoytv-live-stream.hoy.tv/ch77/index.m3u8",
       "alive": false,
       "kind": "error",
       "status_code": null,
-      "latency_ms": 438
+      "latency_ms": 433
     },
     {
       "url": "https://petclub-samsungaus.amagi.tv/playlist.m3u8",
       "alive": true,
       "kind": "hls",
       "status_code": 206,
-      "latency_ms": 365
+      "latency_ms": 774
     },
     {
       "url": "https://rthktv31-live.akamaized.net/hls/live/2036818/RTHKTV31/master.m3u8",
       "alive": true,
       "kind": "hls",
       "status_code": 200,
-      "latency_ms": 877
+      "latency_ms": 918
     },
     {
       "url": "https://rthktv32-live.akamaized.net/hls/live/2036819/RTHKTV32/master.m3u8",
       "alive": false,
       "kind": "error",
       "status_code": null,
-      "latency_ms": 648
+      "latency_ms": 515
     },
     {
       "url": "https://rthktv33-live.akamaized.net/hls/live/2101641/RTHKTV33/master.m3u8",
       "alive": false,
       "kind": "error",
       "status_code": null,
-      "latency_ms": 704
+      "latency_ms": 588
     },
     {
       "url": "https://rthktv34-live.akamaized.net/hls/live/2101642/RTHKTV34/master.m3u8",
       "alive": false,
       "kind": "error",
       "status_code": null,
-      "latency_ms": 819
+      "latency_ms": 624
     },
     {
       "url": "https://rthktv35-live.akamaized.net/hls/live/2101643/RTHKTV35/master.m3u8",
       "alive": false,
       "kind": "error",
       "status_code": null,
-      "latency_ms": 560
+      "latency_ms": 512
     },
     {
       "url": "https://live3.tdm.com.mo/ch2/ch2.live/playlist.m3u8",
       "alive": false,
       "kind": "error",
       "status_code": null,
-      "latency_ms": 49620
+      "latency_ms": 49298
     },
     {
       "url": "https://live3.tdm.com.mo/ch3/ch3.live/playlist.m3u8",
       "alive": false,
       "kind": "error",
       "status_code": null,
-      "latency_ms": 49497
-    },
-    {
-      "url": "http://125.227.210.55:3056/VideoInput/play.ts",
-      "alive": false,
-      "kind": "error",
-      "status_code": null,
-      "latency_ms": 16417
+      "latency_ms": 49218
     },
     {
       "url": "http://125.227.210.55:4050/VideoInput/play.ts",
       "alive": false,
       "kind": "error",
       "status_code": null,
-      "latency_ms": 16411
+      "latency_ms": 16415
     },
     {
       "url": "https://5ddce30eb4b55.streamlock.net/bltvhd/bltv1/playlist.m3u8",
       "alive": true,
       "kind": "hls",
       "status_code": 206,
-      "latency_ms": 858
+      "latency_ms": 829
     },
     {
       "url": "https://d3e05csss9c272.cloudfront.net/out/v1/f0bf71c57581470fb9379f603e8f5d83/CGNWebLiveCN.m3u8",
       "alive": true,
       "kind": "hls",
       "status_code": 206,
-      "latency_ms": 657
+      "latency_ms": 386
     },
     {
       "url": "http://125.227.210.55:1001/VideoInput/play.ts",
       "alive": false,
       "kind": "error",
       "status_code": null,
-      "latency_ms": 16416
+      "latency_ms": 16417
     },
     {
       "url": "http://seb.sason.top/sc/hsxw_fhd.m3u8",
       "alive": false,
       "kind": "error",
       "status_code": null,
-      "latency_ms": 815
+      "latency_ms": 856
     },
     {
       "url": "http://www.dalitv.com.tw:4568/live/dali/index.m3u8",
       "alive": true,
       "kind": "hls",
       "status_code": 206,
-      "latency_ms": 777
+      "latency_ms": 765
     },
     {
       "url": "http://125.227.210.55:1004/VideoInput/play.ts",
       "alive": false,
       "kind": "error",
       "status_code": null,
-      "latency_ms": 16409
+      "latency_ms": 16417
     },
     {
       "url": "https://live.streamingfast.net/osmflivech2.m3u8",
@@ -1329,49 +1322,49 @@
       "alive": true,
       "kind": "hls",
       "status_code": 206,
-      "latency_ms": 160
+      "latency_ms": 720
     },
     {
       "url": "http://seb.sason.top/sc/sllive_fhd.m3u8",
       "alive": false,
       "kind": "error",
       "status_code": null,
-      "latency_ms": 525
+      "latency_ms": 861
     },
     {
       "url": "http://111.59.139.85:11888/tsfile/live/1220_1.m3u8?key=txiptv",
       "alive": false,
       "kind": "error",
       "status_code": null,
-      "latency_ms": 16417
+      "latency_ms": 16416
     },
     {
       "url": "https://lbs-us1.suprememastertv.com/720p.m3u8",
       "alive": true,
       "kind": "hls",
       "status_code": 206,
-      "latency_ms": 243
+      "latency_ms": 232
     },
     {
       "url": "https://streamipcfapp.akamaized.net/live/_definst_/live_720/key_b1500.m3u8",
       "alive": true,
       "kind": "hls",
       "status_code": 206,
-      "latency_ms": 1262
+      "latency_ms": 1167
     },
     {
       "url": "http://seb.sason.top/sc/tvbsxw_fhd.m3u8",
       "alive": false,
       "kind": "error",
       "status_code": null,
-      "latency_ms": 946
+      "latency_ms": 581
     },
     {
       "url": "https://mobile.ccdntech.com/transcoder/_definst_/vod164_Live/live/chunklist_w1177047531.m3u8",
       "alive": true,
       "kind": "hls",
       "status_code": 206,
-      "latency_ms": 1070
+      "latency_ms": 986
     }
   ]
 }
